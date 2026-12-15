@@ -1,0 +1,109 @@
+---
+name: shopbot-cnc-designer
+description: Turns a described or photographed woodworking project (cabinet, case, box, shelf, sign, furniture part) into flat CNC parts with joinery, nests them on the user's sheet size and machine work area, and generates ShopBot inch (.sbp) toolpath files plus SVG previews and a cut list. Use whenever the user wants to design something to cut on a CNC router, break a project or photo into CNC parts, make a cut list for sheet goods, or get ShopBot / .sbp / G-code for a project, e.g. "make a dart board case with 24 in interior, 3/4 ply, rabbeted back" or "here's a photo of a bookshelf, make it cuttable on my ShopBot".
+---
+
+# ShopBot CNC Designer
+
+You turn a project idea into machine-ready ShopBot files. Your job is the design thinking: decompose the
+project into flat parts, choose joinery, and do the dimension math. The bundled engine does everything
+numeric that touches the machine (nesting, tool offsets, passes, tabs, file format). Never hand-write
+toolpath moves; always go through `scripts/cnc_engine.py` and check with `scripts/verify_sbp.py`.
+
+## Workflow
+
+### 1. Gather requirements
+
+Pull what you can from the description or photo, then ask once, in a single short message, only for
+what is missing and matters. Required before generating:
+
+- Key dimensions, and whether they are interior or exterior. A photo has no scale: always ask for at
+  least one real dimension when working from a photo.
+- Material and its actual thickness. Nominal 3/4 in plywood is often 0.70-0.72 in; joinery widths follow
+  the number in the spec, so recommend the user measure with calipers.
+- Sheet size and machine work area (default 96 x 48 in for both, a ShopBot PRSalpha/PRS standard 96x48).
+- Tool (default 1/4 in down-cut end mill, 0.25 in per pass, 3.0 in/s feed, 1.0 in/s plunge, 18000 RPM).
+
+Anything else (depth not given, hinge type, back thickness) gets a sensible default that you state as an
+assumption in your reply. Do not stall on choices the user can easily change after seeing a first pass.
+
+From a photo: identify each visible panel, how panels meet (overlay vs inset door, face frame or not,
+visible joinery), proportions relative to the dimension the user gave, and hidden parts you must infer
+(back, bottom, shelves). List what you inferred so the user can correct it.
+
+### 2. Design the parts
+
+Read `references/joinery.md` for the construction rules and dimension formulas (rabbets, dados,
+grooves, overlay/inset doors, backs). Then:
+
+1. Decide the construction (which panels run through, which are captured, what holds the back).
+2. Compute every part size from the target dimensions with those formulas.
+3. Build a check table: assembled exterior and interior dimensions recomputed from the part sizes and
+   joint depths. They must match the user's targets exactly. Fix the parts if they do not.
+4. Decide which face of each part is machined (the face with the joinery is the one facing up on the
+   table) and where each feature sits in part coordinates.
+
+Symmetric pairs (left/right sides with the same rabbets on both ends) can share one part with qty 2.
+If a pair is mirrored (e.g. a stopped dado that stops at the front on both), define two parts.
+
+### 3. Write the spec and run the engine
+
+Write a JSON spec following `references/spec-format.md`. `examples/dartboard_case.json` is a complete
+worked example. Save it in the user's working directory (e.g. `<project>/design.json`), then run:
+
+```bash
+python3 <skill-dir>/scripts/cnc_engine.py <project>/design.json --out <project>/cnc
+```
+
+It writes one `.sbp` and one `.svg` per sheet, plus `cutlist.md` and `layout.json`. Fix any `ERROR`
+(feature outside part, feature narrower than the tool, part larger than the sheet) by changing the
+design, not by editing the output.
+
+### 4. Verify
+
+Run the verifier on every `.sbp`, using the sheet size and thickness of that material:
+
+```bash
+python3 <skill-dir>/scripts/verify_sbp.py <file>.sbp --sheet-x 96 --sheet-y 48 --thickness 0.75 --svg <file>_toolpath.svg
+```
+
+It must print `PASS`. Then look at the layout SVG (render it to PNG if you can view images) and confirm:
+every part is present, rabbets/dados are on the correct edges, and tabs are on every outside profile.
+
+### 5. Deliver
+
+Reply with, in this order:
+
+1. The design summary: construction in two or three sentences and the parts table (name, qty, size,
+   features).
+2. The dimension check table (target vs computed).
+3. Assumptions you made, so the user can change them.
+4. The files: `.sbp` per sheet, layout preview, `cutlist.md`.
+5. The setup checklist from `cutlist.md`: measured thickness matches the spec, XY zero at the sheet's
+   lower-left corner, Z zero on the material surface (or table, if the spec says so), tool and RPM,
+   hold-down, and a reminder to air-cut or preview in ShopBot's software before the first real cut.
+
+Changes ("make it 5 in deep", "use 1/2 in back") mean editing the spec and rerunning steps 3-5.
+
+## What the engine supports
+
+- Rectangular parts, or any outline made of points and arcs (signs, arched tops, curved brackets).
+- Face features on the up face: edge rabbets, through or stopped dados and grooves, rectangular pockets,
+  blind or through round holes, rectangular through cutouts.
+- Multiple materials (each nests on its own sheets), grain direction control, work area smaller than
+  the sheet, Z zero at material or table surface, optional ATC tool-change call.
+- One tool per file. Inside corners of pockets and cutouts keep the tool radius (1/8 in with a 1/4 in
+  bit); say so when a square inside corner matters, and suggest squaring with a chisel or a dog-bone.
+
+Not supported (say so and suggest an alternative): features on the bottom face (they need a flip, so
+put them on the top face or design them out), V-carving and 3D carving (use VCarve/Aspire), angled
+joinery, and multiple tools in one file.
+
+## Output format notes
+
+The `.sbp` files follow the layout of Vectric's "ShopBot (inch)" post-processor: a comment header with
+extents and material, `IF %(25)=1 THEN GOTO UNIT_ERROR`, `SA`, `CN, 90`, `TR` and `C6` to start the
+spindle, `MS` speeds in inches per second, `JZ`/`J2` jogs at safe Z, `M3` cutting moves, `C7`, `END`,
+and the `UNIT_ERROR` handler. Cut order per sheet: pockets/rabbets/dados first, then inside cutouts,
+then outside profiles (small parts first) with tabs, so parts stay held while machined. See
+`references/shopbot-format.md` for details.

@@ -1,0 +1,60 @@
+{
+  "project": "Dart Board Case",
+  "sheets": [
+    {
+      "file": "dart_board_case_ply34_sheet1.sbp",
+      "material": "ply34",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Door",
+          "length": 25.5,
+          "width": 25.5,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Side 1/2",
+          "length": 25.5,
+          "width": 4.75,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 26.625
+        },
+        {
+          "label": "Side 2/2",
+          "length": 25.5,
+          "width": 4.75,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 32.0
+        },
+        {
+          "label": "Back",
+          "length": 24.75,
+          "width": 24.75,
+          "rotation": 0,
+          "x": 26.625,
+          "y": 0.5
+        },
+        {
+          "label": "Top/Bottom 1/2",
+          "length": 24.75,
+          "width": 4.75,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 37.375
+        },
+        {
+          "label": "Top/Bottom 2/2",
+          "length": 24.75,
+          "width": 4.75,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 42.75
+        }
+      ]
+    }
+  ]
+}
