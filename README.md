@@ -8,6 +8,8 @@ skills/shopbot-cnc-designer/
   SKILL.md                    workflow Claude follows
   scripts/cnc_engine.py       spec JSON -> nesting, toolpaths, .sbp, .svg, cutlist.md (stdlib Python)
   scripts/verify_sbp.py       independent check of any .sbp: bounds, depth, jogs in material, run time
+  scripts/vectric_export.py   per-sheet DXF on toolpath layers + vectric_setup.md for Aspire / VCarve
+  scripts/verify_dxf.py       independent check of a sheet DXF against layout.json
   references/                 spec format, joinery formulas, ShopBot file format
   examples/dartboard_case.json + dartboard_output/   worked example
 ```
@@ -24,6 +26,14 @@ skills/shopbot-cnc-designer/
 ```
 python3 skills/shopbot-cnc-designer/scripts/cnc_engine.py skills/shopbot-cnc-designer/examples/dartboard_case.json --out out
 python3 skills/shopbot-cnc-designer/scripts/verify_sbp.py out/dart_board_case_ply34_sheet1.sbp --sheet-x 96 --sheet-y 48 --thickness 0.75
+python3 skills/shopbot-cnc-designer/scripts/verify_dxf.py out/dart_board_case_ply34_sheet1.dxf
 ```
+
+## Vectric Aspire / VCarve
+
+Each sheet also gets a `.dxf` (R12, inches, sheet coordinates) with one layer per toolpath, and
+`vectric_setup.md` lists the job setup and the toolpath, depth and order for each layer. See
+`skills/shopbot-cnc-designer/references/vectric.md`. Reference files for a future one-click Gadget go in
+`gadget/reference/`.
 
 Always preview a new file in ShopBot's software and air-cut above the material before the first real cut.

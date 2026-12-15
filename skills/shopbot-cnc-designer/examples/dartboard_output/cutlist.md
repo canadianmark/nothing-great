@@ -19,9 +19,10 @@ Wall-hung dart board case. 24 x 24 in clear interior, 4 in clear interior depth,
 
 - Tool: End Mill (0.25 inch) Downcut Carbide, 0.25 in diameter, 0.25 in per pass, feed 2.8 in/s (168 ipm), plunge 0.5 in/s, 18000 RPM.
 - XY zero: lower-left corner of the sheet. Z zero: top of the material.
-- Through cuts go 0.03 in into the spoilboard. Tabs: 0.5 in wide x 0.125 in thick.
+- Through cuts go 0.03 in into the spoilboard. Hold-down: onionskin, 0.08 in left on the rough passes, final passes run last.
 - Material thickness used: 3/4 in Plywood (0.690 actual) = 0.69 in. Measure the actual sheet with calipers; if it differs, update the spec and regenerate, because rabbet and dado sizes follow it.
-- Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles with tabs.
+- Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles, then all onionskin final passes.
+- Vectric: each sheet also has a .dxf with one layer per toolpath; see vectric_setup.md.
 
 ## Assembly
 

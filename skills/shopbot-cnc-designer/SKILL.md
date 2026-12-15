@@ -1,6 +1,6 @@
 ---
 name: shopbot-cnc-designer
-description: Turns a described or photographed woodworking project (cabinet, case, box, shelf, sign, furniture part) into flat CNC parts with joinery, nests them on the user's sheet size and machine work area, and generates ShopBot inch (.sbp) toolpath files plus SVG previews and a cut list. Use whenever the user wants to design something to cut on a CNC router, break a project or photo into CNC parts, make a cut list for sheet goods, or get ShopBot / .sbp / G-code for a project, e.g. "make a dart board case with 24 in interior, 3/4 ply, rabbeted back" or "here's a photo of a bookshelf, make it cuttable on my ShopBot".
+description: Turns a described or photographed woodworking project (cabinet, case, box, shelf, sign, furniture part) into flat CNC parts with joinery, nests them on the user's sheet size and machine work area, and generates ShopBot inch (.sbp) toolpath files, Vectric-ready DXF vectors on toolpath layers, SVG previews and a cut list. Use whenever the user wants to design something to cut on a CNC router, break a project or photo into CNC parts, make a cut list for sheet goods, or get ShopBot / .sbp / G-code for a project, e.g. "make a dart board case with 24 in interior, 3/4 ply, rabbeted back" or "here's a photo of a bookshelf, make it cuttable on my ShopBot".
 ---
 
 # ShopBot CNC Designer
@@ -62,7 +62,9 @@ worked example. Save it in the user's working directory (e.g. `<project>/design.
 python3 <skill-dir>/scripts/cnc_engine.py <project>/design.json --out <project>/cnc
 ```
 
-It writes one `.sbp` and one `.svg` per sheet, plus `cutlist.md` and `layout.json`. Fix any `ERROR`
+It writes one `.sbp`, one `.svg` and one `.dxf` per sheet, plus `cutlist.md`, `vectric_setup.md` and
+`layout.json`. The DXF and `vectric_setup.md` let the user open the same design in Vectric Aspire / VCarve
+(see `references/vectric.md`). Fix any `ERROR`
 (feature outside part, feature narrower than the tool, part larger than the sheet) by changing the
 design, not by editing the output.
 
@@ -74,7 +76,13 @@ Run the verifier on every `.sbp`, using the sheet size and thickness of that mat
 python3 <skill-dir>/scripts/verify_sbp.py <file>.sbp --sheet-x 96 --sheet-y 48 --thickness 0.69 --svg <file>_toolpath.svg
 ```
 
-It must print `PASS`. Then look at the layout SVG (render it to PNG if you can view images) and confirm:
+It must print `PASS`. Then check every DXF the same way:
+
+```bash
+python3 <skill-dir>/scripts/verify_dxf.py <file>.dxf --tool 0.25
+```
+
+It must also print `PASS` (it cross-checks part outlines against `layout.json`). Then look at the layout SVG (render it to PNG if you can view images) and confirm:
 every part is present, shapes match the request (square vs arched, etc.), and rabbets/dados are on the
 correct edges.
 
@@ -86,7 +94,8 @@ Reply with, in this order:
    features).
 2. The dimension check table (target vs computed).
 3. Assumptions you made, so the user can change them.
-4. The files: `.sbp` per sheet, layout preview, `cutlist.md`.
+4. The files: `.sbp` per sheet, layout preview, `cutlist.md`, and for Vectric users the `.dxf` per sheet with
+   `vectric_setup.md`. Zip the output folder (with `design.json`) when the user wants one download.
 5. The setup checklist from `cutlist.md`: measured thickness matches the spec, XY zero at the sheet's
    lower-left corner, Z zero on the material surface (or table, if the spec says so), tool and RPM,
    hold-down, and a reminder to air-cut or preview in ShopBot's software before the first real cut.
@@ -106,6 +115,13 @@ Changes ("make it 5 in deep", "use 1/2 in back") mean editing the spec and rerun
 Not supported (say so and suggest an alternative): features on the bottom face (they need a flip, so
 put them on the top face or design them out), V-carving and 3D carving (use VCarve/Aspire), angled
 joinery, and multiple tools in one file.
+
+## Vectric (Aspire / VCarve) output
+
+Each sheet's `.dxf` is AutoCAD R12, inches, with the parts at their sheet positions and one layer per toolpath:
+`POCKET_<depth>` (pocket at that depth), `PROFILE_INSIDE_THRU`, `PROFILE_OUTSIDE_THRU`, plus
+`PART_LABELS` and `SHEET_BOUNDARY` for reference. `vectric_setup.md` gives the job setup and the
+toolpath, depths and order for each layer, onionskin included. Details in `references/vectric.md`.
 
 ## Output format notes
 

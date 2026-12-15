@@ -8,7 +8,9 @@ Usage:
 For every material and sheet it writes:
     <slug>_<material>_sheet<N>.sbp   ShopBot toolpath file (inch, Vectric "ShopBot (inch)" style)
     <slug>_<material>_sheet<N>.svg   nesting layout preview (parts, features, tabs)
+    <slug>_<material>_sheet<N>.dxf   vectors on toolpath layers for Vectric Aspire / VCarve
 plus:
+    vectric_setup.md                 Vectric job setup and toolpath per layer
     cutlist.md                       parts, sizes, features, sheet assignment, setup notes
     layout.json                      machine-readable placement data
 
@@ -28,6 +30,9 @@ import math
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vectric_export  # noqa: E402
 
 EPS = 1e-6
 
@@ -734,6 +739,7 @@ def run(spec_path, out_dir):
     parts = expand_parts(spec)
     layout = {"project": spec["project"], "sheets": []}
     files = []
+    vsheets = []
     for mkey, mat in spec["materials"].items():
         mparts = [p for p in parts if p["material"] == mkey]
         if not mparts:
@@ -765,7 +771,12 @@ def run(spec_path, out_dir):
             base = f"{slug}_{slugify(mkey)}_sheet{si}"
             write_sbp(os.path.join(out_dir, base + ".sbp"), spec, mat, si, len(bins), ops)
             write_svg(os.path.join(out_dir, base + ".svg"), spec, mat, si, sheet_parts, ops)
-            files += [base + ".sbp", base + ".svg"]
+            ents = []
+            for p in sheet_parts:
+                ents += vectric_export.part_vectors(p, mat, tool, feature_rect, to_sheet)
+            vectric_export.write_dxf(os.path.join(out_dir, base + ".dxf"), mat, ents)
+            vsheets.append({"dxf": base + ".dxf", "sbp": base + ".sbp", "mat": mat, "ents": ents})
+            files += [base + ".sbp", base + ".svg", base + ".dxf"]
             layout["sheets"].append({
                 "file": base + ".sbp", "material": mkey, "sheet": si,
                 "parts": [{"label": p["label"], "length": p["L"], "width": p["W"], "rotation": p["rot"],
@@ -773,7 +784,8 @@ def run(spec_path, out_dir):
     with open(os.path.join(out_dir, "layout.json"), "w") as fh:
         json.dump(layout, fh, indent=2)
     write_cutlist(os.path.join(out_dir, "cutlist.md"), spec, parts, layout, warnings)
-    files += ["layout.json", "cutlist.md"]
+    vectric_export.write_vectric_setup(os.path.join(out_dir, "vectric_setup.md"), spec, vsheets)
+    files += ["layout.json", "cutlist.md", "vectric_setup.md"]
     return files, warnings
 
 
@@ -813,12 +825,16 @@ def write_cutlist(path, spec, parts, layout, warnings):
               f"feed {tool['feed_ips']} in/s ({tool['feed_ips'] * 60:.0f} ipm), plunge {tool['plunge_ips']} in/s, "
               f"{mc['spindle_rpm']} RPM.",
               f"- XY zero: lower-left corner of the sheet. Z zero: {'top of the material' if mc['z_zero'] == 'material' else 'table / spoilboard surface'}.",
-              f"- Through cuts go {cut['overcut']} in into the spoilboard. Tabs: {cut['tab_width']} in wide x "
-              f"{cut['tab_height']} in thick.",
+              f"- Through cuts go {cut['overcut']} in into the spoilboard. " +
+              (f"Hold-down: onionskin, {cut['skin']} in left on the rough passes, final passes run last."
+               if cut["hold"] == "onionskin" else
+               f"Tabs: {cut['tab_width']} in wide x {cut['tab_height']} in thick."),
               "- Material thickness used: " + ", ".join(f"{m['name']} = {m['thickness']} in" for m in mats.values()) +
               ". Measure the actual sheet with calipers; if it differs, update the spec and regenerate, because "
               "rabbet and dado sizes follow it.",
-              "- Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles with tabs."]
+              "- Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles" +
+              (", then all onionskin final passes." if cut["hold"] == "onionskin" else " with tabs."),
+              "- Vectric: each sheet also has a .dxf with one layer per toolpath; see vectric_setup.md."]
     if spec.get("assembly"):
         lines += ["", "## Assembly", ""] + [f"{i}. {s}" for i, s in enumerate(spec["assembly"], 1)]
     if warnings:
