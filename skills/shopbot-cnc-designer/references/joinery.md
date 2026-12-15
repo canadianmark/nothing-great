@@ -33,7 +33,8 @@ rabbet `Tb` wide x `d` deep on their inside face.
 
 Check: OW = (IW + 2d) + 2(T - d) = IW + 2T. OH = IH + 2T. OD = ID + Tb.
 Worked example (IW = IH = 24, ID = 4, T = Tb = 0.75, d = 0.375): sides 25.5 x 4.75, top/bottom
-24.75 x 4.75, back 24.75 x 24.75, door 25.5 x 25.5.
+24.75 x 4.75, back 24.75 x 24.75, door 25.5 x 25.5. With measured T = Tb = 0.69 (d = 0.345): sides
+25.38 x 4.69, top/bottom 24.69 x 4.69, back 24.69 x 24.69, door 25.38 x 25.38.
 
 ## Bookcase with dadoed shelves
 

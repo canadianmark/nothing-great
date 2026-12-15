@@ -10,31 +10,33 @@ defaults shown.
   "machine": {
     "work_x": 96, "work_y": 48,        // machinable travel; parts are nested inside min(sheet, work area)
     "safe_z": 0.2,                     // clearance above the material surface for jogs
-    "home_z": 1.0, "home_x": 0, "home_y": 0,  // where the file parks at the end
+    "home_z": 3.0, "home_x": 0, "home_y": 0,  // where the file parks at the end
     "spindle_rpm": 18000,
     "z_zero": "material",              // "material" (top of sheet = Z0) or "table" (spoilboard = Z0)
-    "atc": false,                      // true emits C9 (tool change routine) before the spindle starts
+    "atc": true,                       // emits C9 (tool change routine) before the spindle starts
     "spindle_warmup_s": 2
   },
   "tool": {
-    "name": "1/4 in Down-cut End Mill", "number": 1,
+    "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1,
     "diameter": 0.25,
     "pass_depth": 0.25,                // max depth per pass; passes are split evenly
-    "feed_ips": 3.0,                   // ShopBot MS move speed, inches per SECOND (3.0 = 180 ipm)
-    "plunge_ips": 1.0,
+    "feed_ips": 2.8,                   // ShopBot MS move speed, inches per SECOND (2.8 = 168 ipm)
+    "plunge_ips": 0.5,
     "stepover": 0.4                    // pocket stepover as a fraction of diameter
   },
   "cut": {
-    "overcut": 0.02,                   // through cuts go this far below the material
-    "sheet_margin": 0.5,               // keep-out from sheet edges to part edges
-    "part_gap": 0.375,                 // extra space between neighbouring toolpaths
+    "hold": "onionskin",               // "onionskin" or "tabs"
+    "skin": 0.08,                      // onionskin left on the rough passes; final passes run last
+    "overcut": 0.03,                   // through cuts go this far below the material
+    "sheet_margin": 0.5,               // sheet edge to part edge (0.5 = 1/4 in of stock outside the kerf)
+    "part_gap": 0.25,                  // material left between neighbouring toolpaths (kerf to kerf)
     "tab_width": 0.5, "tab_height": 0.125,
-    "tabs": "auto",                    // "auto", a number per part, or "none"
+    "tabs": "auto",                    // tabs mode only: "auto", a number per part, or "none"
     "climb": true,                     // climb cut (outside CW, inside CCW) with a CW spindle
     "allow_rotation": false            // let parts rotate 90 degrees against the grain
   },
   "materials": {                       // replaces the default list entirely when given
-    "ply34": {"name": "3/4 in Plywood", "thickness": 0.75, "sheet_x": 96, "sheet_y": 48, "grain": "x"}
+    "ply34": {"name": "3/4 in Plywood", "thickness": 0.69, "sheet_x": 96, "sheet_y": 48, "grain": "x"}
   },
   "parts": [ ... ],
   "assembly": ["Step 1 ...", "Step 2 ..."]   // printed as a numbered list in cutlist.md

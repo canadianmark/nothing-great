@@ -19,10 +19,17 @@ what is missing and matters. Required before generating:
 
 - Key dimensions, and whether they are interior or exterior. A photo has no scale: always ask for at
   least one real dimension when working from a photo.
-- Material and its actual thickness. Nominal 3/4 in plywood is often 0.70-0.72 in; joinery widths follow
-  the number in the spec, so recommend the user measure with calipers.
+- Material and its actual thickness. Nominal 3/4 in plywood is often 0.69-0.72 in (the default is
+  0.690, this shop's measured 3/4 ply); joinery widths follow the number in the spec, so confirm it.
 - Sheet size and machine work area (default 96 x 48 in for both, a ShopBot PRSalpha/PRS standard 96x48).
-- Tool (default 1/4 in down-cut end mill, 0.25 in per pass, 3.0 in/s feed, 1.0 in/s plunge, 18000 RPM).
+- Tool (default 1/4 in down-cut carbide end mill, tool 1 via C9, 0.25 in per pass, MS 2.8,0.5 in/s,
+  18000 RPM).
+
+Shop defaults already in the engine (state them, change only if the user says so): all parts nested on
+as few sheets as possible with XY zero at the sheet's lower-left corner (never part centre), 1/4 in of
+material left between neighbouring toolpaths and from the sheet edge, onionskin hold-down (stop
+0.08 in above the bottom, then every final pass at the end of the file, 0.03 in into the spoilboard),
+Z zero on the material surface, home Z 3.0.
 
 Anything else (depth not given, hinge type, back thickness) gets a sensible default that you state as an
 assumption in your reply. Do not stall on choices the user can easily change after seeing a first pass.
@@ -64,11 +71,12 @@ design, not by editing the output.
 Run the verifier on every `.sbp`, using the sheet size and thickness of that material:
 
 ```bash
-python3 <skill-dir>/scripts/verify_sbp.py <file>.sbp --sheet-x 96 --sheet-y 48 --thickness 0.75 --svg <file>_toolpath.svg
+python3 <skill-dir>/scripts/verify_sbp.py <file>.sbp --sheet-x 96 --sheet-y 48 --thickness 0.69 --svg <file>_toolpath.svg
 ```
 
 It must print `PASS`. Then look at the layout SVG (render it to PNG if you can view images) and confirm:
-every part is present, rabbets/dados are on the correct edges, and tabs are on every outside profile.
+every part is present, shapes match the request (square vs arched, etc.), and rabbets/dados are on the
+correct edges.
 
 ### 5. Deliver
 
@@ -91,7 +99,7 @@ Changes ("make it 5 in deep", "use 1/2 in back") mean editing the spec and rerun
 - Face features on the up face: edge rabbets, through or stopped dados and grooves, rectangular pockets,
   blind or through round holes, rectangular through cutouts.
 - Multiple materials (each nests on its own sheets), grain direction control, work area smaller than
-  the sheet, Z zero at material or table surface, optional ATC tool-change call.
+  the sheet, Z zero at material or table surface, ATC tool-change call, onionskin or tab hold-down.
 - One tool per file. Inside corners of pockets and cutouts keep the tool radius (1/8 in with a 1/4 in
   bit); say so when a square inside corner matters, and suggest squaring with a chisel or a dog-bone.
 
@@ -105,5 +113,5 @@ The `.sbp` files follow the layout of Vectric's "ShopBot (inch)" post-processor:
 extents and material, `IF %(25)=1 THEN GOTO UNIT_ERROR`, `SA`, `CN, 90`, `TR` and `C6` to start the
 spindle, `MS` speeds in inches per second, `JZ`/`J2` jogs at safe Z, `M3` cutting moves, `C7`, `END`,
 and the `UNIT_ERROR` handler. Cut order per sheet: pockets/rabbets/dados first, then inside cutouts,
-then outside profiles (small parts first) with tabs, so parts stay held while machined. See
-`references/shopbot-format.md` for details.
+then outside profiles (small parts first), then all onionskin final passes, so parts stay held while
+machined. See `references/shopbot-format.md` for details.

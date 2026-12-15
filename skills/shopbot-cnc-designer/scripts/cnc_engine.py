@@ -35,20 +35,22 @@ DEFAULTS = {
     "project": "CNC Project",
     "machine": {
         "work_x": 96.0, "work_y": 48.0,
-        "safe_z": 0.2, "home_z": 1.0, "home_x": 0.0, "home_y": 0.0,
-        "spindle_rpm": 18000, "z_zero": "material", "atc": False, "spindle_warmup_s": 2,
+        "safe_z": 0.2, "home_z": 3.0, "home_x": 0.0, "home_y": 0.0,
+        "spindle_rpm": 18000, "z_zero": "material", "atc": True, "spindle_warmup_s": 2,
     },
     "tool": {
-        "name": "1/4 in Down-cut End Mill", "number": 1, "diameter": 0.25,
-        "pass_depth": 0.25, "feed_ips": 3.0, "plunge_ips": 1.0, "stepover": 0.4,
+        "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1, "diameter": 0.25,
+        "pass_depth": 0.25, "feed_ips": 2.8, "plunge_ips": 0.5, "stepover": 0.4,
     },
     "cut": {
-        "overcut": 0.02, "sheet_margin": 0.5, "part_gap": 0.375,
+        "overcut": 0.03, "sheet_margin": 0.5, "part_gap": 0.25,
+        "hold": "onionskin",           # "onionskin" or "tabs"
+        "skin": 0.08,                  # onionskin thickness left until the final pass
         "tab_width": 0.5, "tab_height": 0.125, "tabs": "auto",
         "climb": True, "allow_rotation": False,
     },
     "materials": {
-        "ply": {"name": "3/4 in Plywood", "thickness": 0.75, "sheet_x": 96.0, "sheet_y": 48.0, "grain": "x"},
+        "ply": {"name": "3/4 in Plywood", "thickness": 0.69, "sheet_x": 96.0, "sheet_y": 48.0, "grain": "x"},
     },
 }
 
@@ -188,6 +190,15 @@ def circle_pts(cx, cy, r, ccw=True, start_angle=0.0):
              cy + r * math.sin(start_angle + s * 2 * math.pi * i / n)) for i in range(n + 1)]
 
 
+def through_levels(T, tool, cut):
+    """Z levels for a through cut: tabs mode goes straight to full depth; onionskin mode stops
+    'skin' above the bottom and then takes one final pass to full depth + overcut."""
+    full = -(T + cut["overcut"])
+    if cut["hold"] == "onionskin":
+        return depth_levels(T - cut["skin"], tool["pass_depth"]) + [full]
+    return depth_levels(T + cut["overcut"], tool["pass_depth"])
+
+
 def depth_levels(total, pass_depth):
     n = max(1, int(math.ceil(total / pass_depth - 1e-9)))
     return [-total * (k + 1) / n for k in range(n)]
@@ -231,14 +242,14 @@ def feature_ops(part, mat, tool, cut):
             through = depth == "through" or float(depth) >= T - EPS
             if through:
                 ops.append({"kind": "inside", "desc": desc,
-                            "strokes": circle_cutout(cx, cy, dia, T + cut["overcut"], tool, cut, desc)})
+                            "strokes": circle_cutout(cx, cy, dia, through_levels(T, tool, cut), tool, cut, desc)})
             else:
                 ops.append({"kind": "pocket", "desc": desc,
                             "strokes": circle_pocket(cx, cy, dia, float(depth), tool, desc)})
         elif ftype == "cutout":
             x0, y0, x1, y1 = feature_rect(f, L, W)
             ops.append({"kind": "inside", "desc": desc,
-                        "strokes": rect_cutout(x0, y0, x1, y1, T + cut["overcut"], tool, cut, desc)})
+                        "strokes": rect_cutout(x0, y0, x1, y1, through_levels(T, tool, cut), tool, cut, desc)})
         else:
             raise SpecError(f"{part['label']}: unknown feature type '{ftype}'")
     return ops
@@ -299,10 +310,9 @@ def dedupe_open(pts):
     return out
 
 
-def circle_cutout(cx, cy, dia, depth, tool, cut, desc):
+def circle_cutout(cx, cy, dia, levels, tool, cut, desc):
     r = tool["diameter"] / 2
     pr = dia / 2 - r
-    levels = depth_levels(depth, tool["pass_depth"])
     if pr < -EPS:
         raise SpecError(f"{desc}: hole diameter {dia} is smaller than the tool")
     if pr <= 0.001:  # drill
@@ -329,7 +339,7 @@ def circle_pocket(cx, cy, dia, depth, tool, desc):
     return [[(x, y, z) for x, y in path] for z in depth_levels(depth, tool["pass_depth"])]
 
 
-def rect_cutout(x0, y0, x1, y1, depth, tool, cut, desc):
+def rect_cutout(x0, y0, x1, y1, levels, tool, cut, desc):
     r = tool["diameter"] / 2
     a0, b0, a1, b1 = x0 + r, y0 + r, x1 - r, y1 - r
     if a1 <= a0 or b1 <= b0:
@@ -337,7 +347,7 @@ def rect_cutout(x0, y0, x1, y1, depth, tool, cut, desc):
     loop = [(a0, b0), (a1, b0), (a1, b1), (a0, b1), (a0, b0)]  # CCW = climb on an inside cut
     if not cut["climb"]:
         loop.reverse()
-    return [[(x, y, z) for x, y in loop] for z in depth_levels(depth, tool["pass_depth"])]
+    return [[(x, y, z) for x, y in loop] for z in levels]
 
 
 def outside_profile(part, mat, tool, cut):
@@ -350,11 +360,10 @@ def outside_profile(part, mat, tool, cut):
     # outside the finished part, so starting on a corner leaves no mark and keeps edges whole for tabs
     k = min(range(len(path)), key=lambda i: (path[i][0] + path[i][1]))
     loop = dedupe_open(path[k:] + path[:k] + [path[k]])
-    total = T + cut["overcut"]
     z_tab = -(T - cut["tab_height"])
-    tabs = place_tabs(loop, part, tool, cut)
+    tabs = place_tabs(loop, part, tool, cut) if cut["hold"] == "tabs" else []
     strokes = []
-    for z in depth_levels(total, tool["pass_depth"]):
+    for z in through_levels(T, tool, cut):
         if tabs and z < z_tab - EPS:
             strokes.append(apply_tabs(loop, tabs, z, z_tab))
         else:
@@ -526,7 +535,9 @@ def to_sheet(p, x, y):
 # --------------------------------------------------------------------------- ordering and emission
 
 def order_ops(ops):
-    """Pockets first, then inside cutouts, then outside profiles (smallest parts first)."""
+    """Pockets first, then inside cutouts, then outside profiles (smallest parts first), then, in
+    onionskin mode, every final skin pass (holes first, then parts) so the sheet stays one piece
+    under the vacuum until the very end."""
     out = []
     pos = (0.0, 0.0)
     for kind in ("pocket", "inside"):
@@ -537,18 +548,27 @@ def order_ops(ops):
             out.append(o)
             pos = o["strokes"][-1][-1][:2]
     outs = sorted([o for o in ops if o["kind"] == "outside"], key=lambda o: o["area"])
-    return out + outs
+    skins = [o for o in ops if o["kind"] == "skin"]
+    skins = sorted([o for o in skins if not o["outer"]], key=lambda o: o["area"]) + \
+        sorted([o for o in skins if o["outer"]], key=lambda o: o["area"])
+    return out + outs + skins
 
 
 def fmt(v):
     return f"{v:.6f}"
 
 
+def num(v):
+    return f"{v:g}"
+
+
 def write_sbp(path, spec, mat, sheet_no, sheet_total, ops):
+    """Write a .sbp laid out like the ShopBot (inch) post in Vectric VCarve/Aspire/PartWorks."""
     mc, tool, cut = spec["machine"], spec["tool"], spec["cut"]
     T = mat["thickness"]
     zoff = 0.0 if mc["z_zero"] == "material" else T
     safe = mc["safe_z"] + zoff
+    home_z = mc["home_z"] + zoff
     xs = [p[0] for o in ops for s in o["strokes"] for p in s]
     ys = [p[1] for o in ops for s in o["strokes"] for p in s]
     zs = [p[2] + zoff for o in ops for s in o["strokes"] for p in s]
@@ -557,62 +577,66 @@ def write_sbp(path, spec, mat, sheet_no, sheet_total, ops):
     w = L.append
     w("'----------------------------------------------------------------")
     w("'SHOPBOT ROUTER FILE IN INCHES")
-    w("'GENERATED BY shopbot-cnc-designer (ShopBot inch post format)")
-    w(f"'Project = {spec['project']}")
-    w(f"'Sheet {sheet_no} of {sheet_total}   Material = {mat['name']}")
+    w("'GENERATED BY shopbot-cnc-designer")
     w(f"'Minimum extent in X = {min(xs):.3f} Minimum extent in Y = {min(ys):.3f} Minimum extent in Z = {min(zs):.3f}")
     w(f"'Maximum extent in X = {max(xs):.3f} Maximum extent in Y = {max(ys):.3f} Maximum extent in Z = {max(zs):.3f}")
     w(f"'Length of material in X = {mat['sheet_x']:.3f}")
     w(f"'Length of material in Y = {mat['sheet_y']:.3f}")
     w(f"'Depth of material in Z = {T:.3f}")
-    w(f"'Home Position Information = Bottom Left Corner, {zname}")
-    w(f"'Home X = {fmt(mc['home_x'])} Home Y = {fmt(mc['home_y'])} Home Z = {fmt(mc['home_z'] + zoff)}")
+    w(f"'Home Position Information = Bottom Left Corner, {zname} ")
+    w(f"'Home X = {fmt(mc['home_x'])} Home Y = {fmt(mc['home_y'])} Home Z = {fmt(home_z)}")
     w(f"'Rapid clearance gap or Safe Z = {mc['safe_z']:.3f}")
     w("'UNITS:Inches")
-    w("'----------------------------------------------------------------")
+    w(f"'Project = {spec['project']}   Sheet {sheet_no} of {sheet_total}   Material = {mat['name']}")
+    w("'")
     w("IF %(25)=1 THEN GOTO UNIT_ERROR\t'check to see software is set to standard")
-    w("SA\t\t\t\t'Set program to absolute coordinate mode")
+    w("SA                             \t'Set program to absolute coordinate mode")
     w("CN, 90")
     w("'New Path")
+    w(f"'Toolpath Name = {spec['project']} sheet {sheet_no}")
     w(f"'Tool Name   = {tool['name']}")
+    w("")
     w(f"&PWSafeZ = {mc['safe_z']:.3f}")
     w(f"&PWZorigin = {zname}")
     w(f"&PWMaterial = {T:.3f}")
     w(f"'&ToolName = \"{tool['name']}\"")
-    w(f"&Tool = {tool['number']}")
-    w(f"JZ,{fmt(safe)}\t\t\t'Jog Z axis to safe height")
+    w(f"&Tool ={tool['number']}           'Tool number to change to")
     if mc["atc"]:
-        w("C9\t\t\t\t'Call tool change routine")
-    w(f"TR,{int(mc['spindle_rpm'])}")
-    w("C6\t\t\t\t'Turn router/spindle ON")
+        w("C9                   'Change tool")
+    w(f"TR,{int(mc['spindle_rpm'])}               'Set spindle RPM")
+    w("C6                   'Spindle on")
     w(f"PAUSE {int(mc['spindle_warmup_s'])}")
     w("'")
-    w(f"MS,{tool['feed_ips']:.3f},{tool['plunge_ips']:.3f}")
-    w(f"JZ,{fmt(safe)}")
+    w(f"MS,{num(tool['feed_ips'])},{num(tool['plunge_ips'])}")
+    w(f"JZ,{fmt(home_z)}")
     cur = None
+    last_desc = None
     for o in ops:
-        w("'")
-        w(f"'Toolpath: {o['kind'].upper()} - {o['desc']}")
         for s in o["strokes"]:
             x, y, z = s[0]
-            if cur is None or math.dist(cur[:2], (x, y)) > 1e-5 or z > cur[2] + 1e-9:
-                w(f"JZ,{fmt(safe)}")
-                w(f"J2,{fmt(x)},{fmt(y)}")
+            continuing = cur is not None and math.dist(cur[:2], (x, y)) < 1e-5 and z <= cur[2] + 1e-9
+            if not continuing:
+                if cur is not None:
+                    w(f"J3,{fmt(cur[0])},{fmt(cur[1])},{fmt(safe)}")
+                if o["desc"] != last_desc:
+                    w(f"'{o['kind'].upper()}: {o['desc']}")
+                    last_desc = o["desc"]
+                w(f"J3,{fmt(x)},{fmt(y)},{fmt(safe)}")
             w(f"M3,{fmt(x)},{fmt(y)},{fmt(z + zoff)}")
             for x, y, z in s[1:]:
                 w(f"M3,{fmt(x)},{fmt(y)},{fmt(z + zoff)}")
-            cur = (s[-1][0], s[-1][1], s[-1][2])
+            cur = s[-1]
+    w(f"J3,{fmt(cur[0])},{fmt(cur[1])},{fmt(safe)}")
+    w(f"JZ,{fmt(home_z)}")
+    w(f"J3,{fmt(mc['home_x'])},{fmt(mc['home_y'])},{fmt(home_z)}")
     w("'")
-    w(f"JZ,{fmt(safe)}")
     w("'Turning router OFF")
     w("C7")
-    w(f"JZ,{fmt(mc['home_z'] + zoff)}")
-    w(f"J2,{fmt(mc['home_x'])},{fmt(mc['home_y'])}")
     w("END")
     w("'")
     w("'")
     w("UNIT_ERROR:")
-    w("CN, 91\t\t\t\t'Run file explaining unit error")
+    w("CN, 91                            'Run file explaining unit error")
     w("END")
     with open(path, "w", newline="\r\n") as fh:  # ShopBot control software is Windows-based
         fh.write("\n".join(L) + "\n")
@@ -642,7 +666,7 @@ def write_svg(path, spec, mat, sheet_no, parts, ops):
         pts = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in (to_sheet(p, x, y) for x, y in p["outline"]))
         o.append(f'<polygon points="{pts}" fill="#e2c89a" stroke="#5b4320" stroke-width="1.2"/>')
     for op in ops:
-        if op["kind"] == "outside":
+        if op["kind"] in ("outside", "skin"):
             continue
         col = "#7a5230" if op["kind"] == "pocket" else "#ffffff"
         for s in op["strokes"][-1:]:
@@ -666,7 +690,7 @@ def write_svg(path, spec, mat, sheet_no, parts, ops):
         o.append(f'<text x="{X(cx):.1f}" y="{Y(cy) + fs * 0.9:.1f}" font-size="{fs * 0.85:.1f}" text-anchor="middle" '
                  f'fill="#444">{dims}</text>')
     o.append(f'<text x="20" y="{H - 8:.0f}" font-size="11" fill="#555">Brown = pockets/rabbets/dados on the up face. '
-             'Blue = outside profile toolpath. Orange dots = tabs.</text>')
+             'Blue = outside profile toolpath. ' + ('Onionskin hold-down: ' + str(spec["cut"]["skin"]) + ' in skin, final pass last.' if spec["cut"]["hold"] == "onionskin" else 'Orange dots = tabs.') + '</text>')
     o.append("</svg>")
     with open(path, "w") as fh:
         fh.write("\n".join(o))
@@ -731,6 +755,11 @@ def run(spec_path, out_dir):
                     op["strokes"] = [[(*to_sheet(p, x, y), z) for x, y, z in s] for s in op["strokes"]]
                     if op["kind"] == "outside":
                         op["tab_pts"] = tab_points(op, p)
+                if cut["hold"] == "onionskin":
+                    for op in [o for o in local if o["kind"] in ("inside", "outside")]:
+                        local.append({"kind": "skin", "desc": op["desc"] + " (final onionskin pass)",
+                                      "strokes": [op["strokes"].pop()], "outer": op["kind"] == "outside",
+                                      "area": p["L"] * p["W"]})
                 ops.extend(local)
             ops = order_ops(ops)
             base = f"{slug}_{slugify(mkey)}_sheet{si}"
