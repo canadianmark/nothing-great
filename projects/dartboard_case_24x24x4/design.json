@@ -1,0 +1,47 @@
+{
+  "project": "Dart Board Case",
+  "description": "Wall-hung dart board case. 24 x 24 in clear interior, 4 in clear interior depth, 3/4 in plywood measured at 0.690 in. Sides run full height with end rabbets that capture the top and bottom; all four carcass parts carry a back rabbet so the back sits flush. One full-overlay, square-cornered solid door covers the whole front (25.38 x 25.38 in). All parts on one 96 x 48 sheet, XY zero at the sheet's lower-left corner, 1/4 in of material left between toolpaths, onionskin hold-down.",
+  "machine": {
+    "work_x": 96, "work_y": 48,
+    "safe_z": 0.2, "home_z": 3.0,
+    "spindle_rpm": 18000, "z_zero": "material", "atc": true
+  },
+  "tool": {
+    "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1, "diameter": 0.25,
+    "pass_depth": 0.25, "feed_ips": 2.8, "plunge_ips": 0.5, "stepover": 0.4
+  },
+  "cut": {
+    "hold": "onionskin", "skin": 0.08, "overcut": 0.03,
+    "sheet_margin": 0.5, "part_gap": 0.25
+  },
+  "materials": {
+    "ply34": {"name": "3/4 in Plywood (0.690 actual)", "thickness": 0.69, "sheet_x": 96, "sheet_y": 48, "grain": "x"}
+  },
+  "parts": [
+    {
+      "name": "Side", "qty": 2, "length": 25.38, "width": 4.69, "grain": "length",
+      "features": [
+        {"type": "rabbet", "label": "bottom rabbet", "edge": "x_min", "width": 0.69, "depth": 0.345},
+        {"type": "rabbet", "label": "top rabbet", "edge": "x_max", "width": 0.69, "depth": 0.345},
+        {"type": "rabbet", "label": "back rabbet", "edge": "y_max", "width": 0.69, "depth": 0.345}
+      ]
+    },
+    {
+      "name": "Top/Bottom", "qty": 2, "length": 24.69, "width": 4.69, "grain": "length",
+      "features": [
+        {"type": "rabbet", "label": "back rabbet", "edge": "y_max", "width": 0.69, "depth": 0.345}
+      ]
+    },
+    {"name": "Back", "qty": 1, "length": 24.69, "width": 24.69, "grain": "length"},
+    {"name": "Door", "qty": 1, "length": 25.38, "width": 25.38, "grain": "length"}
+  ],
+  "assembly": [
+    "Machined faces are the INSIDE faces. Sides: rabbets at both ends and along the back edge. Top/Bottom: rabbet along the back edge.",
+    "Dry fit: Top and Bottom drop into the end rabbets of the Sides, back rabbets aligned to the rear. Outside of the carcass should measure 25.38 x 25.38 x 4.69 in; inside 24 x 24 x 4 in.",
+    "Glue and pin or screw the Sides to the Top and Bottom through the side faces (2 screws per joint, pre-drilled).",
+    "Check the carcass for square by measuring diagonals, then glue/screw the Back into the back rabbet. The back sits flush with the rear edges and squares the case.",
+    "Mount the dart board on the Back at the interior centre: 12.345 in from each edge of the back panel.",
+    "Hang the square Door with a piano hinge or two 3 in butt hinges on one side edge; it is full overlay, so its edges line up with the outside of the carcass.",
+    "Add a magnetic catch and knob, then hang the case so the bullseye is 68 in from the floor."
+  ]
+}
