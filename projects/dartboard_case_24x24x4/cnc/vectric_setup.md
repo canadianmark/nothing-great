@@ -1,9 +1,10 @@
 # Dart Board Case - Vectric (Aspire / VCarve) setup
 
-Two ways in. The quick one: run the ShopBot CNC Designer gadget (Gadgets menu) on a sheet's
-`_vectric.txt` file; it creates the job, the vectors and every toolpath below. The manual one:
-import the sheet's `.dxf` and build the toolpaths yourself from this sheet. Written against
-Aspire 11.5. In Vectric, Cut Depth is measured from the Start Depth, not from the surface.
+Two ways in. The quick one: run the ShopBot CNC Designer gadget (Gadgets menu) and pick a sheet's
+`.dxf`; its form is filled from the DXF's JOB_INFO layer, and it creates the job, imports the vectors
+and builds every toolpath below. The manual one: import the `.dxf` and build the toolpaths yourself
+from this sheet. Written against Aspire 11.5. In Vectric, Cut Depth is measured from the Start
+Depth, not from the surface.
 
 ## Sheet 1: `dart_board_case_mdf34_sheet1.dxf` (3/4 in MDF (0.750))
 
@@ -19,7 +20,7 @@ Aspire 11.5. In Vectric, Cut Depth is measured from the Start Depth, not from th
   outline; if it does not, the job size or datum is wrong.
 - Do not join, weld or move vectors. Rabbet and dado vectors run 0.175 in past the part edge on purpose,
   so the bit clears the corners.
-- Hide or delete PART_LABELS and SHEET_BOUNDARY before toolpathing.
+- Hide or delete PART_LABELS, SHEET_BOUNDARY and JOB_INFO before toolpathing.
 
 ### 3. Tool
 

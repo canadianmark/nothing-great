@@ -8,7 +8,8 @@ Usage:
 Checks: the file parses as R12 ASCII DXF; every polyline is closed with 3+ vertices; every entity
 lies on the sheet; only known layers are used; each PROFILE_OUTSIDE_THRU outline matches a part in
 layout.json (size and position); every pocket or inside-profile vector lies inside a part outline
-(pockets may run past the edge by tool radius + 0.05 in). Prints a summary and PASS or FAIL.
+(pockets may run past the edge by tool radius + 0.05 in); FORM_ outlines match a part; the
+JOB_INFO records parse, carry every key the gadget needs and agree with the sheet size. Prints a summary and PASS or FAIL.
 Standard library only.
 """
 import argparse
@@ -72,7 +73,7 @@ def main():
     header, layer_tab, ents = parse(a.dxf)
     if header.get("$ACADVER") != "AC1009":
         warns.append(f"$ACADVER is {header.get('$ACADVER')}, expected AC1009 (R12)")
-    known = re.compile(r"^(POCKET_\d+\.\d{3}|PROFILE_INSIDE_THRU|PROFILE_OUTSIDE_THRU|PROFILE_OUTSIDE_THRU_SMALL|PART_LABELS|SHEET_BOUNDARY)$")
+    known = re.compile(r"^(POCKET_\d+\.\d{3}|PROFILE_INSIDE_THRU|PROFILE_OUTSIDE_THRU|PROFILE_OUTSIDE_THRU_SMALL|PART_LABELS|SHEET_BOUNDARY|JOB_INFO|FORM_(OUTSIDE|INSIDE|ON)_\d+\.\d{3}_[A-Z0-9_]+)$")
     polys, circles, texts = [], [], []
     for e in ents:
         layer = e["codes"].get(8, "0")
@@ -135,11 +136,49 @@ def main():
     for l, cx, cy, r in circles:
         if not any(inside((cx - r, cy - r, cx + r, cy + r), o, EPS) for o in obox):
             errs.append(f"{l} circle at ({cx:.3f},{cy:.3f}) is not inside any part")
+    for l, pts in polys:
+        if l.startswith("FORM_") and bbox(pts) not in obox and \
+                not any(all(abs(bbox(pts)[i] - o[i]) < 1e-3 for i in range(4)) for o in obox):
+            errs.append(f"{l} outline at {bbox(pts)} does not match a part outline")
+    info = {}
+    for l, t in texts:
+        if l == "JOB_INFO":
+            if not t.startswith("SBCNC|"):
+                errs.append(f"JOB_INFO text does not start with SBCNC|: {t[:40]}")
+                continue
+            if len(t) > 250:
+                errs.append(f"JOB_INFO text is {len(t)} characters (keep under 250)")
+            for item in t.split("|")[1:]:
+                if "=" not in item:
+                    errs.append(f"JOB_INFO item without '=': {item}")
+                    continue
+                k, v = item.split("=", 1)
+                info[k] = v
+    need = ["T", "X", "Y", "Z0", "SAFE", "HOME", "TOOL", "TNUM", "DIA", "PASS", "STEP", "FEED", "PLUNGE", "RPM",
+            "HOLD", "SKIN", "OVER", "SMALLFEED", "TABW", "TABH", "CLIMB", "RAMP"]
+    if not info:
+        errs.append("no JOB_INFO records (the gadget needs them to fill its form)")
+    else:
+        miss = [k for k in need if k not in info]
+        if miss:
+            errs.append("JOB_INFO is missing " + ", ".join(miss))
+        else:
+            try:
+                for k in ("T", "X", "Y", "SAFE", "DIA", "PASS", "STEP", "FEED", "PLUNGE", "SKIN", "OVER", "SMALLFEED",
+                          "TABW", "TABH", "RAMP"):
+                    float(info[k])
+                if abs(float(info["X"]) - sx) > 1e-3 or abs(float(info["Y"]) - sy) > 1e-3:
+                    errs.append(f"JOB_INFO sheet {info['X']} x {info['Y']} does not match SHEET_BOUNDARY {sx:g} x {sy:g}")
+                if info["Z0"] not in ("material", "table") or info["HOLD"] not in ("onionskin", "tabs"):
+                    errs.append(f"JOB_INFO Z0={info['Z0']} HOLD={info['HOLD']} not recognised")
+            except ValueError as ex:
+                errs.append(f"JOB_INFO has a bad number: {ex}")
     counts = {}
     for l, *_ in polys + circles + texts:
         counts[l] = counts.get(l, 0) + 1
     print(f"file: {a.dxf}")
-    print(f"sheet {sx:g} x {sy:g}, {len(outlines)} parts, {len(texts)} labels")
+    print(f"sheet {sx:g} x {sy:g}, {len(outlines)} parts, {len(texts)} texts" +
+          (f", JOB_INFO T={info.get('T')} tool '{info.get('TOOL')}' feed {info.get('FEED')}" if info else ""))
     for l in sorted(counts):
         print(f"  {l}: {counts[l]} entities")
     for w in warns:

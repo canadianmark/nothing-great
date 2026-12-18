@@ -88,6 +88,7 @@ coordinates refer to that shifted frame.
 | `pocket` | `x`, `y`, `w`, `h`, `depth` | rectangle; any side that touches the part edge is cut open |
 | `hole` | `x`, `y` (centre), `diameter`, `depth` (number or `"through"`, default through) | blind holes are cleared as round pockets; through holes are inside profiles without tabs |
 | `cutout` | `x`, `y`, `w`, `h` | rectangular through opening |
+| `edge_profile` | `label` (e.g. `"roundover 3/8"`), `depth`, `side` (`outside` default, `inside`, `on`) | form-tool profile along the part outline; goes on a `FORM_` DXF layer and the gadget asks for the bit. Not in the `.sbp` (the cut list warns) |
 
 Every feature accepts an optional `label` that appears in the .sbp comments and cut list.
 Pocket-type features must be shallower than the material; use `cutout` or a through `hole` otherwise.

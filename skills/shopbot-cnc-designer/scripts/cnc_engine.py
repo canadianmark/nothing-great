@@ -8,8 +8,8 @@ Usage:
 For every material and sheet it writes:
     <slug>_<material>_sheet<N>.sbp   ShopBot toolpath file (inch, Vectric "ShopBot (inch)" style)
     <slug>_<material>_sheet<N>.svg   nesting layout preview (parts, features, tabs)
-    <slug>_<material>_sheet<N>.dxf   vectors on toolpath layers for Vectric Aspire / VCarve
-    <slug>_<material>_sheet<N>_vectric.txt   data file for the ShopBot CNC Designer Vectric gadget
+    <slug>_<material>_sheet<N>.dxf   vectors on toolpath layers for Vectric Aspire / VCarve, with the job
+                                     settings on its JOB_INFO layer for the ShopBot CNC Designer gadget
 plus:
     vectric_setup.md                 Vectric job setup and toolpath per layer
     cutlist.md                       parts, sizes, features, sheet assignment, setup notes
@@ -227,6 +227,13 @@ def feature_ops(part, mat, tool, cut):
         ftype = f.get("type")
         label = f.get("label", ftype)
         desc = f"{part['label']} - {label}"
+        if ftype == "edge_profile":
+            depth = float(f.get("depth", 0))
+            if depth <= 0 or depth >= T - EPS:
+                raise SpecError(f"{desc}: edge_profile depth must be between 0 and the thickness {T}")
+            if str(f.get("side", "outside")).lower() not in ("outside", "inside", "on"):
+                raise SpecError(f"{desc}: edge_profile side must be outside, inside or on")
+            continue  # cut in Vectric with a form tool; the .sbp has no form-tool moves
         if ftype == "hole":
             hx, hy, hr = float(f["x"]), float(f["y"]), float(f["diameter"]) / 2
             bbox = (hx - hr, hy - hr, hx + hr, hy + hr)
@@ -685,6 +692,9 @@ def write_svg(path, spec, mat, sheet_no, parts, ops):
     for p in parts:
         pts = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in (to_sheet(p, x, y) for x, y in p["outline"]))
         o.append(f'<polygon points="{pts}" fill="#e2c89a" stroke="#5b4320" stroke-width="1.2"/>')
+        if any(f.get("type") == "edge_profile" for f in p["features"]):
+            o.append(f'<polygon points="{pts}" fill="none" stroke="#d35400" stroke-width="2.5" '
+                     f'stroke-dasharray="5 4"/>')
     for op in ops:
         if op["kind"] in ("outside", "skin"):
             continue
@@ -710,7 +720,7 @@ def write_svg(path, spec, mat, sheet_no, parts, ops):
         o.append(f'<text x="{X(cx):.1f}" y="{Y(cy) + fs * 0.9:.1f}" font-size="{fs * 0.85:.1f}" text-anchor="middle" '
                  f'fill="#444">{dims}</text>')
     o.append(f'<text x="20" y="{H - 8:.0f}" font-size="11" fill="#555">Brown = pockets/rabbets/dados on the up face. '
-             'Blue = outside profile toolpath. ' + ('Onionskin hold-down: ' + str(spec["cut"]["skin"]) + ' in skin, final pass last.' if spec["cut"]["hold"] == "onionskin" else 'Orange dots = tabs.') + '</text>')
+             'Blue = outside profile toolpath. Dashed orange = form-tool edge profile (Vectric only). ' + ('Onionskin hold-down: ' + str(spec["cut"]["skin"]) + ' in skin, final pass last.' if spec["cut"]["hold"] == "onionskin" else 'Orange dots = tabs.') + '</text>')
     o.append("</svg>")
     with open(path, "w") as fh:
         fh.write("\n".join(o))
@@ -730,6 +740,8 @@ def describe_feature(f):
         return f"hole d{f['diameter']} at ({f['x']},{f['y']}) {f.get('depth', 'through')}"
     if t == "cutout":
         return f"cutout {f['w']}x{f['h']} at ({f['x']},{f['y']})"
+    if t == "edge_profile":
+        return f"edge profile {f.get('label', 'form tool')} {f.get('side', 'outside')} {f['depth']}d (form tool, Vectric only)"
     return f"pocket {f['w']}x{f['h']} at ({f['x']},{f['y']}) {f['depth']}d"
 
 
@@ -768,6 +780,12 @@ def run(spec_path, out_dir):
             sheet_parts = b.placed
             ops = []
             for p in sheet_parts:
+                for f in p["features"]:
+                    if f.get("type") == "edge_profile":
+                        msg = (f"{p['name']}: edge profile '{f.get('label', 'form tool')}' is not in the .sbp; "
+                               "cut it from Vectric with the gadget's form-tool picker")
+                        if msg not in warnings:
+                            warnings.append(msg)
                 p["small"] = min(p["L"], p["W"]) <= cut["small_part_width"] + EPS
                 local = feature_ops(p, mat, tool, cut)
                 prof = outside_profile(p, mat, tool, cut)
@@ -791,12 +809,10 @@ def run(spec_path, out_dir):
             ents = []
             for p in sheet_parts:
                 ents += vectric_export.part_vectors(p, mat, tool, feature_rect, to_sheet)
-            vectric_export.write_dxf(os.path.join(out_dir, base + ".dxf"), mat, ents)
-            vectric_export.write_gadget_data(os.path.join(out_dir, base + "_vectric.txt"), spec, mat,
-                                             si, len(bins), base, sheet_parts, ents)
-            vsheets.append({"dxf": base + ".dxf", "sbp": base + ".sbp", "data": base + "_vectric.txt",
-                            "sheet": si, "mat": mat, "ents": ents})
-            files += [base + ".sbp", base + ".svg", base + ".dxf", base + "_vectric.txt"]
+            vectric_export.write_dxf(os.path.join(out_dir, base + ".dxf"), mat, ents,
+                                     vectric_export.job_info_texts(spec, mat, si, len(bins)))
+            vsheets.append({"dxf": base + ".dxf", "sbp": base + ".sbp", "sheet": si, "mat": mat, "ents": ents})
+            files += [base + ".sbp", base + ".svg", base + ".dxf"]
             layout["sheets"].append({
                 "file": base + ".sbp", "material": mkey, "sheet": si,
                 "parts": [{"label": p["label"], "length": p["L"], "width": p["W"], "rotation": p["rot"],
@@ -857,8 +873,8 @@ def write_cutlist(path, spec, parts, layout, warnings):
               (f"- Onionskin final passes on small parts (narrowest side {cut['small_part_width']:g} in or less) and "
                f"on holes and cutouts run at {cut['small_skin_feed_ipm']:g} in/min to keep them from moving."
                if cut["hold"] == "onionskin" else "- Tabs hold the parts; add the tabs in your CAM preview if needed."),
-              "- Vectric: each sheet also has a .dxf with one layer per toolpath and a _vectric.txt for the "
-              "ShopBot CNC Designer gadget; see vectric_setup.md."]
+              "- Vectric: each sheet also has a .dxf with one layer per toolpath and the job settings on its "
+              "JOB_INFO layer. Run the ShopBot CNC Designer gadget and pick the .dxf; see vectric_setup.md."]
     if spec.get("assembly"):
         lines += ["", "## Assembly", ""] + [f"{i}. {s}" for i, s in enumerate(spec["assembly"], 1)]
     if warnings:

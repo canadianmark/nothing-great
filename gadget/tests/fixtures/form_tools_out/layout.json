@@ -1,0 +1,36 @@
+{
+  "project": "Gadget form-tool test",
+  "sheets": [
+    {
+      "file": "gadget_form_tool_test_mdf34_sheet1.sbp",
+      "material": "mdf34",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Door",
+          "length": 20.0,
+          "width": 16.0,
+          "rotation": 90,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Panel",
+          "length": 20.0,
+          "width": 12.0,
+          "rotation": 90,
+          "x": 0.5,
+          "y": 21.0
+        },
+        {
+          "label": "Shelf",
+          "length": 18.0,
+          "width": 5.0,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 41.5
+        }
+      ]
+    }
+  ]
+}

@@ -19,8 +19,10 @@ posts with their own ShopBot post. The user's shop runs Aspire 11.5.
 | `PROFILE_INSIDE_THRU` | through holes (circles) and rectangular cutouts | Profile, Inside, through |
 | `PROFILE_OUTSIDE_THRU` | finished part outlines | Profile, Outside, through |
 | `PROFILE_OUTSIDE_THRU_SMALL` | outlines of parts whose narrowest side is at most `cut.small_part_width` | Profile, Outside; onionskin pass at `cut.small_skin_feed_ipm` |
+| `FORM_<side>_<d>_<NAME>` | outlines of parts with an `edge_profile` feature; side `OUTSIDE`, `INSIDE` or `ON` | Profile with the form tool picked in the gadget, depth `d`; not in the `.sbp` |
 | `PART_LABELS` | part names (text) | none |
 | `SHEET_BOUNDARY` | sheet outline | none |
+| `JOB_INFO` | small text records `SBCNC|KEY=value|...` with the material, sheet, machine, tool and hold-down settings | none; the gadget reads them to fill its form |
 
 Pocket vectors follow the same rules as the `.sbp` pockets:
 
@@ -54,10 +56,16 @@ layers, outlines against `layout.json`, and that every pocket and inside vector 
 
 ## Gadget
 
-`gadget/ShopBot_CNC_Designer/` in the repository is a Lua gadget that reads a sheet's
-`_vectric.txt`, creates the job and vectors (or uses an imported DXF's layers), and builds all the
-toolpaths above. `gadget/tests/run_tests.lua` checks it against a mock of the Vectric API:
+`gadget/ShopBot_CNC_Designer/` in the repository is a Lua gadget, installed from
+`dist/ShopBot_CNC_Designer.vgadget` with Gadgets > Install Gadget. The user picks a sheet's `.dxf`; the
+gadget fills a form from `JOB_INFO` (tool, speeds, thickness, hold-down, plus a form-tool picker per
+`FORM_` layer), creates the job, imports the DXF with Aspire's importer and builds all the toolpaths
+above by layer. `gadget/tests/run_tests.lua` checks it against a mock of the Vectric API:
 
 ```bash
-lua5.2 gadget/tests/run_tests.lua <sheet>_vectric.txt
+lua5.2 gadget/tests/run_tests.lua <sheet>.dxf
 ```
+
+When a design needs an edge profile (roundover on a door, chamfer on a shelf), add an `edge_profile`
+feature: the DXF gets a `FORM_` layer and the gadget asks for the bit. The `.sbp` leaves it out and
+the cut list warns, so for those parts post from Vectric.

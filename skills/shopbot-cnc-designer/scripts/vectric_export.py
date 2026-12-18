@@ -5,8 +5,6 @@ Called by cnc_engine.py for every sheet. Writes:
     <slug>_<material>_sheet<N>.dxf   AutoCAD R12 ASCII DXF, inches, at sheet position (origin = sheet
                                      lower-left), one layer per toolpath, ready to import into a Vectric
                                      job of the same sheet size
-    <slug>_<material>_sheet<N>_vectric.txt   data file for the ShopBot CNC Designer gadget (same
-                                     vectors plus tool, depths and hold-down settings)
     vectric_setup.md                 job setup and the toolpath to apply to each layer, in cut order
 
 Layer scheme (the part after the prefix is the cut depth in inches):
@@ -18,8 +16,13 @@ Layer scheme (the part after the prefix is the cut depth in inches):
     PROFILE_OUTSIDE_THRU  finished part outlines: Profile toolpath, Outside
     PROFILE_OUTSIDE_THRU_SMALL  outlines of small parts (narrowest side <= cut.small_part_width):
                           same profile, but the onionskin final pass runs at the slower small-part feed
+    FORM_<side>_<depth>_<NAME>  edges to run a form tool along (roundover, ogee, chamfer...): Profile
+                          toolpath with the form tool picked in the gadget, <side> OUTSIDE / INSIDE / ON,
+                          <depth> how deep the bit goes from the top. Not in the .sbp.
     PART_LABELS           part names as text (reference only, no toolpath)
     SHEET_BOUNDARY        the sheet outline (reference only, no toolpath)
+    JOB_INFO              tiny text records "SBCNC|KEY=value|..." with the material, sheet, machine, tool
+                          and hold-down settings; the ShopBot CNC Designer gadget reads them to fill its form
 
 Standard library only.
 """
@@ -28,7 +31,7 @@ import math
 EPS = 1e-6
 EDGE_CLEAR = 0.05  # how far past a part edge the tool centre runs, same as the .sbp pockets
 
-LAYER_COLOURS = {"SHEET_BOUNDARY": 8, "PART_LABELS": 7, "PROFILE_OUTSIDE_THRU": 5,
+LAYER_COLOURS = {"SHEET_BOUNDARY": 8, "PART_LABELS": 7, "JOB_INFO": 8, "PROFILE_OUTSIDE_THRU": 5,
                  "PROFILE_OUTSIDE_THRU_SMALL": 4, "PROFILE_INSIDE_THRU": 3}
 OUTSIDE_LAYERS = ("PROFILE_OUTSIDE_THRU", "PROFILE_OUTSIDE_THRU_SMALL")
 
@@ -39,6 +42,20 @@ def depth_str(d):
 
 def pocket_layer(depth):
     return f"POCKET_{depth_str(depth)}"
+
+
+FORM_SIDES = ("OUTSIDE", "INSIDE", "ON")
+
+
+def form_layer(f):
+    """Layer for an edge_profile feature: FORM_<side>_<depth>_<NAME>."""
+    side = str(f.get("side", "outside")).upper()
+    if side not in FORM_SIDES:
+        raise ValueError(f"edge_profile side must be outside, inside or on, not {f.get('side')}")
+    name = "".join(ch if ch.isalnum() else "_" for ch in str(f.get("label", "PROFILE")).upper()).strip("_")
+    while "__" in name:
+        name = name.replace("__", "_")
+    return f"FORM_{side}_{depth_str(float(f['depth']))}_{name or 'PROFILE'}"
 
 
 # --------------------------------------------------------------------------- rectangle union
@@ -131,6 +148,8 @@ def part_vectors(part, mat, tool, feature_rect, to_sheet):
         elif t == "cutout":
             x0, y0, x1, y1 = feature_rect(f, L, W)
             ents.append(("poly", "PROFILE_INSIDE_THRU", sheet([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])))
+        elif t == "edge_profile":
+            ents.append(("poly", form_layer(f), sheet(part["outline"])))
     for depth, rects in sorted(by_depth.items()):
         for loop in rect_union_loops(rects):
             ents.append(("poly", pocket_layer(depth), sheet(loop)))
@@ -144,9 +163,38 @@ def part_vectors(part, mat, tool, feature_rect, to_sheet):
 
 # --------------------------------------------------------------------------- DXF R12 writer
 
-def write_dxf(path, mat, ents):
+def job_info_texts(spec, mat, sheet_no, sheet_total):
+    """JOB_INFO records for the gadget, split so no TEXT string passes 200 characters."""
+    tool, cut, mc = spec["tool"], spec["cut"], spec["machine"]
+    clean = lambda v: str(v).replace("|", "/").replace("=", "-").replace("\r", " ").replace("\n", " ")
+    n = lambda v: (f"{float(v):.6f}".rstrip("0").rstrip("."))
+    kv = [("PROJECT", clean(spec["project"])), ("SHEET", f"{sheet_no}/{sheet_total}"),
+          ("MAT", clean(mat["name"])), ("T", n(mat["thickness"])), ("X", n(mat["sheet_x"])), ("Y", n(mat["sheet_y"])),
+          ("Z0", mc["z_zero"]), ("SAFE", n(mc["safe_z"])),
+          ("HOME", f"{n(mc['home_x'])},{n(mc['home_y'])},{n(mc['home_z'])}"),
+          ("TOOL", clean(tool["name"])), ("TNUM", str(int(tool["number"]))), ("DIA", n(tool["diameter"])),
+          ("PASS", n(tool["pass_depth"])), ("STEP", n(tool["stepover"])),
+          ("FEED", n(round(tool["feed_ips"] * 60, 3))), ("PLUNGE", n(round(tool["plunge_ips"] * 60, 3))),
+          ("RPM", str(int(mc["spindle_rpm"]))), ("HOLD", cut["hold"]), ("SKIN", n(cut["skin"])),
+          ("OVER", n(cut["overcut"])), ("SMALLFEED", n(cut["small_skin_feed_ipm"])),
+          ("TABW", n(cut["tab_width"])), ("TABH", n(cut["tab_height"])),
+          ("CLIMB", "1" if cut["climb"] else "0"), ("RAMP", n(cut["ramp_distance"]))]
+    out, cur = [], "SBCNC"
+    for k, v in kv:
+        item = f"|{k}={v}"
+        if len(cur) + len(item) > 200:
+            out.append(cur)
+            cur = "SBCNC"
+        cur += item
+    out.append(cur)
+    return out
+
+
+def write_dxf(path, mat, ents, info=None):
     sx, sy = mat["sheet_x"], mat["sheet_y"]
     ents = [("poly", "SHEET_BOUNDARY", [(0, 0), (sx, 0), (sx, sy), (0, sy)])] + ents
+    for i, txt in enumerate(info or []):
+        ents.append(("text", "JOB_INFO", (0.1, 0.1 + 0.15 * i), 0.1, txt, "left"))
     layers = []
     for e in ents:
         if e[1] not in layers:
@@ -191,14 +239,15 @@ def write_dxf(path, mat, ents):
             (x, y), h, s = e[2], e[3], e[4]
             s = s.replace("\n", " ")
             g(0, "TEXT"); g(8, layer); g(10, n(x)); g(20, n(y)); g(30, n(0)); g(40, n(h)); g(1, s)
-            g(72, 1); g(11, n(x)); g(21, n(y)); g(31, n(0)); g(73, 2)
+            if len(e) < 6:  # centred labels; JOB_INFO stays left-aligned at its insert point
+                g(72, 1); g(11, n(x)); g(21, n(y)); g(31, n(0)); g(73, 2)
     g(0, "ENDSEC")
     g(0, "EOF")
     with open(path, "w", newline="\r\n") as fh:
         fh.write("\n".join(out) + "\n")
 
 
-# --------------------------------------------------------------------------- gadget data file
+# --------------------------------------------------------------------------- layers
 
 def ordered_layers(ents):
     layers = []
@@ -206,83 +255,28 @@ def ordered_layers(ents):
         if e[1] not in layers:
             layers.append(e[1])
     pockets = sorted([l for l in layers if l.startswith("POCKET_")], key=lambda l: float(l.split("_")[1]))
-    return layers, pockets
-
-
-def write_gadget_data(path, spec, mat, sheet_no, sheet_total, base, parts, ents):
-    """Plain-text data for the Lua gadget: one record per line, fields separated by '|'.
-    Lua has no JSON reader, so the format is chosen to parse with string.gmatch alone."""
-    tool, cut, mc = spec["tool"], spec["cut"], spec["machine"]
-    clean = lambda v: str(v).replace("|", "/").replace("\r", " ").replace("\n", " ")
-    n = lambda v: f"{v:.6f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
-    layers, pockets = ordered_layers(ents)
-    kinds = {}
-    for p in parts:
-        for f in p["features"]:
-            t = f["type"]
-            if t in ("rabbet", "dado", "groove", "pocket"):
-                d = round(float(f["depth"]), 4)
-            elif t == "hole" and f.get("depth", "through") != "through" and float(f["depth"]) < mat["thickness"] - EPS:
-                d = round(float(f["depth"]), 4)
-            else:
-                continue
-            kinds.setdefault(pocket_layer(d), [])
-            label = "hole" if t == "hole" else t
-            if label not in kinds[pocket_layer(d)]:
-                kinds[pocket_layer(d)].append(label)
-    L = ["# shopbot-cnc-designer data for the ShopBot CNC Designer Vectric gadget.",
-         "# Inches. One record per line, fields separated by |. Coordinates are sheet coordinates",
-         "# (origin = sheet lower-left corner). Generated together with " + base + ".sbp and .dxf.",
-         "FORMAT|1",
-         f"PROJECT|{clean(spec['project'])}",
-         f"SHEET|{sheet_no}|{sheet_total}|{base}",
-         f"MATERIAL|{clean(mat['name'])}|{n(float(mat['sheet_x']))}|{n(float(mat['sheet_y']))}|{n(float(mat['thickness']))}",
-         f"MACHINE|{mc['z_zero']}|{n(float(mc['safe_z']))}|{n(float(mc['home_x']))}|{n(float(mc['home_y']))}|"
-         f"{n(float(mc['home_z']))}",
-         f"TOOL|{clean(tool['name'])}|{tool['number']}|{n(float(tool['diameter']))}|{n(float(tool['pass_depth']))}|"
-         f"{n(float(tool['stepover']))}|{n(round(tool['feed_ips'] * 60, 3))}|{n(round(tool['plunge_ips'] * 60, 3))}|"
-         f"{int(mc['spindle_rpm'])}",
-         f"HOLD|{cut['hold']}|{n(float(cut['skin']))}|{n(float(cut['overcut']))}|{n(float(cut['small_skin_feed_ipm']))}|"
-         f"{n(float(cut['tab_width']))}|{n(float(cut['tab_height']))}|{'climb' if cut['climb'] else 'conventional'}",
-         f"RAMP|{n(float(cut['ramp_distance']))}"]
-    for l in pockets:
-        L.append(f"LAYER|{l}|pocket|{l.split('_')[1]}|{','.join(kinds.get(l, ['pocket']))}")
-    if "PROFILE_INSIDE_THRU" in layers:
-        L.append("LAYER|PROFILE_INSIDE_THRU|inside|through|small")
-    for l in OUTSIDE_LAYERS:
-        if l in layers:
-            L.append(f"LAYER|{l}|outside|through|{'small' if l.endswith('SMALL') else 'large'}")
-    for e in ents:
-        if e[0] == "poly":
-            L.append(f"POLY|{e[1]}|" + ";".join(f"{n(round(x, 6))},{n(round(y, 6))}" for x, y in e[2]))
-        elif e[0] == "circle":
-            (cx, cy), r = e[2], e[3]
-            L.append(f"CIRCLE|{e[1]}|{n(round(cx, 6))}|{n(round(cy, 6))}|{n(round(r, 6))}")
-        elif e[0] == "text":
-            (x, y), h, txt = e[2], e[3], e[4]
-            L.append(f"LABEL|{n(round(x, 4))}|{n(round(y, 4))}|{n(round(h, 3))}|{clean(txt)}")
-    L.append("END")
-    with open(path, "w", newline="\r\n") as fh:
-        fh.write("\n".join(L) + "\n")
+    forms = [l for l in layers if l.startswith("FORM_")]
+    return layers, pockets, forms
 
 
 # --------------------------------------------------------------------------- setup sheet
 
 def write_vectric_setup(path, spec, sheets):
-    """sheets: list of dicts {dxf, sbp, data, mat, ents}."""
+    """sheets: list of dicts {dxf, sbp, mat, ents}."""
     tool, cut, mc = spec["tool"], spec["cut"], spec["machine"]
     d = tool["diameter"]
     feed, plunge = tool["feed_ips"] * 60, tool["plunge_ips"] * 60
     slow = min(cut["small_skin_feed_ipm"], feed)
     L = [f"# {spec['project']} - Vectric (Aspire / VCarve) setup", "",
-         "Two ways in. The quick one: run the ShopBot CNC Designer gadget (Gadgets menu) on a sheet's",
-         "`_vectric.txt` file; it creates the job, the vectors and every toolpath below. The manual one:",
-         "import the sheet's `.dxf` and build the toolpaths yourself from this sheet. Written against",
-         "Aspire 11.5. In Vectric, Cut Depth is measured from the Start Depth, not from the surface.", ""]
+         "Two ways in. The quick one: run the ShopBot CNC Designer gadget (Gadgets menu) and pick a sheet's",
+         "`.dxf`; its form is filled from the DXF's JOB_INFO layer, and it creates the job, imports the vectors",
+         "and builds every toolpath below. The manual one: import the `.dxf` and build the toolpaths yourself",
+         "from this sheet. Written against Aspire 11.5. In Vectric, Cut Depth is measured from the Start",
+         "Depth, not from the surface.", ""]
     for s in sheets:
         mat = s["mat"]
         T = mat["thickness"]
-        layers, pockets = ordered_layers(s["ents"])
+        layers, pockets, forms = ordered_layers(s["ents"])
         outs = [l for l in OUTSIDE_LAYERS if l in layers]
         has_inside = "PROFILE_INSIDE_THRU" in layers
         through = T + cut["overcut"]
@@ -302,7 +296,7 @@ def write_vectric_setup(path, spec, sheets):
               "- Do not join, weld or move vectors. Rabbet and dado vectors run "
               f"{d / 2 + EDGE_CLEAR:.3f} in past the part edge on purpose,",
               "  so the bit clears the corners.",
-              "- Hide or delete PART_LABELS and SHEET_BOUNDARY before toolpathing.",
+              "- Hide or delete PART_LABELS, SHEET_BOUNDARY and JOB_INFO before toolpathing.",
               "",
               "### 3. Tool", "",
               f"- {tool['name']}, tool {tool['number']}: diameter {d} in, pass depth {tool['pass_depth']} in, "
@@ -317,6 +311,11 @@ def write_vectric_setup(path, spec, sheets):
         for pl in pockets:
             dep = float(pl.split("_")[1])
             L.append(f"| {k} | {pl} | Pocket, offset | 0 | {dep:g} | climb | Pocket {dep:g} |")
+            k += 1
+        for fl in forms:
+            _, side, dep, name = fl.split("_", 3)
+            L.append(f"| {k} | {fl} | Profile, {side.title()}, form tool | 0 | {float(dep):g} | your {name.lower().replace('_', ' ')} "
+                     f"bit's own feeds, not in the .sbp | {name.replace('_', ' ').title()} |")
             k += 1
         ramp = f"ramp smooth {cut['ramp_distance']:g} in, no tabs, no leads"
         if has_inside:

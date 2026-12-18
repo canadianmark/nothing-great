@@ -33,7 +33,11 @@ python3 skills/shopbot-cnc-designer/scripts/verify_dxf.py out/dart_board_case_pl
 
 Each sheet also gets a `.dxf` (R12, inches, sheet coordinates) with one layer per toolpath, and
 `vectric_setup.md` lists the job setup and the toolpath, depth and order for each layer. See
-`skills/shopbot-cnc-designer/references/vectric.md`. Reference files for a future one-click Gadget go in
-`gadget/reference/`.
+`skills/shopbot-cnc-designer/references/vectric.md`.
+
+The ShopBot CNC Designer gadget (`gadget/`, install `dist/ShopBot_CNC_Designer.vgadget` with Gadgets >
+Install Gadget) takes that `.dxf`: it fills a settings form from the DXF's `JOB_INFO` layer, asks for
+a form tool for each edge-profile layer, then creates the job, imports the vectors and builds every
+toolpath by layer. `gadget/reference/` holds the hand-built Aspire job it was matched against.
 
 Always preview a new file in ShopBot's software and air-cut above the material before the first real cut.
