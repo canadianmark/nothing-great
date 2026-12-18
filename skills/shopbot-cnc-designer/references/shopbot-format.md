@@ -13,7 +13,7 @@ CN, 90                                  ShopBot's standard pre-file custom cut
 TR,18000                                spindle RPM (ignored on routers without speed control)
 C6                                      spindle/router ON
 PAUSE 2
-MS,2.8,0.5                              move speeds in INCHES PER SECOND: XY, Z
+MS,2.783,0.8                            move speeds in INCHES PER SECOND: XY, Z
 J3,x,y,0.2                              jog at safe Z to each start, retract at the same XY
 M3,x,y,z                                cutting moves
 C7                                      spindle OFF
@@ -42,25 +42,25 @@ SA                             	'Set program to absolute coordinate mode
 CN, 90
 'New Path
 'Toolpath Name = Onionskin Holes 250
-'Tool Name   = End Mill (0.25 inch) Downcut Amana
+'Tool Name   = Mortise Compression End Mill (0.25 inch)  Amana
 
-&PWSafeZ = 0.200
+&PWSafeZ = 0.250
 &PWZorigin = Material Surface
 &PWMaterial = 0.690
-'&ToolName = "End Mill (0.25 inch) Downcut Amana"
+'&ToolName = "Mortise Compression End Mill (0.25 inch)  Amana"
 &Tool =1           'Tool number to change to
 C9                   'Change tool
 TR,18000               'Set spindle RPM
 C6                   'Spindle on
 PAUSE 2
 '
-MS,2.8,0.5
+MS,2.783,0.8
 JZ,3.000000
-J3,x,y,0.200000          jog to start at safe Z
-M3,x,y,-0.610000         onionskin pass (0.08 left)
+J3,x,y,0.250000          jog to start at safe Z
+M3,x,y,-0.670000         onionskin pass (0.02 left)
 ...
-J3,x,y,0.200000          retract at the same XY
-M3,x,y,-0.720000         final pass, 0.03 into the spoilboard
+J3,x,y,0.250000          retract at the same XY
+M3,x,y,-0.700000         final pass, 0.01 into the spoilboard
 ...
 JZ,3.000000
 J3,0.000000,0.000000,3.000000
@@ -80,14 +80,14 @@ Lines end in CRLF because the ShopBot control software runs on Windows.
 Z: positive is up. With `"z_zero": "material"` the top of the sheet is Z0 and through cuts end at
 `-(T + overcut)`. With `"z_zero": "table"` the spoilboard is Z0 and through cuts end at `-overcut`.
 
-Onionskin (default): rough passes stop `skin` (0.08 in) above the bottom; the final full-depth pass of
+Onionskin (default): rough passes stop `skin` (0.02 in) above the bottom; the final full-depth pass of
 every profile and through hole is collected at the end of the file (holes first, then parts, small parts
 first), so the sheet stays one piece under the vacuum until the last moves.
 
 Tabs (`"hold": "tabs"`): on the passes that go deeper than `T - tab_height`, the profile lifts to the tab top over each tab
 span (tab width + tool diameter along the path, so the bridge left in the part is about the tab width).
 
-Speeds: ShopBot `MS` is in/s. This shop runs MS,2.8,0.5 with a 1/4 in downcut at 18,000 RPM. Divide ipm by 60 when a user gives feeds in ipm.
+Speeds: ShopBot `MS` is in/s. This shop runs MS,2.783,0.8 (167 in/min feed, 48 in/min plunge; 167 is the machine's max with 1/4 in bits) with a 1/4 in Amana mortise compression bit at 18,000 RPM, 0.125 in per pass. Small-part and hole onionskin passes drop to 98 in/min (MS,1.633,0.8). Divide ipm by 60 when a user gives feeds in ipm.
 
 If the user's machine needs something specific in the header (custom `CN` routines, a different
 spindle-start command, a tool change macro), add a key for it to `write_sbp` in `cnc_engine.py`

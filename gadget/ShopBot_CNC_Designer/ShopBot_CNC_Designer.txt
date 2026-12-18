@@ -1,0 +1,1 @@
+Pick a shopbot-cnc-designer sheet DXF: fills a settings form from its JOB_INFO layer, asks for form tools, imports the vectors and builds every toolpath by layer.

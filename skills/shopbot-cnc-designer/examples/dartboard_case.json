@@ -3,15 +3,15 @@
   "description": "Wall-hung dart board case. 24 x 24 in clear interior, 4 in clear interior depth, 3/4 in plywood measured at 0.690 in. Sides run full height with end rabbets that capture the top and bottom; all four carcass parts carry a back rabbet so the back sits flush. One full-overlay, square-cornered solid door covers the whole front (25.38 x 25.38 in). All parts on one 96 x 48 sheet, XY zero at the sheet's lower-left corner, 1/4 in of material left between toolpaths, onionskin hold-down.",
   "machine": {
     "work_x": 96, "work_y": 48,
-    "safe_z": 0.2, "home_z": 3.0,
+    "safe_z": 0.25, "home_z": 3.0,
     "spindle_rpm": 18000, "z_zero": "material", "atc": true
   },
   "tool": {
-    "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1, "diameter": 0.25,
-    "pass_depth": 0.25, "feed_ips": 2.8, "plunge_ips": 0.5, "stepover": 0.4
+    "name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
+    "pass_depth": 0.125, "feed_ips": 2.783333, "plunge_ips": 0.8, "stepover": 0.4
   },
   "cut": {
-    "hold": "onionskin", "skin": 0.08, "overcut": 0.03,
+    "hold": "onionskin", "skin": 0.02, "overcut": 0.01,
     "sheet_margin": 0.5, "part_gap": 0.25
   },
   "materials": {

@@ -1,0 +1,131 @@
+{
+  "project": "Dart Board Case",
+  "description": "Wall-hung dart board case, MDF test build. 24 x 24 in clear interior, 4 in clear interior depth, 3/4 in material at 0.750 in true thickness. Sides run full height with end rabbets that capture the top and bottom; all four carcass parts carry a back rabbet so the back sits flush. One full-overlay solid square door (25.50 x 25.50 in) with two 35 mm Blum cup-hinge bores. All parts on one 96 x 48 sheet, XY zero at the sheet's lower-left corner, 1/4 in between toolpaths, onionskin hold-down.",
+  "machine": {
+    "work_x": 96,
+    "work_y": 48,
+    "safe_z": 0.25,
+    "home_z": 3.0,
+    "spindle_rpm": 18000,
+    "z_zero": "material",
+    "atc": true
+  },
+  "tool": {
+    "name": "Mortise Compression End Mill (0.25 inch)  Amana",
+    "number": 1,
+    "diameter": 0.25,
+    "pass_depth": 0.125,
+    "feed_ips": 2.783333333333333,
+    "plunge_ips": 0.8,
+    "stepover": 0.4
+  },
+  "cut": {
+    "hold": "onionskin",
+    "skin": 0.02,
+    "overcut": 0.01,
+    "sheet_margin": 0.5,
+    "part_gap": 0.25,
+    "small_part_width": 6.0,
+    "small_skin_feed_ipm": 98,
+    "ramp_distance": 4.0
+  },
+  "materials": {
+    "mdf34": {
+      "name": "3/4 in MDF (0.750)",
+      "thickness": 0.75,
+      "sheet_x": 96,
+      "sheet_y": 48,
+      "grain": "none"
+    }
+  },
+  "parts": [
+    {
+      "name": "Side",
+      "qty": 2,
+      "length": 25.5,
+      "width": 4.75,
+      "grain": "length",
+      "features": [
+        {
+          "type": "rabbet",
+          "label": "bottom rabbet",
+          "edge": "x_min",
+          "width": 0.75,
+          "depth": 0.375
+        },
+        {
+          "type": "rabbet",
+          "label": "top rabbet",
+          "edge": "x_max",
+          "width": 0.75,
+          "depth": 0.375
+        },
+        {
+          "type": "rabbet",
+          "label": "back rabbet",
+          "edge": "y_max",
+          "width": 0.75,
+          "depth": 0.375
+        }
+      ]
+    },
+    {
+      "name": "Top/Bottom",
+      "qty": 2,
+      "length": 24.75,
+      "width": 4.75,
+      "grain": "length",
+      "features": [
+        {
+          "type": "rabbet",
+          "label": "back rabbet",
+          "edge": "y_max",
+          "width": 0.75,
+          "depth": 0.375
+        }
+      ]
+    },
+    {
+      "name": "Back",
+      "qty": 1,
+      "length": 24.75,
+      "width": 24.75,
+      "grain": "length"
+    },
+    {
+      "name": "Door",
+      "qty": 1,
+      "length": 25.5,
+      "width": 25.5,
+      "grain": "length",
+      "features": [
+        {
+          "type": "hole",
+          "label": "Blum 35mm hinge cup (lower)",
+          "x": 0.886,
+          "y": 3.5,
+          "diameter": 1.378,
+          "depth": 0.5
+        },
+        {
+          "type": "hole",
+          "label": "Blum 35mm hinge cup (upper)",
+          "x": 0.886,
+          "y": 22.0,
+          "diameter": 1.378,
+          "depth": 0.5
+        }
+      ]
+    }
+  ],
+  "assembly": [
+    "Machined faces are the INSIDE faces. Sides: rabbets at both ends and along the back edge. Top/Bottom: rabbet along the back edge. Door: two 35 mm hinge cup bores on the inside face.",
+    "Dry fit: Top and Bottom drop into the end rabbets of the Sides, back rabbets aligned to the rear. Outside of the carcass should measure 25.50 x 25.50 x 4.75 in; inside 24 x 24 x 4 in.",
+    "Glue and screw the Sides to the Top and Bottom through the side faces (2 screws per joint, pre-drilled; in MDF use confirmat or coarse-thread screws and keep them 3/4 in from the ends).",
+    "Check the carcass for square by measuring diagonals, then glue/screw the Back into the back rabbet.",
+    "Mount the dart board on the Back at the interior centre: 12.375 in from each edge of the back panel.",
+    "Hinges: press two Blum full-overlay 110 deg Clip Top hinges (e.g. 71B3550) into the cup bores. Cup centres are 22.5 mm (0.886 in) from the hinge edge = 5 mm boring distance, 3.5 in from the top and bottom edges. Rotate the door 180 deg to hang it left or right.",
+    "Fit 0 mm Blum Clip mounting plates on the inside face of the hinge-side Side, 37 mm from its front edge, level with the cup centres (3.5 in from the outside top and bottom of the case). Adjust the hinge screws so the door edges line up with the outside of the carcass.",
+    "Add a magnetic catch and knob, then hang the case so the bullseye is 68 in from the floor."
+  ]
+}

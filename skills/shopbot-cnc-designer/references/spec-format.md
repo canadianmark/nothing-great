@@ -9,7 +9,7 @@ defaults shown.
   "description": "One paragraph shown at the top of cutlist.md",
   "machine": {
     "work_x": 96, "work_y": 48,        // machinable travel; parts are nested inside min(sheet, work area)
-    "safe_z": 0.2,                     // clearance above the material surface for jogs
+    "safe_z": 0.25,                    // clearance above the material surface for jogs
     "home_z": 3.0, "home_x": 0, "home_y": 0,  // where the file parks at the end
     "spindle_rpm": 18000,
     "z_zero": "material",              // "material" (top of sheet = Z0) or "table" (spoilboard = Z0)
@@ -17,23 +17,26 @@ defaults shown.
     "spindle_warmup_s": 2
   },
   "tool": {
-    "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1,
+    "name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1,
     "diameter": 0.25,
-    "pass_depth": 0.25,                // max depth per pass; passes are split evenly
-    "feed_ips": 2.8,                   // ShopBot MS move speed, inches per SECOND (2.8 = 168 ipm)
-    "plunge_ips": 0.5,
+    "pass_depth": 0.125,               // max depth per pass; passes are split evenly
+    "feed_ips": 2.7833,                // ShopBot MS move speed, inches per SECOND (2.7833 = 167 ipm)
+    "plunge_ips": 0.8,                 // 48 ipm
     "stepover": 0.4                    // pocket stepover as a fraction of diameter
   },
   "cut": {
     "hold": "onionskin",               // "onionskin" or "tabs"
-    "skin": 0.08,                      // onionskin left on the rough passes; final passes run last
-    "overcut": 0.03,                   // through cuts go this far below the material
+    "skin": 0.02,                      // onionskin left on the rough passes; final passes run last
+    "overcut": 0.01,                   // through cuts go this far below the material
     "sheet_margin": 0.5,               // sheet edge to part edge (0.5 = 1/4 in of stock outside the kerf)
     "part_gap": 0.25,                  // material left between neighbouring toolpaths (kerf to kerf)
     "tab_width": 0.5, "tab_height": 0.125,
     "tabs": "auto",                    // tabs mode only: "auto", a number per part, or "none"
     "climb": true,                     // climb cut (outside CW, inside CCW) with a CW spindle
-    "allow_rotation": false            // let parts rotate 90 degrees against the grain
+    "allow_rotation": false,           // let parts rotate 90 degrees against the grain
+    "small_part_width": 6.0,           // parts with a narrowest side this size or less count as small
+    "small_skin_feed_ipm": 98,         // onionskin final-pass feed for small parts and inside cutouts
+    "ramp_distance": 4.0               // Vectric profile ramp length (the .sbp itself plunges straight)
   },
   "materials": {                       // replaces the default list entirely when given
     "ply34": {"name": "3/4 in Plywood", "thickness": 0.69, "sheet_x": 96, "sheet_y": 48, "grain": "x"}
@@ -85,6 +88,7 @@ coordinates refer to that shifted frame.
 | `pocket` | `x`, `y`, `w`, `h`, `depth` | rectangle; any side that touches the part edge is cut open |
 | `hole` | `x`, `y` (centre), `diameter`, `depth` (number or `"through"`, default through) | blind holes are cleared as round pockets; through holes are inside profiles without tabs |
 | `cutout` | `x`, `y`, `w`, `h` | rectangular through opening |
+| `edge_profile` | `label` (e.g. `"roundover 3/8"`), `depth`, `side` (`outside` default, `inside`, `on`) | form-tool profile along the part outline; goes on a `FORM_` DXF layer and the gadget asks for the bit. Not in the `.sbp` (the cut list warns) |
 
 Every feature accepts an optional `label` that appears in the .sbp comments and cut list.
 Pocket-type features must be shallower than the material; use `cutout` or a through `hole` otherwise.
