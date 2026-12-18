@@ -23,7 +23,7 @@ Aspire 11.5. In Vectric, Cut Depth is measured from the Start Depth, not from th
 
 ### 3. Tool
 
-- End Mill (0.25 inch) Downcut Carbide, tool 1: diameter 0.25 in, pass depth 0.25 in, stepover 40 %, 18000 RPM, feed 168 in/min, plunge 30 in/min. Safe Z 0.2 in, home Z 3.0 in.
+- Mortise Compression End Mill (0.25 inch)  Amana, tool 1: diameter 0.25 in, pass depth 0.125 in, stepover 40 %, 18000 RPM, feed 167 in/min, plunge 48 in/min. Safe Z 0.25 in, home Z 3.0 in.
 
 ### 4. Toolpaths, in this order
 
@@ -32,13 +32,13 @@ Select a layer's vectors with right-click on the layer > Select All Vectors on L
 | # | Layers | Toolpath | Start depth | Cut depth (from start) | Other | Name |
 |---|---|---|---|---|---|---|
 | 1 | POCKET_0.345 | Pocket, offset | 0 | 0.345 | climb | Pocket 0.345 |
-| 2 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.610 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
-| 3 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.610 | 0.110 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
-| 4 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.610 | 0.110 | climb, ramp smooth 4 in, no tabs, no leads, feed 168 in/min | Onionskin |
+| 2 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.670 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
+| 3 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.670 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
+| 4 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.670 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 167 in/min | Onionskin |
 
 Notes:
 
-- Onionskin: the rough profiles stop 0.08 in above the bottom; the final passes go 0.03 in into the spoilboard and run last. Small parts (narrowest side 6 in or less) and inside cutouts finish at 98 in/min so they stay put without tabs. For the slow passes, edit the tool's feed rate in that toolpath only.
+- Onionskin: the rough profiles stop 0.02 in above the bottom; the final passes go 0.01 in into the spoilboard and run last. Small parts (narrowest side 6 in or less) and inside cutouts finish at 98 in/min so they stay put without tabs. For the slow passes, edit the tool's feed rate in that toolpath only.
 - The 0.25 in bit leaves a 0.125 in radius in inside corners of pockets and cutouts.
 - Save Toolpaths: tick them in order, ShopBot (inch) post (ShopBot TC inch with the ATC), Output all visible toolpaths to one file. The run should match `dart_board_case_ply34_sheet1.sbp` closely.
 - Save the job (.crv3d) to keep the toolpaths.

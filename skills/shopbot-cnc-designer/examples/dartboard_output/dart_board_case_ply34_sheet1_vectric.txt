@@ -5,9 +5,9 @@ FORMAT|1
 PROJECT|Dart Board Case
 SHEET|1|1|dart_board_case_ply34_sheet1
 MATERIAL|3/4 in Plywood (0.690 actual)|96|48|0.69
-MACHINE|material|0.2|0|0|3
-TOOL|End Mill (0.25 inch) Downcut Carbide|1|0.25|0.25|0.4|168|30|18000
-HOLD|onionskin|0.08|0.03|98|0.5|0.125|climb
+MACHINE|material|0.25|0|0|3
+TOOL|Mortise Compression End Mill (0.25 inch)  Amana|1|0.25|0.125|0.4|167|48|18000
+HOLD|onionskin|0.02|0.01|98|0.5|0.125|climb
 RAMP|4
 LAYER|POCKET_0.345|pocket|0.345|rabbet
 LAYER|PROFILE_OUTSIDE_THRU|outside|through|large

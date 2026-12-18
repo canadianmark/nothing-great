@@ -22,13 +22,14 @@ what is missing and matters. Required before generating:
 - Material and its actual thickness. Nominal 3/4 in plywood is often 0.69-0.72 in (the default is
   0.690, this shop's measured 3/4 ply); joinery widths follow the number in the spec, so confirm it.
 - Sheet size and machine work area (default 96 x 48 in for both, a ShopBot PRSalpha/PRS standard 96x48).
-- Tool (default 1/4 in down-cut carbide end mill, tool 1 via C9, 0.25 in per pass, MS 2.8,0.5 in/s,
-  18000 RPM).
+- Tool (default 1/4 in Amana mortise compression end mill, tool 1 via C9, 0.125 in per pass, 40 %
+  stepover, 167 in/min feed and 48 in/min plunge (MS 2.783,0.8), 18000 RPM, safe Z 0.25).
 
 Shop defaults already in the engine (state them, change only if the user says so): all parts nested on
 as few sheets as possible with XY zero at the sheet's lower-left corner (never part centre), 1/4 in of
 material left between neighbouring toolpaths and from the sheet edge, onionskin hold-down (stop
-0.08 in above the bottom, then every final pass at the end of the file, 0.03 in into the spoilboard),
+0.02 in above the bottom, then every final pass at the end of the file, 0.01 in into the spoilboard;
+small parts and holes get their final pass at 98 in/min),
 Z zero on the material surface, home Z 3.0.
 
 Anything else (depth not given, hinge type, back thickness) gets a sensible default that you state as an

@@ -41,17 +41,17 @@ DEFAULTS = {
     "project": "CNC Project",
     "machine": {
         "work_x": 96.0, "work_y": 48.0,
-        "safe_z": 0.2, "home_z": 3.0, "home_x": 0.0, "home_y": 0.0,
+        "safe_z": 0.25, "home_z": 3.0, "home_x": 0.0, "home_y": 0.0,
         "spindle_rpm": 18000, "z_zero": "material", "atc": True, "spindle_warmup_s": 2,
     },
     "tool": {
-        "name": "End Mill (0.25 inch) Downcut Carbide", "number": 1, "diameter": 0.25,
-        "pass_depth": 0.25, "feed_ips": 2.8, "plunge_ips": 0.5, "stepover": 0.4,
+        "name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
+        "pass_depth": 0.125, "feed_ips": 167.0 / 60.0, "plunge_ips": 0.8, "stepover": 0.4,
     },
     "cut": {
-        "overcut": 0.03, "sheet_margin": 0.5, "part_gap": 0.25,
+        "overcut": 0.01, "sheet_margin": 0.5, "part_gap": 0.25,
         "hold": "onionskin",           # "onionskin" or "tabs"
-        "skin": 0.08,                  # onionskin thickness left until the final pass
+        "skin": 0.02,                  # onionskin thickness left until the final pass
         "tab_width": 0.5, "tab_height": 0.125, "tabs": "auto",
         "climb": True, "allow_rotation": False,
         "small_part_width": 6.0,       # parts this narrow or narrower count as small
