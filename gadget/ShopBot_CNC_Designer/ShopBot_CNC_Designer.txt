@@ -1,0 +1,1 @@
+Builds a toolpathed job from a shopbot-cnc-designer _vectric.txt sheet file: job setup, layers, vectors, pockets, profiles and onionskin passes.

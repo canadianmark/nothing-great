@@ -6,13 +6,22 @@ Written for Aspire 11.5 (Lua 5.2) and checked against the Vectric Gadget SDK V12
 
 ## Install
 
-Either:
-
-- Gadgets > Browse Gadget Files, copy the `ShopBot_CNC_Designer` folder there, and restart Aspire
-  (the folder is also inside `dist/ShopBot_CNC_Designer.vgadget`, which is a zip); or
-- if your Gadgets menu has Install Gadget, choose `dist/ShopBot_CNC_Designer.vgadget`.
+1. Download `dist/ShopBot_CNC_Designer.vgadget`.
+2. In Aspire choose Gadgets > Install Gadget (Install New Gadget in later versions) and pick the file.
+3. Restart Aspire if the menu doesn't show it straight away.
 
 It then appears as Gadgets > ShopBot_CNC_Designer.
+
+The .vgadget is a zip laid out like Vectric's own SDK package: one `ShopBot_CNC_Designer/` folder
+holding the `.lua` and a one-line `.txt` description. If the installer can't open it (a browser can
+mangle zip downloads), rename it to `.zip`, extract it, and copy the `ShopBot_CNC_Designer` folder into
+Gadgets > Browse Gadget Files, then restart Aspire.
+
+Rebuild it after changing the Lua (from the `gadget` folder):
+
+```bash
+zip -D -X ../dist/ShopBot_CNC_Designer.vgadget ShopBot_CNC_Designer/ShopBot_CNC_Designer.lua ShopBot_CNC_Designer/ShopBot_CNC_Designer.txt
+```
 
 ## Use
 
