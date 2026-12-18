@@ -5,6 +5,8 @@ Called by cnc_engine.py for every sheet. Writes:
     <slug>_<material>_sheet<N>.dxf   AutoCAD R12 ASCII DXF, inches, at sheet position (origin = sheet
                                      lower-left), one layer per toolpath, ready to import into a Vectric
                                      job of the same sheet size
+    <slug>_<material>_sheet<N>_vectric.txt   data file for the ShopBot CNC Designer gadget (same
+                                     vectors plus tool, depths and hold-down settings)
     vectric_setup.md                 job setup and the toolpath to apply to each layer, in cut order
 
 Layer scheme (the part after the prefix is the cut depth in inches):
@@ -14,6 +16,8 @@ Layer scheme (the part after the prefix is the cut depth in inches):
                           meet on one part are merged into one outline so pockets never overlap.
     PROFILE_INSIDE_THRU   through holes and cutouts: Profile toolpath, Inside
     PROFILE_OUTSIDE_THRU  finished part outlines: Profile toolpath, Outside
+    PROFILE_OUTSIDE_THRU_SMALL  outlines of small parts (narrowest side <= cut.small_part_width):
+                          same profile, but the onionskin final pass runs at the slower small-part feed
     PART_LABELS           part names as text (reference only, no toolpath)
     SHEET_BOUNDARY        the sheet outline (reference only, no toolpath)
 
@@ -24,7 +28,9 @@ import math
 EPS = 1e-6
 EDGE_CLEAR = 0.05  # how far past a part edge the tool centre runs, same as the .sbp pockets
 
-LAYER_COLOURS = {"SHEET_BOUNDARY": 8, "PART_LABELS": 7, "PROFILE_OUTSIDE_THRU": 5, "PROFILE_INSIDE_THRU": 3}
+LAYER_COLOURS = {"SHEET_BOUNDARY": 8, "PART_LABELS": 7, "PROFILE_OUTSIDE_THRU": 5,
+                 "PROFILE_OUTSIDE_THRU_SMALL": 4, "PROFILE_INSIDE_THRU": 3}
+OUTSIDE_LAYERS = ("PROFILE_OUTSIDE_THRU", "PROFILE_OUTSIDE_THRU_SMALL")
 
 
 def depth_str(d):
@@ -128,7 +134,8 @@ def part_vectors(part, mat, tool, feature_rect, to_sheet):
     for depth, rects in sorted(by_depth.items()):
         for loop in rect_union_loops(rects):
             ents.append(("poly", pocket_layer(depth), sheet(loop)))
-    ents.append(("poly", "PROFILE_OUTSIDE_THRU", sheet(part["outline"])))
+    outside = "PROFILE_OUTSIDE_THRU_SMALL" if part.get("small") else "PROFILE_OUTSIDE_THRU"
+    ents.append(("poly", outside, sheet(part["outline"])))
     cx, cy = to_sheet(part, L / 2, W / 2)
     h = max(0.2, min(1.0, part["sh"] / 5, part["sw"] / (len(part["label"]) * 0.9)))
     ents.append(("text", "PART_LABELS", (cx, cy), h, part["label"]))
@@ -191,92 +198,159 @@ def write_dxf(path, mat, ents):
         fh.write("\n".join(out) + "\n")
 
 
+# --------------------------------------------------------------------------- gadget data file
+
+def ordered_layers(ents):
+    layers = []
+    for e in ents:
+        if e[1] not in layers:
+            layers.append(e[1])
+    pockets = sorted([l for l in layers if l.startswith("POCKET_")], key=lambda l: float(l.split("_")[1]))
+    return layers, pockets
+
+
+def write_gadget_data(path, spec, mat, sheet_no, sheet_total, base, parts, ents):
+    """Plain-text data for the Lua gadget: one record per line, fields separated by '|'.
+    Lua has no JSON reader, so the format is chosen to parse with string.gmatch alone."""
+    tool, cut, mc = spec["tool"], spec["cut"], spec["machine"]
+    clean = lambda v: str(v).replace("|", "/").replace("\r", " ").replace("\n", " ")
+    n = lambda v: f"{v:.6f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+    layers, pockets = ordered_layers(ents)
+    kinds = {}
+    for p in parts:
+        for f in p["features"]:
+            t = f["type"]
+            if t in ("rabbet", "dado", "groove", "pocket"):
+                d = round(float(f["depth"]), 4)
+            elif t == "hole" and f.get("depth", "through") != "through" and float(f["depth"]) < mat["thickness"] - EPS:
+                d = round(float(f["depth"]), 4)
+            else:
+                continue
+            kinds.setdefault(pocket_layer(d), [])
+            label = "hole" if t == "hole" else t
+            if label not in kinds[pocket_layer(d)]:
+                kinds[pocket_layer(d)].append(label)
+    L = ["# shopbot-cnc-designer data for the ShopBot CNC Designer Vectric gadget.",
+         "# Inches. One record per line, fields separated by |. Coordinates are sheet coordinates",
+         "# (origin = sheet lower-left corner). Generated together with " + base + ".sbp and .dxf.",
+         "FORMAT|1",
+         f"PROJECT|{clean(spec['project'])}",
+         f"SHEET|{sheet_no}|{sheet_total}|{base}",
+         f"MATERIAL|{clean(mat['name'])}|{n(float(mat['sheet_x']))}|{n(float(mat['sheet_y']))}|{n(float(mat['thickness']))}",
+         f"MACHINE|{mc['z_zero']}|{n(float(mc['safe_z']))}|{n(float(mc['home_x']))}|{n(float(mc['home_y']))}|"
+         f"{n(float(mc['home_z']))}",
+         f"TOOL|{clean(tool['name'])}|{tool['number']}|{n(float(tool['diameter']))}|{n(float(tool['pass_depth']))}|"
+         f"{n(float(tool['stepover']))}|{n(round(tool['feed_ips'] * 60, 3))}|{n(round(tool['plunge_ips'] * 60, 3))}|"
+         f"{int(mc['spindle_rpm'])}",
+         f"HOLD|{cut['hold']}|{n(float(cut['skin']))}|{n(float(cut['overcut']))}|{n(float(cut['small_skin_feed_ipm']))}|"
+         f"{n(float(cut['tab_width']))}|{n(float(cut['tab_height']))}|{'climb' if cut['climb'] else 'conventional'}",
+         f"RAMP|{n(float(cut['ramp_distance']))}"]
+    for l in pockets:
+        L.append(f"LAYER|{l}|pocket|{l.split('_')[1]}|{','.join(kinds.get(l, ['pocket']))}")
+    if "PROFILE_INSIDE_THRU" in layers:
+        L.append("LAYER|PROFILE_INSIDE_THRU|inside|through|small")
+    for l in OUTSIDE_LAYERS:
+        if l in layers:
+            L.append(f"LAYER|{l}|outside|through|{'small' if l.endswith('SMALL') else 'large'}")
+    for e in ents:
+        if e[0] == "poly":
+            L.append(f"POLY|{e[1]}|" + ";".join(f"{n(round(x, 6))},{n(round(y, 6))}" for x, y in e[2]))
+        elif e[0] == "circle":
+            (cx, cy), r = e[2], e[3]
+            L.append(f"CIRCLE|{e[1]}|{n(round(cx, 6))}|{n(round(cy, 6))}|{n(round(r, 6))}")
+        elif e[0] == "text":
+            (x, y), h, txt = e[2], e[3], e[4]
+            L.append(f"LABEL|{n(round(x, 4))}|{n(round(y, 4))}|{n(round(h, 3))}|{clean(txt)}")
+    L.append("END")
+    with open(path, "w", newline="\r\n") as fh:
+        fh.write("\n".join(L) + "\n")
+
+
 # --------------------------------------------------------------------------- setup sheet
 
 def write_vectric_setup(path, spec, sheets):
-    """sheets: list of dicts {dxf, sbp, mat, ents}."""
+    """sheets: list of dicts {dxf, sbp, data, mat, ents}."""
     tool, cut, mc = spec["tool"], spec["cut"], spec["machine"]
     d = tool["diameter"]
+    feed, plunge = tool["feed_ips"] * 60, tool["plunge_ips"] * 60
+    slow = min(cut["small_skin_feed_ipm"], feed)
     L = [f"# {spec['project']} - Vectric (Aspire / VCarve) setup", "",
-         "The DXF files hold the same parts, positions and depths as the .sbp files. Import one into a",
-         "Vectric job, apply the toolpaths below by layer, and post with your usual ShopBot post. Written",
-         "against Aspire / VCarve 11.5; menu names are the same in 10.x-12.x.", ""]
+         "Two ways in. The quick one: run the ShopBot CNC Designer gadget (Gadgets menu) on a sheet's",
+         "`_vectric.txt` file; it creates the job, the vectors and every toolpath below. The manual one:",
+         "import the sheet's `.dxf` and build the toolpaths yourself from this sheet. Written against",
+         "Aspire 11.5. In Vectric, Cut Depth is measured from the Start Depth, not from the surface.", ""]
     for s in sheets:
         mat = s["mat"]
         T = mat["thickness"]
-        layers = []
-        for e in s["ents"]:
-            if e[1] not in layers:
-                layers.append(e[1])
-        pockets = sorted([l for l in layers if l.startswith("POCKET_")], key=lambda l: float(l.split("_")[1]))
+        layers, pockets = ordered_layers(s["ents"])
+        outs = [l for l in OUTSIDE_LAYERS if l in layers]
         has_inside = "PROFILE_INSIDE_THRU" in layers
         through = T + cut["overcut"]
-        L += [f"## `{s['dxf']}` ({mat['name']})", "",
-              "### 1. Job setup", "",
-              "- File > New. Job type: Single sided. Units: inches.",
-              f"- Job size: X (width) {mat['sheet_x']:g}, Y (height) {mat['sheet_y']:g}, "
-              f"Z (thickness) {T:g}. Measure the sheet and type the real thickness.",
+        rough = T - cut["skin"] if cut["hold"] == "onionskin" else through
+        final = through - rough
+        L += [f"## Sheet {s['sheet']}: `{s['dxf']}` ({mat['name']})", "",
+              "### 1. Job setup (manual route)", "",
+              "- File > New. Single sided, inches.",
+              f"- Job size X {mat['sheet_x']:g}, Y {mat['sheet_y']:g}, Z {T:g} (measure the sheet and type the real "
+              "thickness).",
               f"- Z zero: {'Material surface' if mc['z_zero'] == 'material' else 'Machine bed'}. "
               "XY datum: lower-left corner. Use offset: off.",
-              "", "### 2. Import the vectors", "",
-              f"- File > Import > Import Vectors, choose `{s['dxf']}`. The parts land at their sheet",
-              "  positions; the SHEET_BOUNDARY rectangle should sit exactly on the job outline. If it does",
-              "  not, the job size or datum is wrong: fix it rather than moving the vectors.",
-              "- Do not join, weld or move vectors. Rabbet and dado vectors deliberately run "
-              f"{d / 2 + EDGE_CLEAR:.3f} in past the part",
-              "  edge so the bit clears the corners; welding them to the part outline would undo that.",
-              "- Turn off the PART_LABELS and SHEET_BOUNDARY layers (or delete them) before toolpathing.",
-              "", "### 3. Tool", "",
-              f"- {tool['name']} from your tool database: diameter {d} in, pass depth {tool['pass_depth']} in, "
-              f"stepover {tool['stepover'] * 100:.0f} %, spindle {mc['spindle_rpm']} RPM, feed "
-              f"{tool['feed_ips'] * 60:.0f} in/min ({tool['feed_ips']} in/s), plunge "
-              f"{tool['plunge_ips'] * 60:.0f} in/min ({tool['plunge_ips']} in/s), tool number {tool['number']}.",
-              "", "### 4. Toolpaths, in this order", "",
-              "To select a layer's vectors: right-click the layer in the Layers panel > Select All Vectors on Layer.",
-              "Create each toolpath with only that layer's vectors selected.", "",
-              "| # | Layer | Toolpath | Settings | Name it |",
-              "|---|---|---|---|---|"]
+              "",
+              "### 2. Import the vectors (manual route)", "",
+              f"- File > Import > Import Vectors, choose `{s['dxf']}`. SHEET_BOUNDARY must sit exactly on the job",
+              "  outline; if it does not, the job size or datum is wrong.",
+              "- Do not join, weld or move vectors. Rabbet and dado vectors run "
+              f"{d / 2 + EDGE_CLEAR:.3f} in past the part edge on purpose,",
+              "  so the bit clears the corners.",
+              "- Hide or delete PART_LABELS and SHEET_BOUNDARY before toolpathing.",
+              "",
+              "### 3. Tool", "",
+              f"- {tool['name']}, tool {tool['number']}: diameter {d} in, pass depth {tool['pass_depth']} in, "
+              f"stepover {tool['stepover'] * 100:.0f} %, {mc['spindle_rpm']} RPM, feed {feed:.0f} in/min, "
+              f"plunge {plunge:.0f} in/min. Safe Z {mc['safe_z']} in, home Z {mc['home_z']} in.",
+              "",
+              "### 4. Toolpaths, in this order", "",
+              "Select a layer's vectors with right-click on the layer > Select All Vectors on Layer.", "",
+              "| # | Layers | Toolpath | Start depth | Cut depth (from start) | Other | Name |",
+              "|---|---|---|---|---|---|---|"]
         k = 1
         for pl in pockets:
             dep = float(pl.split("_")[1])
-            L.append(f"| {k} | {pl} | Pocket | Start depth 0, cut depth {dep:g}, Offset or Raster clearance, "
-                     f"climb | Pocket {dep:g} |")
+            L.append(f"| {k} | {pl} | Pocket, offset | 0 | {dep:g} | climb | Pocket {dep:g} |")
             k += 1
+        ramp = f"ramp smooth {cut['ramp_distance']:g} in, no tabs, no leads"
+        if has_inside:
+            L.append(f"| {k} | PROFILE_INSIDE_THRU | Profile, Inside | 0 | {rough:.3f} | climb, {ramp} | "
+                     f"{'Inside rough' if cut['hold'] == 'onionskin' else 'Inside'} |")
+            k += 1
+        L.append(f"| {k} | {' + '.join(outs)} | Profile, Outside | 0 | {rough:.3f} | climb, {ramp} | "
+                 f"{'Outside rough' if cut['hold'] == 'onionskin' else 'Outside'} |")
+        k += 1
         if cut["hold"] == "onionskin":
-            rough = T - cut["skin"]
-            skin = through - rough
             if has_inside:
-                L.append(f"| {k} | PROFILE_INSIDE_THRU | Profile, Inside | Start depth 0, cut depth {rough:.3f}, "
-                         "climb, no tabs | Inside rough |")
+                L.append(f"| {k} | PROFILE_INSIDE_THRU | Profile, Inside | {rough:.3f} | {final:.3f} | "
+                         f"climb, {ramp}, feed {slow:.0f} in/min | Inside onionskin |")
                 k += 1
-            L.append(f"| {k} | PROFILE_OUTSIDE_THRU | Profile, Outside | Start depth 0, cut depth {rough:.3f}, "
-                     "climb, no tabs | Outside rough |")
-            k += 1
-            if has_inside:
-                L.append(f"| {k} | PROFILE_INSIDE_THRU | Profile, Inside | Start depth {rough:.3f}, cut depth "
-                         f"{through:.3f}, one {skin:.3f} in pass, no tabs | Inside onionskin |")
+            if "PROFILE_OUTSIDE_THRU_SMALL" in outs:
+                L.append(f"| {k} | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | {rough:.3f} | {final:.3f} | "
+                         f"climb, {ramp}, feed {slow:.0f} in/min | Onionskin small parts |")
                 k += 1
-            L.append(f"| {k} | PROFILE_OUTSIDE_THRU | Profile, Outside | Start depth {rough:.3f}, cut depth "
-                     f"{through:.3f}, one {skin:.3f} in pass, no tabs | Outside onionskin |")
-        else:
-            if has_inside:
-                L.append(f"| {k} | PROFILE_INSIDE_THRU | Profile, Inside | Start depth 0, cut depth "
-                         f"{through:.3f}, climb, tabs {cut['tab_width']} x {cut['tab_height']} in | Inside |")
+            if "PROFILE_OUTSIDE_THRU" in outs:
+                L.append(f"| {k} | PROFILE_OUTSIDE_THRU | Profile, Outside | {rough:.3f} | {final:.3f} | "
+                         f"climb, {ramp}, feed {feed:.0f} in/min | Onionskin |")
                 k += 1
-            L.append(f"| {k} | PROFILE_OUTSIDE_THRU | Profile, Outside | Start depth 0, cut depth {through:.3f}, "
-                     f"climb, tabs {cut['tab_width']} x {cut['tab_height']} in | Outside |")
         L += ["", "Notes:", ""]
         if cut["hold"] == "onionskin":
-            L.append(f"- Onionskin: the rough profiles leave {cut['skin']} in of material so parts stay held "
-                     f"until the final passes, which go {cut['overcut']} in into the spoilboard. Keep the "
-                     "onionskin toolpaths last in the list.")
-        L += [f"- Cut depth for through cuts is the material thickness + {cut['overcut']} in, typed as an "
-              "absolute depth because Z zero is the material surface.",
-              f"- The {d} in bit leaves a {d / 2:g} in radius in inside corners of pockets and cutouts, same as "
-              "the .sbp file.",
-              f"- Save Toolpaths: tick the toolpaths in order, post-processor ShopBot (inch) (or ShopBot TC inch "
-              "for the ATC), Output all visible toolpaths to one file. Compare the run time and preview with "
-              f"`{s['sbp']}` from this skill: they should match closely.",
-              "- File > Save the job as a .crv3d (Aspire) or .crv (VCarve) to keep the toolpaths.", ""]
+            L.append(f"- Onionskin: the rough profiles stop {cut['skin']} in above the bottom; the final passes go "
+                     f"{cut['overcut']} in into the spoilboard and run last. Small parts (narrowest side "
+                     f"{cut['small_part_width']:g} in or less) and inside cutouts finish at {slow:.0f} in/min so "
+                     "they stay put without tabs. For the slow passes, edit the tool's feed rate in that toolpath "
+                     "only.")
+        else:
+            L.append("- Tabs: add tab positions to the outlines with the profile's Edit Tabs before calculating.")
+        L += [f"- The {d} in bit leaves a {d / 2:g} in radius in inside corners of pockets and cutouts.",
+              "- Save Toolpaths: tick them in order, ShopBot (inch) post (ShopBot TC inch with the ATC), Output all "
+              f"visible toolpaths to one file. The run should match `{s['sbp']}` closely.",
+              "- Save the job (.crv3d) to keep the toolpaths.", ""]
     with open(path, "w") as fh:
         fh.write("\n".join(L) + "\n")

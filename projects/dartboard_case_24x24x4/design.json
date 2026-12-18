@@ -4,27 +4,30 @@
   "machine": {
     "work_x": 96,
     "work_y": 48,
-    "safe_z": 0.2,
+    "safe_z": 0.25,
     "home_z": 3.0,
     "spindle_rpm": 18000,
     "z_zero": "material",
     "atc": true
   },
   "tool": {
-    "name": "End Mill (0.25 inch) Downcut Carbide",
+    "name": "Mortise Compression End Mill (0.25 inch)  Amana",
     "number": 1,
     "diameter": 0.25,
-    "pass_depth": 0.25,
-    "feed_ips": 2.8,
-    "plunge_ips": 0.5,
+    "pass_depth": 0.125,
+    "feed_ips": 2.783333333333333,
+    "plunge_ips": 0.8,
     "stepover": 0.4
   },
   "cut": {
     "hold": "onionskin",
-    "skin": 0.08,
-    "overcut": 0.03,
+    "skin": 0.02,
+    "overcut": 0.01,
     "sheet_margin": 0.5,
-    "part_gap": 0.25
+    "part_gap": 0.25,
+    "small_part_width": 6.0,
+    "small_skin_feed_ipm": 98,
+    "ramp_distance": 4.0
   },
   "materials": {
     "mdf34": {

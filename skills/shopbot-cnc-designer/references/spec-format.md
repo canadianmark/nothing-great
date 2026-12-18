@@ -33,7 +33,10 @@ defaults shown.
     "tab_width": 0.5, "tab_height": 0.125,
     "tabs": "auto",                    // tabs mode only: "auto", a number per part, or "none"
     "climb": true,                     // climb cut (outside CW, inside CCW) with a CW spindle
-    "allow_rotation": false            // let parts rotate 90 degrees against the grain
+    "allow_rotation": false,           // let parts rotate 90 degrees against the grain
+    "small_part_width": 6.0,           // parts with a narrowest side this size or less count as small
+    "small_skin_feed_ipm": 98,         // onionskin final-pass feed for small parts and inside cutouts
+    "ramp_distance": 4.0               // Vectric profile ramp length (the .sbp itself plunges straight)
   },
   "materials": {                       // replaces the default list entirely when given
     "ply34": {"name": "3/4 in Plywood", "thickness": 0.69, "sheet_x": 96, "sheet_y": 48, "grain": "x"}

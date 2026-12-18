@@ -18,6 +18,7 @@ posts with their own ShopBot post. The user's shop runs Aspire 11.5.
 | `POCKET_<d>` | rabbets, dados, grooves, pockets and blind holes `d` inches deep | Pocket, cut depth `d` |
 | `PROFILE_INSIDE_THRU` | through holes (circles) and rectangular cutouts | Profile, Inside, through |
 | `PROFILE_OUTSIDE_THRU` | finished part outlines | Profile, Outside, through |
+| `PROFILE_OUTSIDE_THRU_SMALL` | outlines of parts whose narrowest side is at most `cut.small_part_width` | Profile, Outside; onionskin pass at `cut.small_skin_feed_ipm` |
 | `PART_LABELS` | part names (text) | none |
 | `SHEET_BOUNDARY` | sheet outline | none |
 
@@ -34,18 +35,29 @@ Pocket vectors follow the same rules as the `.sbp` pockets:
 
 ## Onionskin in Vectric
 
-Vectric's Profile toolpath has Start Depth and Cut Depth, so onionskin is two toolpaths per profile
-layer: a rough pass from 0 to `T - skin`, then a final pass from `T - skin` to `T + overcut`. All final
-passes go last, as in the `.sbp`.
+Vectric's Cut Depth is measured from the Start Depth (SDK: "final cutting depth below start
+depth"). Onionskin is two toolpaths per profile layer: a rough pass from Start 0, Cut `T - skin`,
+then a final pass from Start `T - skin`, Cut `skin + overcut`. The final passes go last. Small parts
+and inside cutouts finish at the slower `cut.small_skin_feed_ipm` (98 in/min in this shop) so they
+stay put without tabs; the `.sbp` does the same with an `MS` change before those passes.
+
+The shop's proven Aspire 11.5 settings for 3/4 in MDF (reference job in `gadget/reference/`): Amana
+1/4 in mortise compression bit, 0.125 in per pass, 40 % stepover, 167 in/min feed, 48 in/min plunge,
+18000 RPM, safe Z 0.25, skin 0.02, overcut 0.01, offset pockets, profiles with a 4 in linear
+(Aspire "Smooth") ramp, no leads. That job ran in 42:26 on the ShopBot; the engine estimates 42.8 min
+for the same settings.
 
 ## Checking
 
 `scripts/verify_dxf.py` parses the DXF independently and checks closed polylines, sheet bounds, known
 layers, outlines against `layout.json`, and that every pocket and inside vector lies within a part.
 
-## Toward a Gadget
+## Gadget
 
-A Vectric Gadget (Lua) could read `layout.json` plus the DXF layer scheme and create the job, import
-the vectors and build the toolpaths in one click. Reference material to collect from the user first:
-a job they toolpathed by hand from this DXF (`.crv3d`), the `.sbp` Aspire posted from it, and their
-tool database (`tools.vtdb`, reached through Help > Open Application Data Folder > ToolDatabase).
+`gadget/ShopBot_CNC_Designer/` in the repository is a Lua gadget that reads a sheet's
+`_vectric.txt`, creates the job and vectors (or uses an imported DXF's layers), and builds all the
+toolpaths above. `gadget/tests/run_tests.lua` checks it against a mock of the Vectric API:
+
+```bash
+lua5.2 gadget/tests/run_tests.lua <sheet>_vectric.txt
+```

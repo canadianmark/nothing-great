@@ -72,7 +72,7 @@ def main():
     header, layer_tab, ents = parse(a.dxf)
     if header.get("$ACADVER") != "AC1009":
         warns.append(f"$ACADVER is {header.get('$ACADVER')}, expected AC1009 (R12)")
-    known = re.compile(r"^(POCKET_\d+\.\d{3}|PROFILE_INSIDE_THRU|PROFILE_OUTSIDE_THRU|PART_LABELS|SHEET_BOUNDARY)$")
+    known = re.compile(r"^(POCKET_\d+\.\d{3}|PROFILE_INSIDE_THRU|PROFILE_OUTSIDE_THRU|PROFILE_OUTSIDE_THRU_SMALL|PART_LABELS|SHEET_BOUNDARY)$")
     polys, circles, texts = [], [], []
     for e in ents:
         layer = e["codes"].get(8, "0")
@@ -104,7 +104,7 @@ def main():
             if x < -EPS or y < -EPS or x > sx + EPS or y > sy + EPS:
                 errs.append(f"{l} vertex ({x:.3f},{y:.3f}) is off the {sx:g} x {sy:g} sheet")
                 break
-    outlines = [p for l, p in polys if l == "PROFILE_OUTSIDE_THRU"]
+    outlines = [p for l, p in polys if l in ("PROFILE_OUTSIDE_THRU", "PROFILE_OUTSIDE_THRU_SMALL")]
     bbox = lambda pts: (min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts))
     obox = [bbox(p) for p in outlines]
     layout_path = a.layout or os.path.join(os.path.dirname(os.path.abspath(a.dxf)), "layout.json")

@@ -62,8 +62,8 @@ worked example. Save it in the user's working directory (e.g. `<project>/design.
 python3 <skill-dir>/scripts/cnc_engine.py <project>/design.json --out <project>/cnc
 ```
 
-It writes one `.sbp`, one `.svg` and one `.dxf` per sheet, plus `cutlist.md`, `vectric_setup.md` and
-`layout.json`. The DXF and `vectric_setup.md` let the user open the same design in Vectric Aspire / VCarve
+It writes one `.sbp`, `.svg`, `.dxf` and `_vectric.txt` per sheet, plus `cutlist.md`, `vectric_setup.md`
+and `layout.json`. The DXF and `vectric_setup.md` let the user open the same design in Vectric Aspire / VCarve
 (see `references/vectric.md`). Fix any `ERROR`
 (feature outside part, feature narrower than the tool, part larger than the sheet) by changing the
 design, not by editing the output.
@@ -121,7 +121,11 @@ joinery, and multiple tools in one file.
 Each sheet's `.dxf` is AutoCAD R12, inches, with the parts at their sheet positions and one layer per toolpath:
 `POCKET_<depth>` (pocket at that depth), `PROFILE_INSIDE_THRU`, `PROFILE_OUTSIDE_THRU`, plus
 `PART_LABELS` and `SHEET_BOUNDARY` for reference. `vectric_setup.md` gives the job setup and the
-toolpath, depths and order for each layer, onionskin included. Details in `references/vectric.md`.
+toolpath, depths and order for each layer, onionskin included. Each sheet's `_vectric.txt` feeds the
+ShopBot CNC Designer gadget (`gadget/` in the repository), which builds the whole toolpathed job in
+Aspire in one run. Small parts (narrowest side <= `cut.small_part_width`) go on
+`PROFILE_OUTSIDE_THRU_SMALL` and get their onionskin pass at `cut.small_skin_feed_ipm`, in the `.sbp`
+too. Details in `references/vectric.md`.
 
 ## Output format notes
 

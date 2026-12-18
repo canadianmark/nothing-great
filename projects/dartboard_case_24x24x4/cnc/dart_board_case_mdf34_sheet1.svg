@@ -36,5 +36,5 @@
 <text x="174.5" y="155.2" font-size="11.0" text-anchor="middle" fill="#444">24.750 x 4.750</text>
 <text x="174.5" y="76.6" font-size="13.0" text-anchor="middle" fill="#222">Top/Bottom 2/2</text>
 <text x="174.5" y="92.2" font-size="11.0" text-anchor="middle" fill="#444">24.750 x 4.750</text>
-<text x="20" y="628" font-size="11" fill="#555">Brown = pockets/rabbets/dados on the up face. Blue = outside profile toolpath. Onionskin hold-down: 0.08 in skin, final pass last.</text>
+<text x="20" y="628" font-size="11" fill="#555">Brown = pockets/rabbets/dados on the up face. Blue = outside profile toolpath. Onionskin hold-down: 0.02 in skin, final pass last.</text>
 </svg>

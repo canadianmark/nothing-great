@@ -9,6 +9,7 @@ For every material and sheet it writes:
     <slug>_<material>_sheet<N>.sbp   ShopBot toolpath file (inch, Vectric "ShopBot (inch)" style)
     <slug>_<material>_sheet<N>.svg   nesting layout preview (parts, features, tabs)
     <slug>_<material>_sheet<N>.dxf   vectors on toolpath layers for Vectric Aspire / VCarve
+    <slug>_<material>_sheet<N>_vectric.txt   data file for the ShopBot CNC Designer Vectric gadget
 plus:
     vectric_setup.md                 Vectric job setup and toolpath per layer
     cutlist.md                       parts, sizes, features, sheet assignment, setup notes
@@ -53,6 +54,9 @@ DEFAULTS = {
         "skin": 0.08,                  # onionskin thickness left until the final pass
         "tab_width": 0.5, "tab_height": 0.125, "tabs": "auto",
         "climb": True, "allow_rotation": False,
+        "small_part_width": 6.0,       # parts this narrow or narrower count as small
+        "small_skin_feed_ipm": 98.0,   # feed for onionskin final passes on small parts and holes
+        "ramp_distance": 4.0,          # Vectric profile ramp length (the .sbp plunges straight)
     },
     "materials": {
         "ply": {"name": "3/4 in Plywood", "thickness": 0.69, "sheet_x": 96.0, "sheet_y": 48.0, "grain": "x"},
@@ -616,7 +620,18 @@ def write_sbp(path, spec, mat, sheet_no, sheet_total, ops):
     w(f"JZ,{fmt(home_z)}")
     cur = None
     last_desc = None
+    slow_ips = cut["small_skin_feed_ipm"] / 60.0
+    feed_now = tool["feed_ips"]
     for o in ops:
+        want = min(slow_ips, tool["feed_ips"]) if o.get("small") else tool["feed_ips"]
+        if abs(want - feed_now) > 1e-9:
+            if cur is not None:
+                w(f"J3,{fmt(cur[0])},{fmt(cur[1])},{fmt(safe)}")
+                cur = None
+            w(f"'Feed for {'small-part onionskin passes' if o.get('small') else 'remaining passes'}: "
+              f"{want * 60:.0f} in/min")
+            w(f"MS,{want:.3f},{num(tool['plunge_ips'])}")
+            feed_now = want
         for s in o["strokes"]:
             x, y, z = s[0]
             continuing = cur is not None and math.dist(cur[:2], (x, y)) < 1e-5 and z <= cur[2] + 1e-9
@@ -753,6 +768,7 @@ def run(spec_path, out_dir):
             sheet_parts = b.placed
             ops = []
             for p in sheet_parts:
+                p["small"] = min(p["L"], p["W"]) <= cut["small_part_width"] + EPS
                 local = feature_ops(p, mat, tool, cut)
                 prof = outside_profile(p, mat, tool, cut)
                 prof["area"] = p["L"] * p["W"]
@@ -765,6 +781,7 @@ def run(spec_path, out_dir):
                     for op in [o for o in local if o["kind"] in ("inside", "outside")]:
                         local.append({"kind": "skin", "desc": op["desc"] + " (final onionskin pass)",
                                       "strokes": [op["strokes"].pop()], "outer": op["kind"] == "outside",
+                                      "small": p["small"] or op["kind"] == "inside",
                                       "area": p["L"] * p["W"]})
                 ops.extend(local)
             ops = order_ops(ops)
@@ -775,8 +792,11 @@ def run(spec_path, out_dir):
             for p in sheet_parts:
                 ents += vectric_export.part_vectors(p, mat, tool, feature_rect, to_sheet)
             vectric_export.write_dxf(os.path.join(out_dir, base + ".dxf"), mat, ents)
-            vsheets.append({"dxf": base + ".dxf", "sbp": base + ".sbp", "mat": mat, "ents": ents})
-            files += [base + ".sbp", base + ".svg", base + ".dxf"]
+            vectric_export.write_gadget_data(os.path.join(out_dir, base + "_vectric.txt"), spec, mat,
+                                             si, len(bins), base, sheet_parts, ents)
+            vsheets.append({"dxf": base + ".dxf", "sbp": base + ".sbp", "data": base + "_vectric.txt",
+                            "sheet": si, "mat": mat, "ents": ents})
+            files += [base + ".sbp", base + ".svg", base + ".dxf", base + "_vectric.txt"]
             layout["sheets"].append({
                 "file": base + ".sbp", "material": mkey, "sheet": si,
                 "parts": [{"label": p["label"], "length": p["L"], "width": p["W"], "rotation": p["rot"],
@@ -834,7 +854,11 @@ def write_cutlist(path, spec, parts, layout, warnings):
               "rabbet and dado sizes follow it.",
               "- Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles" +
               (", then all onionskin final passes." if cut["hold"] == "onionskin" else " with tabs."),
-              "- Vectric: each sheet also has a .dxf with one layer per toolpath; see vectric_setup.md."]
+              (f"- Onionskin final passes on small parts (narrowest side {cut['small_part_width']:g} in or less) and "
+               f"on holes and cutouts run at {cut['small_skin_feed_ipm']:g} in/min to keep them from moving."
+               if cut["hold"] == "onionskin" else "- Tabs hold the parts; add the tabs in your CAM preview if needed."),
+              "- Vectric: each sheet also has a .dxf with one layer per toolpath and a _vectric.txt for the "
+              "ShopBot CNC Designer gadget; see vectric_setup.md."]
     if spec.get("assembly"):
         lines += ["", "## Assembly", ""] + [f"{i}. {s}" for i, s in enumerate(spec["assembly"], 1)]
     if warnings:

@@ -22,7 +22,8 @@ Wall-hung dart board case. 24 x 24 in clear interior, 4 in clear interior depth,
 - Through cuts go 0.03 in into the spoilboard. Hold-down: onionskin, 0.08 in left on the rough passes, final passes run last.
 - Material thickness used: 3/4 in Plywood (0.690 actual) = 0.69 in. Measure the actual sheet with calipers; if it differs, update the spec and regenerate, because rabbet and dado sizes follow it.
 - Order in each file: pockets/rabbets/dados first, then inside cutouts, then outside profiles, then all onionskin final passes.
-- Vectric: each sheet also has a .dxf with one layer per toolpath; see vectric_setup.md.
+- Onionskin final passes on small parts (narrowest side 6 in or less) and on holes and cutouts run at 98 in/min to keep them from moving.
+- Vectric: each sheet also has a .dxf with one layer per toolpath and a _vectric.txt for the ShopBot CNC Designer gadget; see vectric_setup.md.
 
 ## Assembly
 
