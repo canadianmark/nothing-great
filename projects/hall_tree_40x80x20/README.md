@@ -6,4 +6,4 @@
 - `add_vgrooves.py` - adds the back panel V-groove lines to the 3/8 sheet DXF after the engine runs.
 - `cnc/` - .sbp, .dxf and .svg per sheet, `cutlist.md`, `vectric_setup.md`.
 
-Rebuild: `python3 make_spec.py && python3 <skill>/scripts/cnc_engine.py design.json --out cnc && python3 add_vgrooves.py cnc/hall_tree_40x80x20_mdf38_sheet1.dxf cnc/layout.json`, then re-append the V-groove note to `cnc/vectric_setup.md`.
+Rebuild: `./build.sh <skill dir>` (spec, engine, DXF check, V-grooves, assembly-notes layer, zip).

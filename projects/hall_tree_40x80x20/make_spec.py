@@ -122,7 +122,7 @@ dims = dict(HS=HS, IW=IW, PW=PW, D_CUB=D_CUB, D_UP=D_UP, R1=R1, R2=R2, PLINTH=PL
             COVE1_END=COVE1_END, COVE2_START=COVE2_START, COVE2_END=COVE2_END, SHELF_D=SHELF_D, DIV_H=DIV_H,
             FLOOR_D=FLOOR_D, OPEN_W=OPEN_W, REC_W=REC_W, REC_H=REC_H, CLEAR=TOP_DADO - (XS + T))
 ASSEMBLY = [
-  "Cut the dado fit test (dado_test/) first and confirm the 0.007 allowance before cutting these sheets.",
+  "Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test was a little tight). Re-cut the fit test at 0.761 if in doubt before cutting these sheets.",
   "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
   "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
   "Confirmat screws (7 x 50 mm, one-step MDF type) at every dado: the CNC drills the 7 mm holes through the sides, centred on each joint (3 per shelf, top and floor, 3 per bench-front groove, 2 per hinge strip and lower nailer) and through the Cubby Shelf / Top for the divider (2 each). With the part seated, run a confirmat stepped drill through each hole into the mating edge (5 mm pilot, the bit's countersink stops at the outside face). Drill and drive one joint at a time.",
