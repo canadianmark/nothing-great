@@ -1,0 +1,170 @@
+{
+  "project": "Hall Tree 40x80x20",
+  "sheets": [
+    {
+      "file": "hall_tree_40x80x20_mdf34_sheet1.sbp",
+      "material": "mdf34",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Side L",
+          "length": 79.248,
+          "width": 20.0,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Side R",
+          "length": 79.248,
+          "width": 20.0,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 21.0
+        },
+        {
+          "label": "Baseboard Front",
+          "length": 41.504,
+          "width": 4.6987,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 41.5
+        },
+        {
+          "label": "Cap",
+          "length": 41.0,
+          "width": 12.8607,
+          "rotation": 90,
+          "x": 80.248,
+          "y": 0.5
+        },
+        {
+          "label": "Seat Hinge Strip",
+          "length": 39.246,
+          "width": 4.0,
+          "rotation": 0,
+          "x": 42.504,
+          "y": 42.0
+        },
+        {
+          "label": "Bracket 1/2",
+          "length": 4.7214,
+          "width": 7.6393,
+          "rotation": 90,
+          "x": 82.25,
+          "y": 42.0
+        }
+      ]
+    },
+    {
+      "file": "hall_tree_40x80x20_mdf34_sheet2.sbp",
+      "material": "mdf34",
+      "sheet": 2,
+      "parts": [
+        {
+          "label": "Bench Floor",
+          "length": 39.246,
+          "width": 18.332,
+          "rotation": 90,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Bench Front (fake drawers)",
+          "length": 39.246,
+          "width": 17.0,
+          "rotation": 90,
+          "x": 19.332,
+          "y": 0.5
+        },
+        {
+          "label": "Cubby Shelf / Top 1/2",
+          "length": 39.246,
+          "width": 11.9617,
+          "rotation": 90,
+          "x": 36.832,
+          "y": 0.5
+        },
+        {
+          "label": "Cubby Shelf / Top 2/2",
+          "length": 39.246,
+          "width": 11.9617,
+          "rotation": 0,
+          "x": 49.2937,
+          "y": 0.5
+        },
+        {
+          "label": "Lower Nailer",
+          "length": 39.246,
+          "width": 4.0,
+          "rotation": 90,
+          "x": 89.0397,
+          "y": 0.5
+        },
+        {
+          "label": "Upper Nailer",
+          "length": 39.246,
+          "width": 3.0,
+          "rotation": 0,
+          "x": 49.2937,
+          "y": 12.9617
+        },
+        {
+          "label": "Baseboard Return 1/2",
+          "length": 20.752,
+          "width": 4.6987,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 40.246
+        },
+        {
+          "label": "Baseboard Return 2/2",
+          "length": 20.752,
+          "width": 4.6987,
+          "rotation": 0,
+          "x": 21.752,
+          "y": 40.246
+        },
+        {
+          "label": "Cubby Divider",
+          "length": 9.243,
+          "width": 11.9617,
+          "rotation": 0,
+          "x": 49.2937,
+          "y": 16.4617
+        },
+        {
+          "label": "Bracket 2/2",
+          "length": 4.7214,
+          "width": 7.6393,
+          "rotation": 90,
+          "x": 43.004,
+          "y": 40.246
+        }
+      ]
+    },
+    {
+      "file": "hall_tree_40x80x20_mdf38_sheet1.sbp",
+      "material": "mdf38",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Back (V-grooved)",
+          "length": 79.248,
+          "width": 39.24,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Plinth Spacer",
+          "length": 38.496,
+          "width": 4.6987,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 40.24
+        }
+      ]
+    }
+  ]
+}

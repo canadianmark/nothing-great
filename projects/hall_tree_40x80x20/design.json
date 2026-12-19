@@ -1,0 +1,572 @@
+{
+ "project": "Hall Tree 40x80x20",
+ "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.759 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+ "machine": {
+  "work_x": 96,
+  "work_y": 48,
+  "safe_z": 0.25,
+  "home_z": 3.0,
+  "spindle_rpm": 18000,
+  "z_zero": "material",
+  "atc": true
+ },
+ "tool": {
+  "name": "Mortise Compression End Mill (0.25 inch)  Amana",
+  "number": 1,
+  "diameter": 0.25,
+  "pass_depth": 0.125,
+  "feed_ips": 2.783333,
+  "plunge_ips": 0.8,
+  "stepover": 0.4
+ },
+ "cut": {
+  "hold": "onionskin",
+  "skin": 0.02,
+  "overcut": 0.01,
+  "sheet_margin": 0.5,
+  "part_gap": 0.25,
+  "allow_rotation": true
+ },
+ "materials": {
+  "mdf34": {
+   "name": "3/4 in MDF (0.752 actual)",
+   "thickness": 0.752,
+   "sheet_x": 96,
+   "sheet_y": 48,
+   "grain": "none"
+  },
+  "mdf38": {
+   "name": "3/8 in MDF (0.392 actual)",
+   "thickness": 0.392,
+   "sheet_x": 96,
+   "sheet_y": 48,
+   "grain": "none"
+  }
+ },
+ "parts": [
+  {
+   "name": "Side L",
+   "qty": 1,
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     19.0,
+     0
+    ],
+    {
+     "arc": [
+      31.3607,
+      0,
+      12.3607,
+      180,
+      90
+     ]
+    },
+    [
+     31.3607,
+     12.3607
+    ],
+    [
+     63.5156,
+     12.3607
+    ],
+    {
+     "arc": [
+      63.5156,
+      7.6393,
+      4.7214,
+      90,
+      0
+     ]
+    },
+    [
+     68.237,
+     7.6393
+    ],
+    [
+     79.248,
+     7.6393
+    ],
+    [
+     79.248,
+     20.0
+    ],
+    [
+     0,
+     20.0
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "rabbet",
+     "label": "back rabbet 3/8 back",
+     "edge": "y_max",
+     "width": 0.399,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "front panel groove",
+     "x": 0,
+     "y": 0.392,
+     "w": 17.125,
+     "h": 0.759,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "bench floor blind dado",
+     "x": 3.9397,
+     "y": 1.151,
+     "w": 0.759,
+     "h": 18.849,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "seat hinge strip blind dado",
+     "x": 16.241,
+     "y": 15.476,
+     "w": 0.759,
+     "h": 4.524,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "lower nailer pocket",
+     "x": 12.116,
+     "y": 18.842,
+     "w": 4.25,
+     "h": 1.158,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "upper nailer pocket (above hooks)",
+     "x": 66.237,
+     "y": 18.842,
+     "w": 3.125,
+     "h": 1.158,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby shelf blind dado",
+     "x": 69.237,
+     "y": 8.1393,
+     "w": 0.759,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby top blind dado",
+     "x": 78.489,
+     "y": 8.1393,
+     "w": 0.759,
+     "h": 11.8607,
+     "depth": 0.375
+    }
+   ]
+  },
+  {
+   "name": "Side R",
+   "qty": 1,
+   "outline": [
+    [
+     0,
+     7.6393
+    ],
+    [
+     11.011,
+     7.6393
+    ],
+    {
+     "arc": [
+      15.7324,
+      7.6393,
+      4.7214,
+      180,
+      90
+     ]
+    },
+    [
+     15.7324,
+     12.3607
+    ],
+    [
+     47.8873,
+     12.3607
+    ],
+    {
+     "arc": [
+      47.8873,
+      0,
+      12.3607,
+      90,
+      0
+     ]
+    },
+    [
+     60.248,
+     0
+    ],
+    [
+     79.248,
+     0
+    ],
+    [
+     79.248,
+     20.0
+    ],
+    [
+     0,
+     20.0
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "rabbet",
+     "label": "back rabbet 3/8 back",
+     "edge": "y_max",
+     "width": 0.399,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "front panel groove",
+     "x": 62.123,
+     "y": 0.392,
+     "w": 17.125,
+     "h": 0.759,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "bench floor blind dado",
+     "x": 74.5493,
+     "y": 1.151,
+     "w": 0.759,
+     "h": 18.849,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "seat hinge strip blind dado",
+     "x": 62.248,
+     "y": 15.476,
+     "w": 0.759,
+     "h": 4.524,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "lower nailer pocket",
+     "x": 62.882,
+     "y": 18.842,
+     "w": 4.25,
+     "h": 1.158,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "upper nailer pocket (above hooks)",
+     "x": 9.886,
+     "y": 18.842,
+     "w": 3.125,
+     "h": 1.158,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby shelf blind dado",
+     "x": 9.252,
+     "y": 8.1393,
+     "w": 0.759,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby top blind dado",
+     "x": 0.0,
+     "y": 8.1393,
+     "w": 0.759,
+     "h": 11.8607,
+     "depth": 0.375
+    }
+   ]
+  },
+  {
+   "name": "Bench Front (fake drawers)",
+   "qty": 1,
+   "length": 39.246,
+   "width": 17.0,
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "pocket",
+     "label": "drawer recess L",
+     "x": 2.125,
+     "y": 6.4487,
+     "w": 15.372,
+     "h": 8.8013,
+     "depth": 0.25
+    },
+    {
+     "type": "pocket",
+     "label": "drawer recess R",
+     "x": 21.749,
+     "y": 6.4487,
+     "w": 15.372,
+     "h": 8.8013,
+     "depth": 0.25
+    },
+    {
+     "type": "pocket",
+     "label": "centre groove",
+     "x": 19.498,
+     "y": 4.6987,
+     "w": 0.25,
+     "h": 12.3013,
+     "depth": 0.125
+    }
+   ]
+  },
+  {
+   "name": "Bench Floor",
+   "qty": 1,
+   "length": 39.246,
+   "width": 18.332,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Seat Hinge Strip",
+   "qty": 1,
+   "length": 39.246,
+   "width": 4.0,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Lower Nailer",
+   "qty": 1,
+   "length": 39.246,
+   "width": 4.0,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Upper Nailer",
+   "qty": 1,
+   "length": 39.246,
+   "width": 3.0,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Cubby Shelf / Top",
+   "qty": 2,
+   "outline": [
+    [
+     0.375,
+     0
+    ],
+    [
+     38.871,
+     0
+    ],
+    [
+     38.871,
+     0.625
+    ],
+    [
+     39.246,
+     0.625
+    ],
+    [
+     39.246,
+     11.9617
+    ],
+    [
+     0,
+     11.9617
+    ],
+    [
+     0,
+     0.625
+    ],
+    [
+     0.375,
+     0.625
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "pocket",
+     "label": "divider blind dado",
+     "x": 19.2435,
+     "y": 0.5,
+     "w": 0.759,
+     "h": 11.4617,
+     "depth": 0.375
+    }
+   ]
+  },
+  {
+   "name": "Cubby Divider",
+   "qty": 1,
+   "outline": [
+    [
+     0.375,
+     0
+    ],
+    [
+     8.868,
+     0
+    ],
+    [
+     8.868,
+     0.625
+    ],
+    [
+     9.243,
+     0.625
+    ],
+    [
+     9.243,
+     11.9617
+    ],
+    [
+     0,
+     11.9617
+    ],
+    [
+     0,
+     0.625
+    ],
+    [
+     0.375,
+     0.625
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Cap",
+   "qty": 1,
+   "length": 41.0,
+   "width": 12.8607,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Bracket",
+   "qty": 2,
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     2.918
+    ],
+    {
+     "arc": [
+      4.7214,
+      2.918,
+      3.7214,
+      180,
+      90
+     ]
+    },
+    [
+     4.7214,
+     6.6393
+    ],
+    [
+     4.7214,
+     7.6393
+    ],
+    [
+     0.752,
+     7.6393
+    ],
+    [
+     0.752,
+     4.6393
+    ],
+    [
+     0,
+     4.6393
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Baseboard Front",
+   "qty": 1,
+   "length": 41.504,
+   "width": 4.6987,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Baseboard Return",
+   "qty": 2,
+   "length": 20.752,
+   "width": 4.6987,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Back (V-grooved)",
+   "qty": 1,
+   "length": 79.248,
+   "width": 39.24,
+   "material": "mdf38",
+   "grain": "any"
+  },
+  {
+   "name": "Plinth Spacer",
+   "qty": 1,
+   "length": 38.496,
+   "width": 4.6987,
+   "material": "mdf38",
+   "grain": "any"
+  }
+ ],
+ "assembly": [
+  "Cut the dado fit test (dado_test/) first and confirm the 0.007 allowance before cutting these sheets.",
+  "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
+  "Ease the bottom-front edge of each end of the Upper Nailer with a 1/8 in chamfer for the 3/8 in that sits in the side pocket (the pocket corner keeps the 1/8 in tool radius). All other pockets and dados have built-in relief.",
+  "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Upper Nailer (directly under the cubby shelf), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
+  "Glue up, clamp and check the diagonals. All horizontal parts end 0.399 in short of the back edge so the Back drops into the rabbet and lands on them.",
+  "Back: V-grooved face to the front. Glue and pin it into the side rabbets and to the back edges of the floor, hinge strip, nailers, shelf and top.",
+  "Brackets: glue under the Cubby Shelf, notch over the Upper Nailer, back edge on the Back, centred at 12.83 in and 25.66 in from the inside face of Side L (the interior third points).",
+  "Plinth Spacer (3/8 MDF) glues to the lower 4.70 in of the Bench Front between the sides, bringing it flush with the side front edges. Baseboard Front (41.504 in long point to long point) and the two Baseboard Returns (20.752 in long point at the front, square at the back) wrap the base with 45 degree miters; profile the top edge on the router table before installing.",
+  "Cap: back edge flush with the back, 1/2 in overhang front and both sides; glue and screw up through the Cubby Top.",
+  "Oak seat (by the maker): 38.37 in wide x 15.54 in deep x 1 in, flush with the side fronts, resting on the Bench Front and the hinge strip. A matching 1 in oak strip can cap the 4 in hinge strip. Use lid-stay hinges so the seat cannot drop.",
+  "Hooks: the 3/8 back is too thin to hold wood screws under load; through-bolt each hook with a flush T-nut counterbored into the rear face of the Back (the rear face sits against the wall).",
+  "Anchor the unit to wall studs through the Upper and Lower Nailers. An 80 in unit must be anchored.",
+  "Roundovers by hand after assembly: 1/8 in on exposed edges and corners."
+ ]
+}
