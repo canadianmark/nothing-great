@@ -7,6 +7,7 @@ FIT_RB = 0.007       # back rabbet allowance
 D = T + FIT          # dado width 0.761
 DD = 0.375           # dado / rabbet depth
 STOP = 0.5           # blind dado stop from front edge
+CONF_D = 0.2756       # 7 mm confirmat clearance hole
 REL = 0.125          # tool-radius relief where a square panel corner meets a pocket end
 NOTCH_L = DD; NOTCH_W = STOP + 0.125     # shelf front notch clears stop + 1/8 tool-radius end
 PHI = 1.6180339887
@@ -50,6 +51,20 @@ def side_features(mirror):
     f.append({"type": "pocket", "label": "lower nailer pocket", "x": fx(hs - 4.0 - REL, 4.0 + 2 * REL), "y": r(DIN - D), "w": 4.0 + 2 * REL, "h": r(DEPTH - DIN + D), "depth": DD})
     f.append({"type": "pocket", "label": "cubby shelf blind dado", "x": fx(XS, D), "y": r(Y_CUB + STOP), "w": r(D), "h": r(DEPTH - Y_CUB - STOP), "depth": DD})
     f.append({"type": "pocket", "label": "cubby top blind dado", "x": fx(TOP_DADO, D), "y": r(Y_CUB + STOP), "w": r(D), "h": r(DEPTH - Y_CUB - STOP), "depth": DD})
+    # Confirmat 7 x 50 mm clearance holes, centred in each dado, through the side (screwed from the outside face)
+    def cf(x, y, lab):
+        f.append({"type": "hole", "label": "confirmat " + lab, "x": fx(x), "y": r(y), "diameter": CONF_D, "depth": "through"})
+    xc = PLINTH - D / 2
+    fl_front = FG_Y + T + REL
+    for y in (fl_front + 1.5, (fl_front + DIN) / 2, DIN - 1.5): cf(xc, y, "floor")
+    xc = FG_Y + D / 2
+    for x in (2.35, 9.0, 15.5): cf(x, xc, "bench front")
+    xc = BOX_TOP - D / 2
+    for y in (DIN - 3.0, DIN - 1.0): cf(xc, y, "hinge strip")
+    nb = hs - 4.0 - REL
+    for x in (nb + 1.0, nb + 3.0): cf(x, DIN - T / 2, "lower nailer")
+    for xc, lab in ((XS + D / 2, "cubby shelf"), (TOP_DADO + D / 2, "cubby top")):
+        for y in (Y_CUB + 1.5, (Y_CUB + DIN) / 2, DIN - 1.5): cf(xc, y, lab)
     return f
 
 def side_outline(mirror):
@@ -91,7 +106,9 @@ parts = [
     {"name": "Seat Hinge Strip", "qty": 1, "length": r(PW), "width": 4.0, "material": "mdf34", "grain": "any"},
     {"name": "Lower Nailer", "qty": 1, "length": r(PW), "width": 4.0, "material": "mdf34", "grain": "any"},
     {"name": "Cubby Shelf / Top", "qty": 2, "outline": notched(PW, SHELF_D), "material": "mdf34", "grain": "any", "features": [
-        {"type": "pocket", "label": "divider blind dado", "x": r(PW / 2 - D / 2), "y": STOP, "w": r(D), "h": r(SHELF_D - STOP), "depth": DD}]},
+        {"type": "pocket", "label": "divider blind dado", "x": r(PW / 2 - D / 2), "y": STOP, "w": r(D), "h": r(SHELF_D - STOP), "depth": DD},
+        {"type": "hole", "label": "confirmat divider", "x": r(PW / 2), "y": 2.5, "diameter": CONF_D, "depth": "through"},
+        {"type": "hole", "label": "confirmat divider", "x": r(PW / 2), "y": r(SHELF_D - 2.5), "diameter": CONF_D, "depth": "through"}]},
     {"name": "Cubby Divider", "qty": 1, "outline": notched(DIV_H, SHELF_D), "material": "mdf34", "grain": "any"},
     {"name": "Cap", "qty": 1, "length": r(W + 2 * CAP_OH), "width": r(D_CUB + CAP_OH), "material": "mdf34", "grain": "any"},
     {"name": "Bracket", "qty": 2, "outline": bracket, "material": "mdf34", "grain": "any"},
@@ -108,7 +125,10 @@ ASSEMBLY = [
   "Cut the dado fit test (dado_test/) first and confirm the 0.007 allowance before cutting these sheets.",
   "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
   "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
-  "Glue up, clamp and check the diagonals. All horizontal parts end 0.399 in short of the back edge so the Back drops into the rabbet and lands on them.",
+  "Confirmat screws (7 x 50 mm, one-step MDF type) at every dado: the CNC drills the 7 mm holes through the sides, centred on each joint (3 per shelf, top and floor, 3 per bench-front groove, 2 per hinge strip and lower nailer) and through the Cubby Shelf / Top for the divider (2 each). With the part seated, run a confirmat stepped drill through each hole into the mating edge (5 mm pilot, the bit's countersink stops at the outside face). Drill and drive one joint at a time.",
+  "Glue up with a thin, even glue line (slow-set PVA); let the confirmats pull each joint home rather than hammering parts in. Check the diagonals.",
+  "Fill the confirmat heads on the outside faces before priming; the bench-floor and lower-nailer screws sit behind the baseboard returns.",
+  "All horizontal parts end 0.399 in short of the back edge so the Back drops into the rabbet and lands on them.",
   "Back is two pieces in the same rabbet, split behind the middle of the Cubby Shelf. V-grooved MDF Back (floor to seam), grooved face forward: glue and pin to the side rabbets and the back edges of the floor, hinge strip, Lower Nailer and Cubby Shelf. Cubby Back (3/8 plywood, seam to top): glue and pin to the rabbets, Cubby Shelf and Cubby Top. If the ply is thinner than 0.392 its rear face sits slightly inside the side back edges; shim behind it at the screw points so anchoring does not pull the cabinet out of square.",
   "Brackets: glue under the Cubby Shelf, back edge on the Back, centred at 12.83 in and 25.66 in from the inside face of Side L (the interior third points).",
   "Plinth Spacer (3/8 MDF) glues to the lower 4.70 in of the Bench Front between the sides, bringing it flush with the side front edges. Baseboard Front (41.504 in long point to long point) and the two Baseboard Returns (20.752 in long point at the front, square at the back) wrap the base with 45 degree miters; profile the top edge on the router table before installing.",

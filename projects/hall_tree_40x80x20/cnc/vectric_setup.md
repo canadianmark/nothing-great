@@ -33,9 +33,11 @@ Select a layer's vectors with right-click on the layer > Select All Vectors on L
 | # | Layers | Toolpath | Start depth | Cut depth (from start) | Other | Name |
 |---|---|---|---|---|---|---|
 | 1 | POCKET_0.375 | Pocket, offset | 0 | 0.375 | climb | Pocket 0.375 |
-| 2 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
-| 3 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
-| 4 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 167 in/min | Onionskin |
+| 2 | PROFILE_INSIDE_THRU | Profile, Inside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Inside rough |
+| 3 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
+| 4 | PROFILE_INSIDE_THRU | Profile, Inside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Inside onionskin |
+| 5 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
+| 6 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 167 in/min | Onionskin |
 
 Notes:
 
@@ -73,9 +75,11 @@ Select a layer's vectors with right-click on the layer > Select All Vectors on L
 | 1 | POCKET_0.125 | Pocket, offset | 0 | 0.125 | climb | Pocket 0.125 |
 | 2 | POCKET_0.250 | Pocket, offset | 0 | 0.25 | climb | Pocket 0.25 |
 | 3 | POCKET_0.375 | Pocket, offset | 0 | 0.375 | climb | Pocket 0.375 |
-| 4 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
-| 5 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
-| 6 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 167 in/min | Onionskin |
+| 4 | PROFILE_INSIDE_THRU | Profile, Inside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Inside rough |
+| 5 | PROFILE_OUTSIDE_THRU + PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
+| 6 | PROFILE_INSIDE_THRU | Profile, Inside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Inside onionskin |
+| 7 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
+| 8 | PROFILE_OUTSIDE_THRU | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 167 in/min | Onionskin |
 
 Notes:
 
