@@ -47,7 +47,6 @@ def side_features(mirror):
     hs = BOX_TOP - D
     f.append({"type": "pocket", "label": "seat hinge strip blind dado", "x": fx(hs, D), "y": r(DIN - 4.0 - REL), "w": r(D), "h": r(DEPTH - DIN + 4.0 + REL), "depth": DD})
     f.append({"type": "pocket", "label": "lower nailer pocket", "x": fx(hs - 4.0 - REL, 4.0 + 2 * REL), "y": r(DIN - D), "w": 4.0 + 2 * REL, "h": r(DEPTH - DIN + D), "depth": DD})
-    f.append({"type": "pocket", "label": "upper nailer pocket (above hooks)", "x": fx(XS - 3.0, 3.0 + REL), "y": r(DIN - D), "w": 3.0 + REL, "h": r(DEPTH - DIN + D), "depth": DD})
     f.append({"type": "pocket", "label": "cubby shelf blind dado", "x": fx(XS, D), "y": r(Y_CUB + STOP), "w": r(D), "h": r(DEPTH - Y_CUB - STOP), "depth": DD})
     f.append({"type": "pocket", "label": "cubby top blind dado", "x": fx(TOP_DADO, D), "y": r(Y_CUB + STOP), "w": r(D), "h": r(DEPTH - Y_CUB - STOP), "depth": DD})
     return f
@@ -66,6 +65,7 @@ def notched(L, Wd, both_ends=True):
     return [[NOTCH_L, 0], [r(L - NOTCH_L), 0], [r(L - NOTCH_L), NOTCH_W], [r(L), NOTCH_W], [r(L), r(Wd)],
             [0, r(Wd)], [0, NOTCH_W], [NOTCH_L, NOTCH_W]]
 
+SEAM = XS + T / 2                   # back split hidden behind the middle of the cubby shelf
 SHELF_D = DIN - Y_CUB               # 11.962
 DIV_H = CLEAR + 2 * DD - 0.007      # divider between shelf and top
 FLOOR_D = DIN - (FG_Y + T) - REL   # 1/8 gap at the front clears the groove/dado tool-radius fillet
@@ -77,7 +77,7 @@ REC_H = VIS_H - 2 * BORDER
 BR_D, BR_H = R2, D_UP               # bracket 4.721 deep x 7.639 tall
 cx, cy, rr = BR_D, BR_H - 1.0 - (BR_D - 1.0), BR_D - 1.0
 bracket = [[0, 0], [1.0, 0], [1.0, r(cy)], {"arc": [r(cx), r(cy), r(rr), 180, 90]}, [r(BR_D), r(BR_H - 1.0)],
-           [r(BR_D), r(BR_H)], [T, r(BR_H)], [T, r(BR_H - 3.0)], [0, r(BR_H - 3.0)]]
+           [r(BR_D), r(BR_H)], [0, r(BR_H)]]
 
 parts = [
     {"name": "Side L", "qty": 1, "outline": side_outline(False), "material": "mdf34", "grain": "any", "features": side_features(False)},
@@ -89,7 +89,6 @@ parts = [
     {"name": "Bench Floor", "qty": 1, "length": r(PW), "width": r(FLOOR_D), "material": "mdf34", "grain": "any"},
     {"name": "Seat Hinge Strip", "qty": 1, "length": r(PW), "width": 4.0, "material": "mdf34", "grain": "any"},
     {"name": "Lower Nailer", "qty": 1, "length": r(PW), "width": 4.0, "material": "mdf34", "grain": "any"},
-    {"name": "Upper Nailer", "qty": 1, "length": r(PW), "width": 3.0, "material": "mdf34", "grain": "any"},
     {"name": "Cubby Shelf / Top", "qty": 2, "outline": notched(PW, SHELF_D), "material": "mdf34", "grain": "any", "features": [
         {"type": "pocket", "label": "divider blind dado", "x": r(PW / 2 - D / 2), "y": STOP, "w": r(D), "h": r(SHELF_D - STOP), "depth": DD}]},
     {"name": "Cubby Divider", "qty": 1, "outline": notched(DIV_H, SHELF_D), "material": "mdf34", "grain": "any"},
@@ -97,7 +96,8 @@ parts = [
     {"name": "Bracket", "qty": 2, "outline": bracket, "material": "mdf34", "grain": "any"},
     {"name": "Baseboard Front", "qty": 1, "length": r(W + 2 * T), "width": r(PLINTH), "material": "mdf34", "grain": "any"},
     {"name": "Baseboard Return", "qty": 2, "length": r(DEPTH + T), "width": r(PLINTH), "material": "mdf34", "grain": "any"},
-    {"name": "Back (V-grooved)", "qty": 1, "length": r(HS), "width": r(PW - 0.006), "material": "mdf38", "grain": "any"},
+    {"name": "Back (V-grooved)", "qty": 1, "length": r(SEAM), "width": r(PW - 0.006), "material": "mdf38", "grain": "any"},
+    {"name": "Cubby Back (plywood)", "qty": 1, "length": r(HS - SEAM), "width": r(PW - 0.006), "material": "ply38", "grain": "length"},
     {"name": "Plinth Spacer", "qty": 1, "length": r(IW), "width": r(PLINTH), "material": "mdf38", "grain": "any"},
 ]
 dims = dict(HS=HS, IW=IW, PW=PW, D_CUB=D_CUB, D_UP=D_UP, R1=R1, R2=R2, PLINTH=PLINTH, XS=XS, SHELF_TOP=SHELF_TOP,
@@ -106,16 +106,15 @@ dims = dict(HS=HS, IW=IW, PW=PW, D_CUB=D_CUB, D_UP=D_UP, R1=R1, R2=R2, PLINTH=PL
 ASSEMBLY = [
   "Cut the dado fit test (dado_test/) first and confirm the 0.007 allowance before cutting these sheets.",
   "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
-  "Ease the bottom-front edge of each end of the Upper Nailer with a 1/8 in chamfer for the 3/8 in that sits in the side pocket (the pocket corner keeps the 1/8 in tool radius). All other pockets and dados have built-in relief.",
-  "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Upper Nailer (directly under the cubby shelf), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
+  "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
   "Glue up, clamp and check the diagonals. All horizontal parts end 0.399 in short of the back edge so the Back drops into the rabbet and lands on them.",
-  "Back: V-grooved face to the front. Glue and pin it into the side rabbets and to the back edges of the floor, hinge strip, nailers, shelf and top.",
-  "Brackets: glue under the Cubby Shelf, notch over the Upper Nailer, back edge on the Back, centred at 12.83 in and 25.66 in from the inside face of Side L (the interior third points).",
+  "Back is two pieces in the same rabbet, split behind the middle of the Cubby Shelf. V-grooved MDF Back (floor to seam), grooved face forward: glue and pin to the side rabbets and the back edges of the floor, hinge strip, Lower Nailer and Cubby Shelf. Cubby Back (3/8 plywood, seam to top): glue and pin to the rabbets, Cubby Shelf and Cubby Top. If the ply is thinner than 0.392 its rear face sits slightly inside the side back edges; shim behind it at the screw points so anchoring does not pull the cabinet out of square.",
+  "Brackets: glue under the Cubby Shelf, back edge on the Back, centred at 12.83 in and 25.66 in from the inside face of Side L (the interior third points).",
   "Plinth Spacer (3/8 MDF) glues to the lower 4.70 in of the Bench Front between the sides, bringing it flush with the side front edges. Baseboard Front (41.504 in long point to long point) and the two Baseboard Returns (20.752 in long point at the front, square at the back) wrap the base with 45 degree miters; profile the top edge on the router table before installing.",
   "Cap: back edge flush with the back, 1/2 in overhang front and both sides; glue and screw up through the Cubby Top.",
   "Oak seat (by the maker): 38.37 in wide x 15.54 in deep x 1 in, flush with the side fronts, resting on the Bench Front and the hinge strip. A matching 1 in oak strip can cap the 4 in hinge strip. Use lid-stay hinges so the seat cannot drop.",
-  "Hooks: the 3/8 back is too thin to hold wood screws under load; through-bolt each hook with a flush T-nut counterbored into the rear face of the Back (the rear face sits against the wall).",
-  "Anchor the unit to wall studs through the Upper and Lower Nailers. An 80 in unit must be anchored.",
+  "Hooks: 3/8 MDF holds screws poorly under coat weight; set threaded metal inserts in epoxy and fasten the hooks with machine screws.",
+  "Anchor to wall studs through the Cubby Back plywood (inside the basket cubby, above the baskets) and through the Lower Nailer inside the bench box. An 80 in unit must be anchored.",
   "Roundovers by hand after assembly: 1/8 in on exposed edges and corners.",
 ]
 spec = {
@@ -127,7 +126,8 @@ spec = {
   "cut": {"hold": "onionskin", "skin": 0.02, "overcut": 0.01, "sheet_margin": 0.5, "part_gap": 0.25, "allow_rotation": True},
   "materials": {
     "mdf34": {"name": "3/4 in MDF (0.752 actual)", "thickness": T, "sheet_x": 96, "sheet_y": 48, "grain": "none"},
-    "mdf38": {"name": "3/8 in MDF (0.392 actual)", "thickness": TB, "sheet_x": 96, "sheet_y": 48, "grain": "none"}},
+    "mdf38": {"name": "3/8 in MDF (0.392 actual)", "thickness": TB, "sheet_x": 96, "sheet_y": 48, "grain": "none"},
+    "ply38": {"name": "3/8 in plywood (0.375 assumed - re-measure)", "thickness": 0.375, "sheet_x": 48, "sheet_y": 24, "grain": "x"}},
   "parts": parts,
   "assembly": ASSEMBLY
 }

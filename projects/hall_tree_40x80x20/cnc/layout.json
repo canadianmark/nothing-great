@@ -102,14 +102,6 @@
           "y": 0.5
         },
         {
-          "label": "Upper Nailer",
-          "length": 39.246,
-          "width": 3.0,
-          "rotation": 0,
-          "x": 49.2937,
-          "y": 12.9617
-        },
-        {
           "label": "Baseboard Return 1/2",
           "length": 20.752,
           "width": 4.6987,
@@ -131,7 +123,7 @@
           "width": 11.9617,
           "rotation": 0,
           "x": 49.2937,
-          "y": 16.4617
+          "y": 12.9617
         },
         {
           "label": "Bracket 2/2",
@@ -150,7 +142,7 @@
       "parts": [
         {
           "label": "Back (V-grooved)",
-          "length": 79.248,
+          "length": 69.613,
           "width": 39.24,
           "rotation": 0,
           "x": 0.5,
@@ -163,6 +155,21 @@
           "rotation": 0,
           "x": 0.5,
           "y": 40.24
+        }
+      ]
+    },
+    {
+      "file": "hall_tree_40x80x20_ply38_sheet1.sbp",
+      "material": "ply38",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Cubby Back (plywood)",
+          "length": 9.635,
+          "width": 39.24,
+          "rotation": 90,
+          "x": 0.5,
+          "y": 0.5
         }
       ]
     }
