@@ -1,6 +1,6 @@
 {
  "project": "Hall Tree 40x80x20",
- "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.759 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+ "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
  "machine": {
   "work_x": 96,
   "work_y": 48,
@@ -77,12 +77,12 @@
      12.3607
     ],
     [
-     63.5156,
+     63.5136,
      12.3607
     ],
     {
      "arc": [
-      63.5156,
+      63.5136,
       7.6393,
       4.7214,
       90,
@@ -90,7 +90,7 @@
      ]
     },
     [
-     68.237,
+     68.235,
      7.6393
     ],
     [
@@ -122,51 +122,51 @@
      "x": 0,
      "y": 0.392,
      "w": 17.125,
-     "h": 0.759,
+     "h": 0.761,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "bench floor blind dado",
-     "x": 3.9397,
-     "y": 1.151,
-     "w": 0.759,
-     "h": 18.849,
+     "x": 3.9377,
+     "y": 1.153,
+     "w": 0.761,
+     "h": 18.847,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "seat hinge strip blind dado",
-     "x": 16.241,
+     "x": 16.239,
      "y": 15.476,
-     "w": 0.759,
+     "w": 0.761,
      "h": 4.524,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "lower nailer pocket",
-     "x": 12.116,
-     "y": 18.842,
+     "x": 12.114,
+     "y": 18.84,
      "w": 4.25,
-     "h": 1.158,
+     "h": 1.16,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "cubby shelf blind dado",
-     "x": 69.237,
+     "x": 69.235,
      "y": 8.1393,
-     "w": 0.759,
+     "w": 0.761,
      "h": 11.8607,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "cubby top blind dado",
-     "x": 78.489,
+     "x": 78.487,
      "y": 8.1393,
-     "w": 0.759,
+     "w": 0.761,
      "h": 11.8607,
      "depth": 0.375
     }
@@ -181,12 +181,12 @@
      7.6393
     ],
     [
-     11.011,
+     11.013,
      7.6393
     ],
     {
      "arc": [
-      15.7324,
+      15.7344,
       7.6393,
       4.7214,
       180,
@@ -194,7 +194,7 @@
      ]
     },
     [
-     15.7324,
+     15.7344,
      12.3607
     ],
     [
@@ -243,16 +243,16 @@
      "x": 62.123,
      "y": 0.392,
      "w": 17.125,
-     "h": 0.759,
+     "h": 0.761,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "bench floor blind dado",
      "x": 74.5493,
-     "y": 1.151,
-     "w": 0.759,
-     "h": 18.849,
+     "y": 1.153,
+     "w": 0.761,
+     "h": 18.847,
      "depth": 0.375
     },
     {
@@ -260,17 +260,17 @@
      "label": "seat hinge strip blind dado",
      "x": 62.248,
      "y": 15.476,
-     "w": 0.759,
+     "w": 0.761,
      "h": 4.524,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "lower nailer pocket",
-     "x": 62.882,
-     "y": 18.842,
+     "x": 62.884,
+     "y": 18.84,
      "w": 4.25,
-     "h": 1.158,
+     "h": 1.16,
      "depth": 0.375
     },
     {
@@ -278,16 +278,16 @@
      "label": "cubby shelf blind dado",
      "x": 9.252,
      "y": 8.1393,
-     "w": 0.759,
+     "w": 0.761,
      "h": 11.8607,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "cubby top blind dado",
-     "x": 0.0,
+     "x": -0.0,
      "y": 8.1393,
-     "w": 0.759,
+     "w": 0.761,
      "h": 11.8607,
      "depth": 0.375
     }
@@ -397,9 +397,9 @@
     {
      "type": "pocket",
      "label": "divider blind dado",
-     "x": 19.2435,
+     "x": 19.2425,
      "y": 0.5,
-     "w": 0.759,
+     "w": 0.761,
      "h": 11.4617,
      "depth": 0.375
     }
@@ -513,7 +513,7 @@
   {
    "name": "Back (V-grooved)",
    "qty": 1,
-   "length": 69.613,
+   "length": 69.611,
    "width": 39.24,
    "material": "mdf38",
    "grain": "any"
@@ -521,7 +521,7 @@
   {
    "name": "Cubby Back (plywood)",
    "qty": 1,
-   "length": 9.635,
+   "length": 9.637,
    "width": 39.24,
    "material": "ply38",
    "grain": "length"

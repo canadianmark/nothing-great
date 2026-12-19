@@ -5,6 +5,6 @@
 <polygon points="496.9,322.0 496.9,206.4 26.0,206.4 26.0,322.0" fill="#e2c89a" stroke="#5b4320" stroke-width="1.2"/>
 <polyline points="498.4,323.5 24.5,323.5 24.5,204.9 498.4,204.9 498.4,323.5" fill="none" stroke="#1f6fb2" stroke-width="1"/>
 <text x="261.4" y="260.3" font-size="13.0" text-anchor="middle" fill="#222">Cubby Back (plywood)</text>
-<text x="261.4" y="275.9" font-size="11.0" text-anchor="middle" fill="#444">9.635 x 39.240</text>
+<text x="261.4" y="275.9" font-size="11.0" text-anchor="middle" fill="#444">9.637 x 39.240</text>
 <text x="20" y="340" font-size="11" fill="#555">Brown = pockets/rabbets/dados on the up face. Blue = outside profile toolpath. Dashed orange = form-tool edge profile (Vectric only). Onionskin hold-down: 0.02 in skin, final pass last.</text>
 </svg>

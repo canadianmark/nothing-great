@@ -1,25 +1,25 @@
 # Hall Tree 40x80x20 - cut list and setup sheet
 
-Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.759 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.
+Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.
 
 ## Parts
 
 | Part | Qty | Length (in) | Width (in) | Material | Features (machined face up) |
 |---|---|---|---|---|---|
-| Side L | 1 | 79.248 | 20.000 | 3/4 in MDF (0.752 actual) | rabbet y_max 0.399w x 0.375d; pocket 17.125x0.759 at (0,0.392) 0.375d; pocket 0.759x18.849 at (3.9397,1.151) 0.375d; pocket 0.759x4.524 at (16.241,15.476) 0.375d; pocket 4.25x1.158 at (12.116,18.842) 0.375d; pocket 0.759x11.8607 at (69.237,8.1393) 0.375d; pocket 0.759x11.8607 at (78.489,8.1393) 0.375d |
-| Side R | 1 | 79.248 | 20.000 | 3/4 in MDF (0.752 actual) | rabbet y_max 0.399w x 0.375d; pocket 17.125x0.759 at (62.123,0.392) 0.375d; pocket 0.759x18.849 at (74.5493,1.151) 0.375d; pocket 0.759x4.524 at (62.248,15.476) 0.375d; pocket 4.25x1.158 at (62.882,18.842) 0.375d; pocket 0.759x11.8607 at (9.252,8.1393) 0.375d; pocket 0.759x11.8607 at (0.0,8.1393) 0.375d |
+| Side L | 1 | 79.248 | 20.000 | 3/4 in MDF (0.752 actual) | rabbet y_max 0.399w x 0.375d; pocket 17.125x0.761 at (0,0.392) 0.375d; pocket 0.761x18.847 at (3.9377,1.153) 0.375d; pocket 0.761x4.524 at (16.239,15.476) 0.375d; pocket 4.25x1.16 at (12.114,18.84) 0.375d; pocket 0.761x11.8607 at (69.235,8.1393) 0.375d; pocket 0.761x11.8607 at (78.487,8.1393) 0.375d |
+| Side R | 1 | 79.248 | 20.000 | 3/4 in MDF (0.752 actual) | rabbet y_max 0.399w x 0.375d; pocket 17.125x0.761 at (62.123,0.392) 0.375d; pocket 0.761x18.847 at (74.5493,1.153) 0.375d; pocket 0.761x4.524 at (62.248,15.476) 0.375d; pocket 4.25x1.16 at (62.884,18.84) 0.375d; pocket 0.761x11.8607 at (9.252,8.1393) 0.375d; pocket 0.761x11.8607 at (-0.0,8.1393) 0.375d |
 | Bench Front (fake drawers) | 1 | 39.246 | 17.000 | 3/4 in MDF (0.752 actual) | pocket 15.372x8.8013 at (2.125,6.4487) 0.25d; pocket 15.372x8.8013 at (21.749,6.4487) 0.25d; pocket 0.25x12.3013 at (19.498,4.6987) 0.125d |
 | Bench Floor | 1 | 39.246 | 18.332 | 3/4 in MDF (0.752 actual) | - |
 | Seat Hinge Strip | 1 | 39.246 | 4.000 | 3/4 in MDF (0.752 actual) | - |
 | Lower Nailer | 1 | 39.246 | 4.000 | 3/4 in MDF (0.752 actual) | - |
-| Cubby Shelf / Top | 2 | 39.246 | 11.962 | 3/4 in MDF (0.752 actual) | pocket 0.759x11.4617 at (19.2435,0.5) 0.375d |
+| Cubby Shelf / Top | 2 | 39.246 | 11.962 | 3/4 in MDF (0.752 actual) | pocket 0.761x11.4617 at (19.2425,0.5) 0.375d |
 | Cubby Divider | 1 | 9.243 | 11.962 | 3/4 in MDF (0.752 actual) | - |
 | Cap | 1 | 41.000 | 12.861 | 3/4 in MDF (0.752 actual) | - |
 | Bracket | 2 | 4.721 | 7.639 | 3/4 in MDF (0.752 actual) | - |
 | Baseboard Front | 1 | 41.504 | 4.699 | 3/4 in MDF (0.752 actual) | - |
 | Baseboard Return | 2 | 20.752 | 4.699 | 3/4 in MDF (0.752 actual) | - |
-| Back (V-grooved) | 1 | 69.613 | 39.240 | 3/8 in MDF (0.392 actual) | - |
-| Cubby Back (plywood) | 1 | 9.635 | 39.240 | 3/8 in plywood (0.375 assumed - re-measure) | - |
+| Back (V-grooved) | 1 | 69.611 | 39.240 | 3/8 in MDF (0.392 actual) | - |
+| Cubby Back (plywood) | 1 | 9.637 | 39.240 | 3/8 in plywood (0.375 assumed - re-measure) | - |
 | Plinth Spacer | 1 | 38.496 | 4.699 | 3/8 in MDF (0.392 actual) | - |
 
 ## Sheets

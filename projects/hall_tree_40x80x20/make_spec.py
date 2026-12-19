@@ -2,8 +2,9 @@
 import json
 T = 0.752            # 3/4 MDF measured
 TB = 0.392           # 3/8 MDF back measured
-FIT = 0.007          # glue/snug allowance
-D = T + FIT          # dado width 0.759
+FIT = 0.009          # dado allowance: 0.007 tested a little tight, +0.002
+FIT_RB = 0.007       # back rabbet allowance
+D = T + FIT          # dado width 0.761
 DD = 0.375           # dado / rabbet depth
 STOP = 0.5           # blind dado stop from front edge
 REL = 0.125          # tool-radius relief where a square panel corner meets a pocket end
@@ -14,7 +15,7 @@ CAP_OH = 0.5
 HS = H - T                          # side height under the cap 79.248
 IW = W - 2 * T                      # interior width 38.496
 PW = IW + 2 * DD                    # captured panel length 39.246
-RB = TB + FIT                       # back rabbet width 0.399
+RB = TB + FIT_RB                       # back rabbet width 0.399
 DIN = DEPTH - RB                    # depth to back panel front face 19.601
 D_CUB = DEPTH / PHI                 # 12.361 cubby depth
 D_UP = D_CUB / PHI                  # 7.639 upright depth
@@ -119,7 +120,7 @@ ASSEMBLY = [
 ]
 spec = {
   "project": "Hall Tree 40x80x20",
-  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.759 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
   "machine": {"work_x": 96, "work_y": 48, "safe_z": 0.25, "home_z": 3.0, "spindle_rpm": 18000, "z_zero": "material", "atc": True},
   "tool": {"name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
            "pass_depth": 0.125, "feed_ips": 2.783333, "plunge_ips": 0.8, "stepover": 0.4},
