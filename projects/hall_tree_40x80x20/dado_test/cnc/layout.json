@@ -1,0 +1,28 @@
+{
+  "project": "Hall Tree - Blind Dado Fit Test",
+  "sheets": [
+    {
+      "file": "hall_tree_blind_dado_fit_test_mdf34_sheet1.sbp",
+      "material": "mdf34",
+      "sheet": 1,
+      "parts": [
+        {
+          "label": "Test Side Block",
+          "length": 5.0,
+          "width": 6.0,
+          "rotation": 0,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "label": "Test Shelf",
+          "length": 4.0,
+          "width": 5.601,
+          "rotation": 90,
+          "x": 0.5,
+          "y": 7.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "project": "Hall Tree - Blind Dado Fit Test",
+  "description": "Fit test for the hall tree joinery before cutting full parts. MDF measured 0.752 in. Test Side Block carries one blind dado 0.759 in wide (0.752 + 0.007) x 0.375 in deep, open at the back edge and stopped 0.5 in from the front edge, plus the back rabbet 0.399 in wide (0.392 back + 0.007) x 0.375 in deep. Test Shelf is a 0.752 offcut with the front corner notch (0.375 x 0.625) that clears the dado stop and its 1/8 in tool-radius end. Cut on a 24 x 12 in scrap, XY zero at the scrap's lower-left corner.",
+  "machine": {"work_x": 96, "work_y": 48, "safe_z": 0.25, "home_z": 3.0, "spindle_rpm": 18000, "z_zero": "material", "atc": true},
+  "tool": {"name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
+           "pass_depth": 0.125, "feed_ips": 2.783333, "plunge_ips": 0.8, "stepover": 0.4},
+  "cut": {"hold": "onionskin", "skin": 0.02, "overcut": 0.01, "sheet_margin": 0.5, "part_gap": 0.25},
+  "materials": {"mdf34": {"name": "3/4 in MDF (0.752 actual) - scrap", "thickness": 0.752, "sheet_x": 24, "sheet_y": 12, "grain": "none"}},
+  "parts": [
+    {"name": "Test Side Block", "qty": 1, "length": 5.0, "width": 6.0, "grain": "any",
+     "features": [
+       {"type": "dado", "label": "blind dado 0.759 x 0.375, stops 0.5 from front", "at": 2.12, "width": 0.759, "depth": 0.375, "axis": "y", "start": 0.5, "end": 6.0},
+       {"type": "rabbet", "label": "back rabbet 0.399 x 0.375", "edge": "y_max", "width": 0.399, "depth": 0.375}
+     ]},
+    {"name": "Test Shelf", "qty": 1, "grain": "any",
+     "outline": [[0.375,0],[4.0,0],[4.0,5.601],[0,5.601],[0,0.625],[0.375,0.625]]}
+  ],
+  "assembly": [
+    "Measure the scrap: it must read 0.752 in. If it does not, the test does not represent the real parts.",
+    "Dado fit: slide the Test Shelf's notched end into the dado from the back edge. It should go in with firm hand pressure or light mallet taps and not fall out when turned over. Too loose or too tight: change the 0.007 allowance before cutting the real parts.",
+    "Stop check: the shelf's front edge should sit flush with the block's front edge, with the notch wrapping the 0.5 in stop. The 1/8 in gap at the stop is intended and hidden.",
+    "Depth check: the shelf shoulder should seat tight against the block face (0.375 in engagement).",
+    "Back check: drop a 0.392 in scrap of the 3/8 MDF into the back rabbet. It should sit flush with the block's back edge and touch the shelf's back edge."
+  ]
+}
