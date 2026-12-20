@@ -1,0 +1,5 @@
+{
+  "name": "nothing-great",
+  "owner": { "name": "canadianmark" },
+  "plugins": [{ "name": "improve-prompt", "source": "./plugins/improve-prompt" }]
+}

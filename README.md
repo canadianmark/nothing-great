@@ -41,3 +41,12 @@ a form tool for each edge-profile layer, then creates the job, imports the vecto
 toolpath by layer. `gadget/reference/` holds the hand-built Aspire job it was matched against.
 
 Always preview a new file in ShopBot's software and air-cut above the material before the first real cut.
+
+## Improve Prompt mod
+
+`plugins/improve-prompt/` is a Claude Code mod: an Improve prompt button and `/improve` command that
+make Claude ask questions until the goal, measurements and steps are clear before it starts. Install:
+
+```
+/plugin install improve-prompt --marketplace canadianmark/nothing-great
+```
