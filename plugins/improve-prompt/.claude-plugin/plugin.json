@@ -1,1 +1,1 @@
-{ "name": "improve-prompt", "version": "0.1.0", "description": "Improve Prompt button: Claude interviews you until the goal, measurements and steps are clear, then confirms a refined prompt before starting" }
+{ "name": "improve-prompt", "version": "0.2.0", "description": "Improve Prompt button: Claude interviews you until the goal, measurements and steps are clear, then confirms a refined prompt before starting", "types": "./types/index.d.ts" }

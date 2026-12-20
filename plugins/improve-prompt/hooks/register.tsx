@@ -1,4 +1,8 @@
+import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
+
+const isArmed = atom({ plugin: 'improve-prompt', key: 'isArmed' } as const, false)
+const PERSON = ['composer', 'bridge', 'sdk']
 
 const NAME = 'improve-prompt'
 
@@ -43,12 +47,26 @@ export const register: Register = on => {
       pending -= 1
       return next({ ...e, context: [...(e.context ?? []), INTERVIEW] })
     }
+    if (!e.command && !e.isMeta && PERSON.includes(e.origin.kind) && (await read($, isArmed))) {
+      await update($, isArmed, () => false)
+      return next({ ...e, context: [...(e.context ?? []), INTERVIEW] })
+    }
     return next(e)
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
+    const armed = await read($, isArmed)
+
+    if (armed) {
+      return (
+        <Box gap="sm">
+          <Text color="success">Improve is on: send your prompt and Claude will refine it first</Text>
+          <Button key="cancel" label="Cancel" onPress={() => update($, isArmed, () => false)} />
+        </Box>
+      )
+    }
 
     return (
       <Box gap="sm">
@@ -57,18 +75,15 @@ export const register: Register = on => {
           key="improve"
           label="Improve prompt"
           onPress={async () => {
-            if (e.props.isWorking) {
-              $.ui.toast('Wait for the current turn to finish')
-              return
-            }
             const { text } = await $.prompt.read()
-            if (!text.trim()) {
-              $.ui.toast('Type your prompt first, then press Improve prompt')
+            if (text.trim() && !e.props.isWorking) {
+              pending += 1
+              await $.prompt.fill({ text: '', mode: 'replace' })
+              await $.prompt.submit({ text, asUser: true })
               return
             }
-            pending += 1
-            await $.prompt.fill({ text: '', mode: 'replace' })
-            await $.prompt.submit({ text, asUser: true })
+            await update($, isArmed, () => true)
+            $.ui.toast('Improve is on: send your prompt and Claude will refine it first')
           }}
         />
       </Box>

@@ -2,7 +2,9 @@
 
 A Claude Code mod that adds an **Improve prompt** button above the prompt box and an `/improve` command.
 
-Type your request, then press Improve prompt instead of Enter (or run `/improve <your prompt>`). Claude
+Type your request, then press Improve prompt instead of Enter (or run `/improve <your prompt>`). Where
+the app's prompt box can't be read (the desktop or mobile app, a cloud session), press Improve prompt
+first: the band turns on, and the next prompt you send is refined. Claude
 does not start the work. It restates the end goal, then asks questions in rounds until it knows what
 "done" looks like, every measurement, unit, material and tolerance, the tools and software involved,
 and the files it needs. It then shows a refined prompt, a step plan and any open risks, and begins only
