@@ -50,3 +50,6 @@ make Claude ask questions until the goal, measurements and steps are clear befor
 ```
 /plugin install improve-prompt --marketplace canadianmark/nothing-great
 ```
+
+In cloud sessions opened with this repo, `/improve <your prompt>` also works without installing anything:
+it comes from the repo skill in `.claude/skills/improve/`.
