@@ -1,0 +1,827 @@
+{
+ "project": "Hall Tree 40x80x20",
+ "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+ "machine": {
+  "work_x": 96,
+  "work_y": 48,
+  "safe_z": 0.25,
+  "home_z": 3.0,
+  "spindle_rpm": 18000,
+  "z_zero": "material",
+  "atc": true
+ },
+ "tool": {
+  "name": "Mortise Compression End Mill (0.25 inch)  Amana",
+  "number": 1,
+  "diameter": 0.25,
+  "pass_depth": 0.125,
+  "feed_ips": 2.783333,
+  "plunge_ips": 0.8,
+  "stepover": 0.4
+ },
+ "cut": {
+  "hold": "onionskin",
+  "skin": 0.02,
+  "overcut": 0.01,
+  "sheet_margin": 0.5,
+  "part_gap": 0.25,
+  "allow_rotation": true
+ },
+ "materials": {
+  "mdf34": {
+   "name": "3/4 in MDF (0.752 actual)",
+   "thickness": 0.752,
+   "sheet_x": 96,
+   "sheet_y": 48,
+   "grain": "none"
+  },
+  "mdf38": {
+   "name": "3/8 in MDF (0.392 actual)",
+   "thickness": 0.392,
+   "sheet_x": 96,
+   "sheet_y": 48,
+   "grain": "none"
+  },
+  "ply38": {
+   "name": "3/8 in plywood (0.375 assumed - re-measure)",
+   "thickness": 0.375,
+   "sheet_x": 48,
+   "sheet_y": 24,
+   "grain": "x"
+  }
+ },
+ "parts": [
+  {
+   "name": "Side L",
+   "qty": 1,
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     19.0,
+     0
+    ],
+    {
+     "arc": [
+      31.3607,
+      0,
+      12.3607,
+      180,
+      90
+     ]
+    },
+    [
+     31.3607,
+     12.3607
+    ],
+    [
+     63.5136,
+     12.3607
+    ],
+    {
+     "arc": [
+      63.5136,
+      7.6393,
+      4.7214,
+      90,
+      0
+     ]
+    },
+    [
+     68.235,
+     7.6393
+    ],
+    [
+     79.248,
+     7.6393
+    ],
+    [
+     79.248,
+     20.0
+    ],
+    [
+     0,
+     20.0
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "rabbet",
+     "label": "back rabbet 3/8 back",
+     "edge": "y_max",
+     "width": 0.399,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "front panel groove",
+     "x": 0,
+     "y": 0.392,
+     "w": 17.125,
+     "h": 0.761,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "bench floor blind dado",
+     "x": 3.9377,
+     "y": 1.153,
+     "w": 0.761,
+     "h": 18.847,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "seat hinge strip blind dado",
+     "x": 16.239,
+     "y": 15.476,
+     "w": 0.761,
+     "h": 4.524,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "lower nailer pocket",
+     "x": 12.114,
+     "y": 18.84,
+     "w": 4.25,
+     "h": 1.16,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby shelf blind dado",
+     "x": 69.235,
+     "y": 8.1393,
+     "w": 0.761,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby top blind dado",
+     "x": 78.487,
+     "y": 8.1393,
+     "w": 0.761,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 4.3182,
+     "y": 2.769,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 4.3182,
+     "y": 10.435,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 4.3182,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 2.35,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 9.0,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 15.5,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat hinge strip",
+     "x": 16.6195,
+     "y": 16.601,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat hinge strip",
+     "x": 16.6195,
+     "y": 18.601,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat lower nailer",
+     "x": 13.114,
+     "y": 19.225,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat lower nailer",
+     "x": 15.114,
+     "y": 19.225,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 69.6155,
+     "y": 9.1393,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 69.6155,
+     "y": 13.6202,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 69.6155,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 78.8675,
+     "y": 9.1393,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 78.8675,
+     "y": 13.6202,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 78.8675,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    }
+   ]
+  },
+  {
+   "name": "Side R",
+   "qty": 1,
+   "outline": [
+    [
+     0,
+     7.6393
+    ],
+    [
+     11.013,
+     7.6393
+    ],
+    {
+     "arc": [
+      15.7344,
+      7.6393,
+      4.7214,
+      180,
+      90
+     ]
+    },
+    [
+     15.7344,
+     12.3607
+    ],
+    [
+     47.8873,
+     12.3607
+    ],
+    {
+     "arc": [
+      47.8873,
+      0,
+      12.3607,
+      90,
+      0
+     ]
+    },
+    [
+     60.248,
+     0
+    ],
+    [
+     79.248,
+     0
+    ],
+    [
+     79.248,
+     20.0
+    ],
+    [
+     0,
+     20.0
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "rabbet",
+     "label": "back rabbet 3/8 back",
+     "edge": "y_max",
+     "width": 0.399,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "front panel groove",
+     "x": 62.123,
+     "y": 0.392,
+     "w": 17.125,
+     "h": 0.761,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "bench floor blind dado",
+     "x": 74.5493,
+     "y": 1.153,
+     "w": 0.761,
+     "h": 18.847,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "seat hinge strip blind dado",
+     "x": 62.248,
+     "y": 15.476,
+     "w": 0.761,
+     "h": 4.524,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "lower nailer pocket",
+     "x": 62.884,
+     "y": 18.84,
+     "w": 4.25,
+     "h": 1.16,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby shelf blind dado",
+     "x": 9.252,
+     "y": 8.1393,
+     "w": 0.761,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "pocket",
+     "label": "cubby top blind dado",
+     "x": -0.0,
+     "y": 8.1393,
+     "w": 0.761,
+     "h": 11.8607,
+     "depth": 0.375
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 74.9298,
+     "y": 2.769,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 74.9298,
+     "y": 10.435,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat floor",
+     "x": 74.9298,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 76.898,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 70.248,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat bench front",
+     "x": 63.748,
+     "y": 0.7725,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat hinge strip",
+     "x": 62.6285,
+     "y": 16.601,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat hinge strip",
+     "x": 62.6285,
+     "y": 18.601,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat lower nailer",
+     "x": 66.134,
+     "y": 19.225,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat lower nailer",
+     "x": 64.134,
+     "y": 19.225,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 9.6325,
+     "y": 9.1393,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 9.6325,
+     "y": 13.6202,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby shelf",
+     "x": 9.6325,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 0.3805,
+     "y": 9.1393,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 0.3805,
+     "y": 13.6202,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat cubby top",
+     "x": 0.3805,
+     "y": 18.101,
+     "diameter": 0.2756,
+     "depth": "through"
+    }
+   ]
+  },
+  {
+   "name": "Bench Front (fake drawers)",
+   "qty": 1,
+   "length": 39.246,
+   "width": 17.0,
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "pocket",
+     "label": "drawer recess L",
+     "x": 2.125,
+     "y": 6.4487,
+     "w": 15.372,
+     "h": 8.8013,
+     "depth": 0.25
+    },
+    {
+     "type": "pocket",
+     "label": "drawer recess R",
+     "x": 21.749,
+     "y": 6.4487,
+     "w": 15.372,
+     "h": 8.8013,
+     "depth": 0.25
+    },
+    {
+     "type": "pocket",
+     "label": "centre groove",
+     "x": 19.498,
+     "y": 4.6987,
+     "w": 0.25,
+     "h": 12.3013,
+     "depth": 0.125
+    }
+   ]
+  },
+  {
+   "name": "Bench Floor",
+   "qty": 1,
+   "length": 39.246,
+   "width": 18.332,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Seat Hinge Strip",
+   "qty": 1,
+   "length": 39.246,
+   "width": 4.0,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Lower Nailer",
+   "qty": 1,
+   "length": 39.246,
+   "width": 4.0,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Cubby Shelf / Top",
+   "qty": 2,
+   "outline": [
+    [
+     0.375,
+     0
+    ],
+    [
+     38.871,
+     0
+    ],
+    [
+     38.871,
+     0.625
+    ],
+    [
+     39.246,
+     0.625
+    ],
+    [
+     39.246,
+     11.9617
+    ],
+    [
+     0,
+     11.9617
+    ],
+    [
+     0,
+     0.625
+    ],
+    [
+     0.375,
+     0.625
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any",
+   "features": [
+    {
+     "type": "pocket",
+     "label": "divider blind dado",
+     "x": 19.2425,
+     "y": 0.5,
+     "w": 0.761,
+     "h": 11.4617,
+     "depth": 0.375
+    },
+    {
+     "type": "hole",
+     "label": "confirmat divider",
+     "x": 19.623,
+     "y": 2.5,
+     "diameter": 0.2756,
+     "depth": "through"
+    },
+    {
+     "type": "hole",
+     "label": "confirmat divider",
+     "x": 19.623,
+     "y": 9.4617,
+     "diameter": 0.2756,
+     "depth": "through"
+    }
+   ]
+  },
+  {
+   "name": "Cubby Divider",
+   "qty": 1,
+   "outline": [
+    [
+     0.375,
+     0
+    ],
+    [
+     8.868,
+     0
+    ],
+    [
+     8.868,
+     0.625
+    ],
+    [
+     9.243,
+     0.625
+    ],
+    [
+     9.243,
+     11.9617
+    ],
+    [
+     0,
+     11.9617
+    ],
+    [
+     0,
+     0.625
+    ],
+    [
+     0.375,
+     0.625
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Cap",
+   "qty": 1,
+   "length": 41.0,
+   "width": 12.8607,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Bracket",
+   "qty": 2,
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     2.918
+    ],
+    {
+     "arc": [
+      4.7214,
+      2.918,
+      3.7214,
+      180,
+      90
+     ]
+    },
+    [
+     4.7214,
+     6.6393
+    ],
+    [
+     4.7214,
+     7.6393
+    ],
+    [
+     0,
+     7.6393
+    ]
+   ],
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Baseboard Front",
+   "qty": 1,
+   "length": 41.504,
+   "width": 4.6987,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Baseboard Return",
+   "qty": 2,
+   "length": 20.752,
+   "width": 4.6987,
+   "material": "mdf34",
+   "grain": "any"
+  },
+  {
+   "name": "Back (V-grooved)",
+   "qty": 1,
+   "length": 69.611,
+   "width": 39.24,
+   "material": "mdf38",
+   "grain": "any"
+  },
+  {
+   "name": "Cubby Back (plywood)",
+   "qty": 1,
+   "length": 9.637,
+   "width": 39.24,
+   "material": "ply38",
+   "grain": "length"
+  },
+  {
+   "name": "Plinth Spacer",
+   "qty": 1,
+   "length": 38.496,
+   "width": 4.6987,
+   "material": "mdf38",
+   "grain": "any"
+  }
+ ],
+ "assembly": [
+  "Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test was a little tight). Re-cut the fit test at 0.761 if in doubt before cutting these sheets.",
+  "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
+  "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
+  "Confirmat screws (7 x 50 mm, one-step MDF type) at every dado: the CNC drills the 7 mm holes through the sides, centred on each joint (3 per shelf, top and floor, 3 per bench-front groove, 2 per hinge strip and lower nailer) and through the Cubby Shelf / Top for the divider (2 each). With the part seated, run a confirmat stepped drill through each hole into the mating edge (5 mm pilot, the bit's countersink stops at the outside face). Drill and drive one joint at a time.",
+  "Glue up with a thin, even glue line (slow-set PVA); let the confirmats pull each joint home rather than hammering parts in. Check the diagonals.",
+  "Fill the confirmat heads on the outside faces before priming; the bench-floor and lower-nailer screws sit behind the baseboard returns.",
+  "All horizontal parts end 0.399 in short of the back edge so the Back drops into the rabbet and lands on them.",
+  "Back is two pieces in the same rabbet, split behind the middle of the Cubby Shelf. V-grooved MDF Back (floor to seam), grooved face forward: glue and pin to the side rabbets and the back edges of the floor, hinge strip, Lower Nailer and Cubby Shelf. Cubby Back (3/8 plywood, seam to top): glue and pin to the rabbets, Cubby Shelf and Cubby Top. If the ply is thinner than 0.392 its rear face sits slightly inside the side back edges; shim behind it at the screw points so anchoring does not pull the cabinet out of square.",
+  "Brackets: glue under the Cubby Shelf, back edge on the Back, centred at 12.83 in and 25.66 in from the inside face of Side L (the interior third points).",
+  "Plinth Spacer (3/8 MDF) glues to the lower 4.70 in of the Bench Front between the sides, bringing it flush with the side front edges. Baseboard Front (41.504 in long point to long point) and the two Baseboard Returns (20.752 in long point at the front, square at the back) wrap the base with 45 degree miters; profile the top edge on the router table before installing.",
+  "Cap: back edge flush with the back, 1/2 in overhang front and both sides; glue and screw up through the Cubby Top.",
+  "Oak seat (by the maker): 38.37 in wide x 15.54 in deep x 1 in, flush with the side fronts, resting on the Bench Front and the hinge strip. A matching 1 in oak strip can cap the 4 in hinge strip. Use lid-stay hinges so the seat cannot drop.",
+  "Hooks: 3/8 MDF holds screws poorly under coat weight; set threaded metal inserts in epoxy and fasten the hooks with machine screws.",
+  "Anchor to wall studs through the Cubby Back plywood (inside the basket cubby, above the baskets) and through the Lower Nailer inside the bench box. An 80 in unit must be anchored.",
+  "Roundovers by hand after assembly: 1/8 in on exposed edges and corners."
+ ]
+}
