@@ -1,12 +1,12 @@
 # Hall Tree - Blind Dado Fit Test - cut list and setup sheet
 
-Fit test for the hall tree joinery before cutting full parts. MDF measured 0.752 in. Test Side Block carries one blind dado 0.759 in wide (0.752 + 0.007) x 0.375 in deep, open at the back edge and stopped 0.5 in from the front edge, plus the back rabbet 0.399 in wide (0.392 back + 0.007) x 0.375 in deep. Test Shelf is a 0.752 offcut with the front corner notch (0.375 x 0.625) that clears the dado stop and its 1/8 in tool-radius end. Cut on a 24 x 12 in scrap, XY zero at the scrap's lower-left corner.
+Fit test for the hall tree joinery before cutting full parts. MDF measured 0.752 in. Test Side Block carries one blind dado 0.764 in wide (0.752 + 0.012) x 0.25 in deep, open at the back edge and stopped 0.5 in from the front edge, plus the back rabbet 0.399 in wide (0.392 back + 0.007) x 0.375 in deep. Test Shelf is a 0.752 offcut with the front corner notch (0.25 x 0.625) that clears the dado stop and its 1/8 in tool-radius end. Cut on a 24 x 12 in scrap, XY zero at the scrap's lower-left corner.
 
 ## Parts
 
 | Part | Qty | Length (in) | Width (in) | Material | Features (machined face up) |
 |---|---|---|---|---|---|
-| Test Side Block | 1 | 5.000 | 6.000 | 3/4 in MDF (0.752 actual) - scrap | dado at 2.12 (y-axis) 0.759w x 0.375d; rabbet y_max 0.399w x 0.375d |
+| Test Side Block | 1 | 5.000 | 6.000 | 3/4 in MDF (0.752 actual) - scrap | dado at 2.12 (y-axis) 0.764w x 0.25d; rabbet y_max 0.399w x 0.375d |
 | Test Shelf | 1 | 4.000 | 5.601 | 3/4 in MDF (0.752 actual) - scrap | - |
 
 ## Sheets
@@ -26,7 +26,7 @@ Fit test for the hall tree joinery before cutting full parts. MDF measured 0.752
 ## Assembly
 
 1. Measure the scrap: it must read 0.752 in. If it does not, the test does not represent the real parts.
-2. Dado fit: slide the Test Shelf's notched end into the dado from the back edge. It should go in with firm hand pressure or light mallet taps and not fall out when turned over. Too loose or too tight: change the 0.007 allowance before cutting the real parts.
+2. Dado fit: slide the Test Shelf's notched end into the dado from the back edge. It should slide in by hand with no sanding; the confirmat screws do the clamping. Too loose or too tight: change the 0.012 allowance before cutting the real parts.
 3. Stop check: the shelf's front edge should sit flush with the block's front edge, with the notch wrapping the 0.5 in stop. The 1/8 in gap at the stop is intended and hidden.
-4. Depth check: the shelf shoulder should seat tight against the block face (0.375 in engagement).
+4. Depth check: the shelf shoulder should seat tight against the block face (0.25 in engagement).
 5. Back check: drop a 0.392 in scrap of the 3/8 MDF into the back rabbet. It should sit flush with the block's back edge and touch the shelf's back edge.

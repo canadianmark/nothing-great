@@ -32,9 +32,10 @@ Select a layer's vectors with right-click on the layer > Select All Vectors on L
 
 | # | Layers | Toolpath | Start depth | Cut depth (from start) | Other | Name |
 |---|---|---|---|---|---|---|
-| 1 | POCKET_0.375 | Pocket, offset | 0 | 0.375 | climb | Pocket 0.375 |
-| 2 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
-| 3 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
+| 1 | POCKET_0.250 | Pocket, offset | 0 | 0.25 | climb | Pocket 0.25 |
+| 2 | POCKET_0.375 | Pocket, offset | 0 | 0.375 | climb | Pocket 0.375 |
+| 3 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0 | 0.732 | climb, ramp smooth 4 in, no tabs, no leads | Outside rough |
+| 4 | PROFILE_OUTSIDE_THRU_SMALL | Profile, Outside | 0.732 | 0.030 | climb, ramp smooth 4 in, no tabs, no leads, feed 98 in/min | Onionskin small parts |
 
 Notes:
 
