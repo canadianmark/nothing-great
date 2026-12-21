@@ -40,7 +40,7 @@
         },
         {
           "label": "Seat Hinge Strip",
-          "length": 39.246,
+          "length": 38.996,
           "width": 4.0,
           "rotation": 0,
           "x": 42.504,
@@ -51,7 +51,7 @@
           "length": 4.7214,
           "width": 7.6393,
           "rotation": 90,
-          "x": 82.25,
+          "x": 82.0,
           "y": 42.0
         }
       ]
@@ -63,7 +63,7 @@
       "parts": [
         {
           "label": "Bench Floor",
-          "length": 39.246,
+          "length": 38.996,
           "width": 18.332,
           "rotation": 90,
           "x": 0.5,
@@ -71,7 +71,7 @@
         },
         {
           "label": "Bench Front (fake drawers)",
-          "length": 39.246,
+          "length": 38.996,
           "width": 17.0,
           "rotation": 90,
           "x": 19.332,
@@ -79,7 +79,7 @@
         },
         {
           "label": "Cubby Shelf / Top 1/2",
-          "length": 39.246,
+          "length": 38.996,
           "width": 11.9617,
           "rotation": 90,
           "x": 36.832,
@@ -87,7 +87,7 @@
         },
         {
           "label": "Cubby Shelf / Top 2/2",
-          "length": 39.246,
+          "length": 38.996,
           "width": 11.9617,
           "rotation": 0,
           "x": 49.2937,
@@ -95,10 +95,10 @@
         },
         {
           "label": "Lower Nailer",
-          "length": 39.246,
+          "length": 38.996,
           "width": 4.0,
           "rotation": 90,
-          "x": 89.0397,
+          "x": 88.7897,
           "y": 0.5
         },
         {
@@ -107,7 +107,7 @@
           "width": 4.6987,
           "rotation": 0,
           "x": 0.5,
-          "y": 40.246
+          "y": 39.996
         },
         {
           "label": "Baseboard Return 2/2",
@@ -115,11 +115,11 @@
           "width": 4.6987,
           "rotation": 0,
           "x": 21.752,
-          "y": 40.246
+          "y": 39.996
         },
         {
           "label": "Cubby Divider",
-          "length": 9.243,
+          "length": 8.993,
           "width": 11.9617,
           "rotation": 0,
           "x": 49.2937,
@@ -131,7 +131,7 @@
           "width": 7.6393,
           "rotation": 90,
           "x": 43.004,
-          "y": 40.246
+          "y": 39.996
         }
       ]
     },

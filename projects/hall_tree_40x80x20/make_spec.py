@@ -5,7 +5,8 @@ TB = 0.392           # 3/8 MDF back measured
 FIT = 0.012          # dado allowance: 0.007 and 0.009 tested tight; confirmats do the clamping
 FIT_RB = 0.007       # back rabbet allowance
 D = T + FIT          # dado width 0.764
-DD = 0.375           # dado / rabbet depth
+DD = 0.25           # dado / groove / pocket depth (confirmats clamp; leaves 0.502 behind each dado)
+DR = 0.375           # back rabbet depth
 STOP = 0.5           # blind dado stop from front edge
 CONF_D = 0.2756       # 7 mm confirmat clearance hole
 REL = 0.125          # tool-radius relief where a square panel corner meets a pocket end
@@ -42,7 +43,7 @@ def side_features(mirror):
     def fx(x, w=0.0):  # mirror height axis for the opposite hand
         return r(HS - x - w) if mirror else r(x)
     f = []
-    f.append({"type": "rabbet", "label": "back rabbet 3/8 back", "edge": "y_max", "width": r(RB), "depth": DD})
+    f.append({"type": "rabbet", "label": "back rabbet 3/8 back", "edge": "y_max", "width": r(RB), "depth": DR})
     f.append({"type": "pocket", "label": "front panel groove", "x": fx(0, BOX_TOP + REL), "y": r(FG_Y), "w": BOX_TOP + REL, "h": r(D), "depth": DD})
     fl = PLINTH - D
     f.append({"type": "pocket", "label": "bench floor blind dado", "x": fx(fl, D), "y": r(FG_Y + D), "w": r(D), "h": r(DEPTH - FG_Y - D), "depth": DD})
@@ -114,8 +115,8 @@ parts = [
     {"name": "Bracket", "qty": 2, "outline": bracket, "material": "mdf34", "grain": "any"},
     {"name": "Baseboard Front", "qty": 1, "length": r(W + 2 * T), "width": r(PLINTH), "material": "mdf34", "grain": "any"},
     {"name": "Baseboard Return", "qty": 2, "length": r(DEPTH + T), "width": r(PLINTH), "material": "mdf34", "grain": "any"},
-    {"name": "Back (V-grooved)", "qty": 1, "length": r(SEAM), "width": r(PW - 0.006), "material": "mdf38", "grain": "any"},
-    {"name": "Cubby Back (plywood)", "qty": 1, "length": r(HS - SEAM), "width": r(PW - 0.006), "material": "ply38", "grain": "length"},
+    {"name": "Back (V-grooved)", "qty": 1, "length": r(SEAM), "width": r(IW + 2 * DR - 0.006), "material": "mdf38", "grain": "any"},
+    {"name": "Cubby Back (plywood)", "qty": 1, "length": r(HS - SEAM), "width": r(IW + 2 * DR - 0.006), "material": "ply38", "grain": "length"},
     {"name": "Plinth Spacer", "qty": 1, "length": r(IW), "width": r(PLINTH), "material": "mdf38", "grain": "any"},
 ]
 dims = dict(HS=HS, IW=IW, PW=PW, D_CUB=D_CUB, D_UP=D_UP, R1=R1, R2=R2, PLINTH=PLINTH, XS=XS, SHELF_TOP=SHELF_TOP,
@@ -140,7 +141,7 @@ ASSEMBLY = [
 ]
 spec = {
   "project": "Hall Tree 40x80x20",
-  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.25, stopped 0.5 in from the front edge; captured panels carry a 0.25 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
   "machine": {"work_x": 96, "work_y": 48, "safe_z": 0.25, "home_z": 3.0, "spindle_rpm": 18000, "z_zero": "material", "atc": True},
   "tool": {"name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
            "pass_depth": 0.125, "feed_ips": 2.783333, "plunge_ips": 0.8, "stepover": 0.4},

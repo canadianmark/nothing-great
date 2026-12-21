@@ -1,6 +1,6 @@
 {
  "project": "Hall Tree 40x80x20",
- "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+ "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.25, stopped 0.5 in from the front edge; captured panels carry a 0.25 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
  "machine": {
   "work_x": 96,
   "work_y": 48,
@@ -123,7 +123,7 @@
      "y": 0.392,
      "w": 17.125,
      "h": 0.764,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -132,7 +132,7 @@
      "y": 1.156,
      "w": 0.764,
      "h": 18.844,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -141,7 +141,7 @@
      "y": 15.476,
      "w": 0.764,
      "h": 4.524,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -150,7 +150,7 @@
      "y": 18.837,
      "w": 4.25,
      "h": 1.163,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -159,7 +159,7 @@
      "y": 8.1393,
      "w": 0.764,
      "h": 11.8607,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -168,7 +168,7 @@
      "y": 8.1393,
      "w": 0.764,
      "h": 11.8607,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "hole",
@@ -372,7 +372,7 @@
      "y": 0.392,
      "w": 17.125,
      "h": 0.764,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -381,7 +381,7 @@
      "y": 1.156,
      "w": 0.764,
      "h": 18.844,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -390,7 +390,7 @@
      "y": 15.476,
      "w": 0.764,
      "h": 4.524,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -399,7 +399,7 @@
      "y": 18.837,
      "w": 4.25,
      "h": 1.163,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -408,7 +408,7 @@
      "y": 8.1393,
      "w": 0.764,
      "h": 11.8607,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "pocket",
@@ -417,7 +417,7 @@
      "y": 8.1393,
      "w": 0.764,
      "h": 11.8607,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "hole",
@@ -552,7 +552,7 @@
   {
    "name": "Bench Front (fake drawers)",
    "qty": 1,
-   "length": 39.246,
+   "length": 38.996,
    "width": 17.0,
    "material": "mdf34",
    "grain": "any",
@@ -560,7 +560,7 @@
     {
      "type": "pocket",
      "label": "drawer recess L",
-     "x": 2.125,
+     "x": 2.0,
      "y": 6.4487,
      "w": 15.372,
      "h": 8.8013,
@@ -569,7 +569,7 @@
     {
      "type": "pocket",
      "label": "drawer recess R",
-     "x": 21.749,
+     "x": 21.624,
      "y": 6.4487,
      "w": 15.372,
      "h": 8.8013,
@@ -578,7 +578,7 @@
     {
      "type": "pocket",
      "label": "centre groove",
-     "x": 19.498,
+     "x": 19.373,
      "y": 4.6987,
      "w": 0.25,
      "h": 12.3013,
@@ -589,7 +589,7 @@
   {
    "name": "Bench Floor",
    "qty": 1,
-   "length": 39.246,
+   "length": 38.996,
    "width": 18.332,
    "material": "mdf34",
    "grain": "any"
@@ -597,7 +597,7 @@
   {
    "name": "Seat Hinge Strip",
    "qty": 1,
-   "length": 39.246,
+   "length": 38.996,
    "width": 4.0,
    "material": "mdf34",
    "grain": "any"
@@ -605,7 +605,7 @@
   {
    "name": "Lower Nailer",
    "qty": 1,
-   "length": 39.246,
+   "length": 38.996,
    "width": 4.0,
    "material": "mdf34",
    "grain": "any"
@@ -615,23 +615,23 @@
    "qty": 2,
    "outline": [
     [
-     0.375,
+     0.25,
      0
     ],
     [
-     38.871,
+     38.746,
      0
     ],
     [
-     38.871,
+     38.746,
      0.625
     ],
     [
-     39.246,
+     38.996,
      0.625
     ],
     [
-     39.246,
+     38.996,
      11.9617
     ],
     [
@@ -643,7 +643,7 @@
      0.625
     ],
     [
-     0.375,
+     0.25,
      0.625
     ]
    ],
@@ -653,16 +653,16 @@
     {
      "type": "pocket",
      "label": "divider blind dado",
-     "x": 19.241,
+     "x": 19.116,
      "y": 0.5,
      "w": 0.764,
      "h": 11.4617,
-     "depth": 0.375
+     "depth": 0.25
     },
     {
      "type": "hole",
      "label": "confirmat divider",
-     "x": 19.623,
+     "x": 19.498,
      "y": 2.5,
      "diameter": 0.2756,
      "depth": "through"
@@ -670,7 +670,7 @@
     {
      "type": "hole",
      "label": "confirmat divider",
-     "x": 19.623,
+     "x": 19.498,
      "y": 9.4617,
      "diameter": 0.2756,
      "depth": "through"
@@ -682,23 +682,23 @@
    "qty": 1,
    "outline": [
     [
-     0.375,
+     0.25,
      0
     ],
     [
-     8.868,
+     8.743,
      0
     ],
     [
-     8.868,
+     8.743,
      0.625
     ],
     [
-     9.243,
+     8.993,
      0.625
     ],
     [
-     9.243,
+     8.993,
      11.9617
     ],
     [
@@ -710,7 +710,7 @@
      0.625
     ],
     [
-     0.375,
+     0.25,
      0.625
     ]
    ],
