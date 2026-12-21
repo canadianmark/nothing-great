@@ -1,6 +1,6 @@
 {
  "project": "Hall Tree 40x80x20",
- "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+ "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
  "machine": {
   "work_x": 96,
   "work_y": 48,
@@ -77,12 +77,12 @@
      12.3607
     ],
     [
-     63.5136,
+     63.5106,
      12.3607
     ],
     {
      "arc": [
-      63.5136,
+      63.5106,
       7.6393,
       4.7214,
       90,
@@ -90,7 +90,7 @@
      ]
     },
     [
-     68.235,
+     68.232,
      7.6393
     ],
     [
@@ -122,58 +122,58 @@
      "x": 0,
      "y": 0.392,
      "w": 17.125,
-     "h": 0.761,
+     "h": 0.764,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "bench floor blind dado",
-     "x": 3.9377,
-     "y": 1.153,
-     "w": 0.761,
-     "h": 18.847,
+     "x": 3.9347,
+     "y": 1.156,
+     "w": 0.764,
+     "h": 18.844,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "seat hinge strip blind dado",
-     "x": 16.239,
+     "x": 16.236,
      "y": 15.476,
-     "w": 0.761,
+     "w": 0.764,
      "h": 4.524,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "lower nailer pocket",
-     "x": 12.114,
-     "y": 18.84,
+     "x": 12.111,
+     "y": 18.837,
      "w": 4.25,
-     "h": 1.16,
+     "h": 1.163,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "cubby shelf blind dado",
-     "x": 69.235,
+     "x": 69.232,
      "y": 8.1393,
-     "w": 0.761,
+     "w": 0.764,
      "h": 11.8607,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "cubby top blind dado",
-     "x": 78.487,
+     "x": 78.484,
      "y": 8.1393,
-     "w": 0.761,
+     "w": 0.764,
      "h": 11.8607,
      "depth": 0.375
     },
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 4.3182,
+     "x": 4.3167,
      "y": 2.769,
      "diameter": 0.2756,
      "depth": "through"
@@ -181,7 +181,7 @@
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 4.3182,
+     "x": 4.3167,
      "y": 10.435,
      "diameter": 0.2756,
      "depth": "through"
@@ -189,7 +189,7 @@
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 4.3182,
+     "x": 4.3167,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -198,7 +198,7 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 2.35,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
@@ -206,7 +206,7 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 9.0,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
@@ -214,14 +214,14 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 15.5,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
     {
      "type": "hole",
      "label": "confirmat hinge strip",
-     "x": 16.6195,
+     "x": 16.618,
      "y": 16.601,
      "diameter": 0.2756,
      "depth": "through"
@@ -229,7 +229,7 @@
     {
      "type": "hole",
      "label": "confirmat hinge strip",
-     "x": 16.6195,
+     "x": 16.618,
      "y": 18.601,
      "diameter": 0.2756,
      "depth": "through"
@@ -237,7 +237,7 @@
     {
      "type": "hole",
      "label": "confirmat lower nailer",
-     "x": 13.114,
+     "x": 13.111,
      "y": 19.225,
      "diameter": 0.2756,
      "depth": "through"
@@ -245,7 +245,7 @@
     {
      "type": "hole",
      "label": "confirmat lower nailer",
-     "x": 15.114,
+     "x": 15.111,
      "y": 19.225,
      "diameter": 0.2756,
      "depth": "through"
@@ -253,7 +253,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 69.6155,
+     "x": 69.614,
      "y": 9.1393,
      "diameter": 0.2756,
      "depth": "through"
@@ -261,7 +261,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 69.6155,
+     "x": 69.614,
      "y": 13.6202,
      "diameter": 0.2756,
      "depth": "through"
@@ -269,7 +269,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 69.6155,
+     "x": 69.614,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -277,7 +277,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 78.8675,
+     "x": 78.866,
      "y": 9.1393,
      "diameter": 0.2756,
      "depth": "through"
@@ -285,7 +285,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 78.8675,
+     "x": 78.866,
      "y": 13.6202,
      "diameter": 0.2756,
      "depth": "through"
@@ -293,7 +293,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 78.8675,
+     "x": 78.866,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -309,12 +309,12 @@
      7.6393
     ],
     [
-     11.013,
+     11.016,
      7.6393
     ],
     {
      "arc": [
-      15.7344,
+      15.7374,
       7.6393,
       4.7214,
       180,
@@ -322,7 +322,7 @@
      ]
     },
     [
-     15.7344,
+     15.7374,
      12.3607
     ],
     [
@@ -371,16 +371,16 @@
      "x": 62.123,
      "y": 0.392,
      "w": 17.125,
-     "h": 0.761,
+     "h": 0.764,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "bench floor blind dado",
      "x": 74.5493,
-     "y": 1.153,
-     "w": 0.761,
-     "h": 18.847,
+     "y": 1.156,
+     "w": 0.764,
+     "h": 18.844,
      "depth": 0.375
     },
     {
@@ -388,17 +388,17 @@
      "label": "seat hinge strip blind dado",
      "x": 62.248,
      "y": 15.476,
-     "w": 0.761,
+     "w": 0.764,
      "h": 4.524,
      "depth": 0.375
     },
     {
      "type": "pocket",
      "label": "lower nailer pocket",
-     "x": 62.884,
-     "y": 18.84,
+     "x": 62.887,
+     "y": 18.837,
      "w": 4.25,
-     "h": 1.16,
+     "h": 1.163,
      "depth": 0.375
     },
     {
@@ -406,7 +406,7 @@
      "label": "cubby shelf blind dado",
      "x": 9.252,
      "y": 8.1393,
-     "w": 0.761,
+     "w": 0.764,
      "h": 11.8607,
      "depth": 0.375
     },
@@ -415,14 +415,14 @@
      "label": "cubby top blind dado",
      "x": -0.0,
      "y": 8.1393,
-     "w": 0.761,
+     "w": 0.764,
      "h": 11.8607,
      "depth": 0.375
     },
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 74.9298,
+     "x": 74.9313,
      "y": 2.769,
      "diameter": 0.2756,
      "depth": "through"
@@ -430,7 +430,7 @@
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 74.9298,
+     "x": 74.9313,
      "y": 10.435,
      "diameter": 0.2756,
      "depth": "through"
@@ -438,7 +438,7 @@
     {
      "type": "hole",
      "label": "confirmat floor",
-     "x": 74.9298,
+     "x": 74.9313,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -447,7 +447,7 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 76.898,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
@@ -455,7 +455,7 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 70.248,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
@@ -463,14 +463,14 @@
      "type": "hole",
      "label": "confirmat bench front",
      "x": 63.748,
-     "y": 0.7725,
+     "y": 0.774,
      "diameter": 0.2756,
      "depth": "through"
     },
     {
      "type": "hole",
      "label": "confirmat hinge strip",
-     "x": 62.6285,
+     "x": 62.63,
      "y": 16.601,
      "diameter": 0.2756,
      "depth": "through"
@@ -478,7 +478,7 @@
     {
      "type": "hole",
      "label": "confirmat hinge strip",
-     "x": 62.6285,
+     "x": 62.63,
      "y": 18.601,
      "diameter": 0.2756,
      "depth": "through"
@@ -486,7 +486,7 @@
     {
      "type": "hole",
      "label": "confirmat lower nailer",
-     "x": 66.134,
+     "x": 66.137,
      "y": 19.225,
      "diameter": 0.2756,
      "depth": "through"
@@ -494,7 +494,7 @@
     {
      "type": "hole",
      "label": "confirmat lower nailer",
-     "x": 64.134,
+     "x": 64.137,
      "y": 19.225,
      "diameter": 0.2756,
      "depth": "through"
@@ -502,7 +502,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 9.6325,
+     "x": 9.634,
      "y": 9.1393,
      "diameter": 0.2756,
      "depth": "through"
@@ -510,7 +510,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 9.6325,
+     "x": 9.634,
      "y": 13.6202,
      "diameter": 0.2756,
      "depth": "through"
@@ -518,7 +518,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby shelf",
-     "x": 9.6325,
+     "x": 9.634,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -526,7 +526,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 0.3805,
+     "x": 0.382,
      "y": 9.1393,
      "diameter": 0.2756,
      "depth": "through"
@@ -534,7 +534,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 0.3805,
+     "x": 0.382,
      "y": 13.6202,
      "diameter": 0.2756,
      "depth": "through"
@@ -542,7 +542,7 @@
     {
      "type": "hole",
      "label": "confirmat cubby top",
-     "x": 0.3805,
+     "x": 0.382,
      "y": 18.101,
      "diameter": 0.2756,
      "depth": "through"
@@ -653,9 +653,9 @@
     {
      "type": "pocket",
      "label": "divider blind dado",
-     "x": 19.2425,
+     "x": 19.241,
      "y": 0.5,
-     "w": 0.761,
+     "w": 0.764,
      "h": 11.4617,
      "depth": 0.375
     },
@@ -785,7 +785,7 @@
   {
    "name": "Back (V-grooved)",
    "qty": 1,
-   "length": 69.611,
+   "length": 69.608,
    "width": 39.24,
    "material": "mdf38",
    "grain": "any"
@@ -793,7 +793,7 @@
   {
    "name": "Cubby Back (plywood)",
    "qty": 1,
-   "length": 9.637,
+   "length": 9.64,
    "width": 39.24,
    "material": "ply38",
    "grain": "length"
@@ -808,7 +808,7 @@
   }
  ],
  "assembly": [
-  "Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test was a little tight). Re-cut the fit test at 0.761 if in doubt before cutting these sheets.",
+  "Dados are 0.764 in wide (0.752 MDF + 0.012): an easy slip fit, because the confirmat screws pull each joint tight. Parts should seat by hand without sanding.",
   "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
   "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
   "Confirmat screws (7 x 50 mm, one-step MDF type) at every dado: the CNC drills the 7 mm holes through the sides, centred on each joint (3 per shelf, top and floor, 3 per bench-front groove, 2 per hinge strip and lower nailer) and through the Cubby Shelf / Top for the divider (2 each). With the part seated, run a confirmat stepped drill through each hole into the mating edge (5 mm pilot, the bit's countersink stops at the outside face). Drill and drive one joint at a time.",

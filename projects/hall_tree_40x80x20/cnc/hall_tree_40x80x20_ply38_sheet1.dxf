@@ -211,7 +211,7 @@ PROFILE_OUTSIDE_THRU
 10
 39.740000
 20
-10.137000
+10.140000
 30
 0.000000
 0
@@ -221,7 +221,7 @@ PROFILE_OUTSIDE_THRU
 10
 0.500000
 20
-10.137000
+10.140000
 30
 0.000000
 0
@@ -245,7 +245,7 @@ PART_LABELS
 10
 20.120000
 20
-5.318500
+5.320000
 30
 0.000000
 40
@@ -257,7 +257,7 @@ Cubby Back (plywood)
 11
 20.120000
 21
-5.318500
+5.320000
 31
 0.000000
 73
@@ -317,7 +317,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
- 1. Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test
+ 1. Dados are 0.764 in wide (0.752 MDF + 0.012): an easy slip fit,
 0
 TEXT
 8
@@ -331,7 +331,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
-    was a little tight). Re-cut the fit test at 0.761 if in doubt
+    because the confirmat screws pull each joint tight. Parts should
 0
 TEXT
 8
@@ -345,7 +345,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
-    before cutting these sheets.
+    seat by hand without sanding.
 0
 TEXT
 8

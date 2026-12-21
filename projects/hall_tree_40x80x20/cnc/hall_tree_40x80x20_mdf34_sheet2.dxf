@@ -613,7 +613,7 @@ POCKET_0.375
 10
 48.293700
 20
-19.742500
+19.741000
 30
 0.000000
 0
@@ -623,7 +623,7 @@ POCKET_0.375
 10
 48.293700
 20
-20.503500
+20.505000
 30
 0.000000
 0
@@ -633,7 +633,7 @@ POCKET_0.375
 10
 36.657000
 20
-20.503500
+20.505000
 30
 0.000000
 0
@@ -643,7 +643,7 @@ POCKET_0.375
 10
 36.657000
 20
-19.742500
+19.741000
 30
 0.000000
 0
@@ -815,7 +815,7 @@ VERTEX
 8
 POCKET_0.375
 10
-68.536200
+68.534700
 20
 1.000000
 30
@@ -825,7 +825,7 @@ VERTEX
 8
 POCKET_0.375
 10
-69.297200
+69.298700
 20
 1.000000
 30
@@ -835,7 +835,7 @@ VERTEX
 8
 POCKET_0.375
 10
-69.297200
+69.298700
 20
 12.636700
 30
@@ -845,7 +845,7 @@ VERTEX
 8
 POCKET_0.375
 10
-68.536200
+68.534700
 20
 12.636700
 30
@@ -1841,7 +1841,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
- 1. Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test
+ 1. Dados are 0.764 in wide (0.752 MDF + 0.012): an easy slip fit,
 0
 TEXT
 8
@@ -1855,7 +1855,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
-    was a little tight). Re-cut the fit test at 0.761 if in doubt
+    because the confirmat screws pull each joint tight. Parts should
 0
 TEXT
 8
@@ -1869,7 +1869,7 @@ ASSEMBLY_NOTES
 40
 0.300000
 1
-    before cutting these sheets.
+    seat by hand without sanding.
 0
 TEXT
 8

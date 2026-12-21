@@ -2,9 +2,9 @@
 import json
 T = 0.752            # 3/4 MDF measured
 TB = 0.392           # 3/8 MDF back measured
-FIT = 0.009          # dado allowance: 0.007 tested a little tight, +0.002
+FIT = 0.012          # dado allowance: 0.007 and 0.009 tested tight; confirmats do the clamping
 FIT_RB = 0.007       # back rabbet allowance
-D = T + FIT          # dado width 0.761
+D = T + FIT          # dado width 0.764
 DD = 0.375           # dado / rabbet depth
 STOP = 0.5           # blind dado stop from front edge
 CONF_D = 0.2756       # 7 mm confirmat clearance hole
@@ -122,7 +122,7 @@ dims = dict(HS=HS, IW=IW, PW=PW, D_CUB=D_CUB, D_UP=D_UP, R1=R1, R2=R2, PLINTH=PL
             COVE1_END=COVE1_END, COVE2_START=COVE2_START, COVE2_END=COVE2_END, SHELF_D=SHELF_D, DIV_H=DIV_H,
             FLOOR_D=FLOOR_D, OPEN_W=OPEN_W, REC_W=REC_W, REC_H=REC_H, CLEAR=TOP_DADO - (XS + T))
 ASSEMBLY = [
-  "Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test was a little tight). Re-cut the fit test at 0.761 if in doubt before cutting these sheets.",
+  "Dados are 0.764 in wide (0.752 MDF + 0.012): an easy slip fit, because the confirmat screws pull each joint tight. Parts should seat by hand without sanding.",
   "Machined face of each Side is its INSIDE face. Side L and Side R are mirror images; the back rabbet runs along the straight back edge, the coves face the front.",
   "Dry fit everything first. Into Side L: Bench Front (fake-drawer face toward the front, groove at the bottom/plinth end), Bench Floor (top face 4.70 in above the floor, 1/8 in gap behind the Bench Front is intended), Seat Hinge Strip, Lower Nailer (under the hinge strip), Cubby Shelf, Cubby Top with the Cubby Divider captured between them. Then Side R.",
   "Confirmat screws (7 x 50 mm, one-step MDF type) at every dado: the CNC drills the 7 mm holes through the sides, centred on each joint (3 per shelf, top and floor, 3 per bench-front groove, 2 per hinge strip and lower nailer) and through the Cubby Shelf / Top for the divider (2 each). With the part seated, run a confirmat stepped drill through each hole into the mating edge (5 mm pilot, the bit's countersink stops at the outside face). Drill and drive one joint at a time.",
@@ -140,7 +140,7 @@ ASSEMBLY = [
 ]
 spec = {
   "project": "Hall Tree 40x80x20",
-  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.761 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
+  "description": "Hall tree with bench, coat-hook back and two basket cubbies. 3/4 MDF at 0.752 in, back 3/8 MDF at 0.392 in. Blind dados 0.764 x 0.375, stopped 0.5 in from the front edge; captured panels carry a 0.375 x 0.625 front-corner notch. Back sits in a full-length 0.399 x 0.375 rabbet. Depths follow the golden ratio (20 / 12.36 / 7.64). Machined face of each side is its INSIDE face. Roundovers done by hand after cutting; oak seat by the maker.",
   "machine": {"work_x": 96, "work_y": 48, "safe_z": 0.25, "home_z": 3.0, "spindle_rpm": 18000, "z_zero": "material", "atc": True},
   "tool": {"name": "Mortise Compression End Mill (0.25 inch)  Amana", "number": 1, "diameter": 0.25,
            "pass_depth": 0.125, "feed_ips": 2.783333, "plunge_ips": 0.8, "stepover": 0.4},

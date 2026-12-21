@@ -1,8 +1,8 @@
 HALL TREE 40X80X20 - ASSEMBLY NOTES (reference only, no toolpath)
 
- 1. Dados are 0.761 in wide (0.752 MDF + 0.009; the 0.007 fit test
-    was a little tight). Re-cut the fit test at 0.761 if in doubt
-    before cutting these sheets.
+ 1. Dados are 0.764 in wide (0.752 MDF + 0.012): an easy slip fit,
+    because the confirmat screws pull each joint tight. Parts should
+    seat by hand without sanding.
  2. Machined face of each Side is its INSIDE face. Side L and Side R
     are mirror images; the back rabbet runs along the straight back
     edge, the coves face the front.
